@@ -38,6 +38,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://airl.kz/ai-for-work/" />
   </url>
   <url>
+    <loc>https://airl.kz/ai-for-work/cases/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://airl.kz/kk/ai-for-work/</loc>
     <lastmod>2026-10-15</lastmod>
     <priority>0.9</priority>
@@ -192,7 +197,7 @@
   </url>
   <url>
     <loc>https://airl.kz/</loc>
-    <lastmod>2026-10-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://airl.kz/" />
     <xhtml:link rel="alternate" hreflang="kk" href="https://airl.kz/kk/" />
@@ -201,7 +206,7 @@
   </url>
   <url>
     <loc>https://airl.kz/kk/</loc>
-    <lastmod>2026-10-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://airl.kz/" />
     <xhtml:link rel="alternate" hreflang="kk" href="https://airl.kz/kk/" />
@@ -210,7 +215,7 @@
   </url>
   <url>
     <loc>https://airl.kz/en/</loc>
-    <lastmod>2026-10-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://airl.kz/" />
     <xhtml:link rel="alternate" hreflang="kk" href="https://airl.kz/kk/" />
