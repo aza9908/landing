@@ -14,19 +14,10 @@ window.AIRL_FIREBASE_CONFIG = {
   measurementId: "G-V0VD438TFZ"
 };
 
-/* Единственный Telegram-канал, куда сайт пишет сам: «AIRL-diagnostics»
-   (t.me/airldiagnostics9089086). Сюда идут и заявки с формы airl.kz,
-   и результаты агента airl.kz/diagnostics (сводка, PDF, отчёт менеджера).
-   Внутренний канал «Задачи AIRL» (@AIRLtasks) сайт не трогает: его бота
-   здесь нет, поэтому заявка туда попасть не может.
-   ВНИМАНИЕ: токен бота виден любому посетителю сайта (клиентский код),
-   поэтому боту в канале дайте только право «Публикация сообщений», без
-   удаления и редактирования. Если появится спам — отзовите токен через
-   @BotFather (/revoke) и вставьте новый сюда и в functions/lib/telegram.js. */
-window.AIRL_TELEGRAM_AGENT = {
-  botToken: "8711954523:AAEvCtEQ91TUizGNwSc00gNkuHPyXbjMC8s", // @airl9499_bot
-  chatId: "-1004358402425"                                     // канал «AIRL-diagnostics»
-};
+/* Уведомления менеджеру в Telegram («AIRL-diagnostics») отправляет сервер
+   (POST /api/notify): токен бота хранится только на сервере и посетителям
+   сайта больше не виден. */
+window.AIRL_TELEGRAM_AGENT = { relay: '/api/notify' };
 
 (function () {
   'use strict';
@@ -141,19 +132,12 @@ window.AIRL_TELEGRAM_AGENT = {
      opts.html — текст размечен HTML (ссылки, жирный); всё, что ввёл
      посетитель, вызывающий обязан экранировать сам. */
   window.AIRL_notifyTelegram = function (text, opts) {
-    var t = window.AIRL_TELEGRAM_AGENT || {};
-    if (!t || !t.botToken || !t.chatId) return Promise.resolve(false);
-    var body = { chat_id: t.chatId, text: text };
-    if (opts && opts.html) {
-      body.parse_mode = 'HTML';
-      body.disable_web_page_preview = true;
-    }
-    return fetch('https://api.telegram.org/bot' + t.botToken + '/sendMessage', {
+    return fetch('/api/notify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
+      body: JSON.stringify({ text: String(text), html: !!(opts && opts.html) }),
     })
-      .then(function () { return true; })
+      .then(function (r) { return r.ok; })
       .catch(function () { return false; });
   };
 })();

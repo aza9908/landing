@@ -247,8 +247,8 @@ function load(){
       $("stats").classList.remove("hidden");
 
       $("depts").innerHTML = Object.keys(d.by_department).sort().map(function(k){
-        return '<div><span class="k">' + k + '</span><span class="v">' +
-               d.by_department[k] + '</span></div>';
+        return '<div><span class="k">' + esc(k) + '</span><span class="v">' +
+               esc(d.by_department[k]) + '</span></div>';
       }).join("");
       $("depts").classList.remove("hidden");
 
@@ -272,12 +272,25 @@ $("close").addEventListener("click", function(){
     .catch(function(e){ say("groupMsg", e.message, "err"); });
 });
 
+// Всё, что пришло с сервера (ответы сотрудников, вывод ИИ-агентов), в HTML
+// попадает только через esc(): иначе текст вида <img onerror=…> из анкеты
+// выполнился бы в панели и украл пароль.
+function esc(t){
+  return String(t == null ? "" : t).replace(/[&<>"'`]/g, function(c){
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;", "`": "&#96;" }[c];
+  });
+}
+// Ссылки на файлы — только наши /api/files/… или https://, никаких javascript:
+function safeUrl(u){
+  u = String(u == null ? "" : u);
+  return /^(\/api\/files\/|https:\/\/)/.test(u) ? u : "#";
+}
 function stat(n, l){
-  return '<div class="stat"><div class="n">' + n + '</div><div class="l">' + l + '</div></div>';
+  return '<div class="stat"><div class="n">' + esc(n) + '</div><div class="l">' + esc(l) + '</div></div>';
 }
 function file(url, name, note){
-  return '<a class="file" href="' + url + '" target="_blank" rel="noopener">' +
-         name + '<span>' + note + '</span></a>';
+  return '<a class="file" href="' + esc(safeUrl(url)) + '" target="_blank" rel="noopener noreferrer">' +
+         esc(name) + '<span>' + esc(note) + '</span></a>';
 }
 
 /* --- агент 1 ---------------------------------------------------------- */
@@ -293,7 +306,7 @@ function showPortrait(p){
          p.processes_count + " процессов · " + p.hours_per_month + " часов в месяц") +
     (pains.length
       ? '<div class="list">' + pains.map(function(x){
-          return '<div><span class="k">' + x + "</span></div>";
+          return '<div><span class="k">' + esc(x) + "</span></div>";
         }).join("") + "</div>"
       : "");
 }
@@ -326,11 +339,11 @@ function showLesson(l){
     file(l.timing_url, "Тайминг тренера", "90 минут по шагам") +
     '<div class="list">' +
       '<div><span class="k">Викторина про</span><span class="v">' +
-        (l.quiz_topic || "—") + "</span></div>" +
+        esc(l.quiz_topic || "—") + "</span></div>" +
       '<div><span class="k">Конвейер</span><span class="v">' +
-        ((c.stages || []).join(" → ") || "—") + "</span></div>" +
+        esc((Array.isArray(c.stages) ? c.stages : []).join(" → ") || "—") + "</span></div>" +
       '<div><span class="k">Узкое место</span><span class="v">' +
-        (c.bottleneck || "—") + "</span></div>" +
+        esc(c.bottleneck || "—") + "</span></div>" +
     "</div>";
 }
 
