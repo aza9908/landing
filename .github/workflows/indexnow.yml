@@ -1,0 +1,35 @@
+name: IndexNow — сообщить поисковикам об обновлении сайта
+
+# После пуша в main сервер подтягивает изменения примерно за минуту.
+# Ждём, пока файл-ключ появится на сайте, и отправляем адреса из sitemap.xml
+# в IndexNow (Bing, Яндекс и др.). Можно запустить и вручную: Actions → Run workflow.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - sitemap.xml
+      - llms.txt
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the key file on airl.kz
+        run: |
+          for i in $(seq 1 20); do
+            if [ "$(curl -s --max-time 10 https://airl.kz/23dd6fdba3b2fc2795580228b6ffc85a.txt)" = "23dd6fdba3b2fc2795580228b6ffc85a" ]; then echo "key is live"; exit 0; fi
+            sleep 30
+          done
+          echo "key file not found on https://airl.kz/23dd6fdba3b2fc2795580228b6ffc85a.txt"; exit 1
+      - name: Send URLs to IndexNow
+        run: node scripts/indexnow.js
