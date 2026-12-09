@@ -1069,3 +1069,36 @@ html, body { overflow-x: hidden; max-width: 100vw; }
 [data-theme='light'] .guide-note p { color: #16161a; }
 [data-theme='light'] .guide-note { background: #f4f4fb; border-color: #e6e6ef; }
 [data-theme='light'] .guide-figure { background: #f7f7fc; }
+
+/* Статьи дня (scripts/blog): блок «Коротко» и нумерованные списки */
+.article-body ol { margin: 0 0 20px 22px; }
+.article-body ol li { padding-left: 4px; }
+.article-tldr {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 8px 0 36px;
+}
+.article-tldr > div {
+  border: 1px solid #6c5ce044;
+  background: #6c5ce012;
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.article-tldr b {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #fff;
+  line-height: 1.15;
+}
+.article-tldr span { font-size: 14px; line-height: 1.45; color: #c7c7d2; }
+@media (max-width: 640px) {
+  .article-tldr { grid-template-columns: 1fr; }
+}
+[data-theme='light'] .article-tldr > div { background: #f4f4fb; border-color: #e6e6ef; }
+[data-theme='light'] .article-tldr b { color: #16161a; }
+[data-theme='light'] .article-tldr span { color: #4a4a5e; }

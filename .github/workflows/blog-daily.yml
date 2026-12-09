@@ -1,0 +1,94 @@
+name: Блог — статья дня
+
+# Каждый день пишет одну познавательную статью про ИИ на трёх языках (ru, kk, en)
+# и публикует её в блоге airl.kz: пуш в main — сервер подтягивает сайт примерно за минуту.
+# Темы берутся по очереди из scripts/blog/topics.json, текст пишет Claude, HTML собирает
+# scripts/blog/blog.js.
+#
+# Нужно один раз: Settings → Secrets and variables → Actions → New repository secret
+#   ANTHROPIC_API_KEY — ключ Claude API.
+# Необязательно (Variables): BLOG_MODEL — другая модель; BLOG_PAUSED=true — поставить на паузу.
+# Запустить вручную (свою тему или вторую статью за день): Actions → «Блог — статья дня» → Run workflow.
+on:
+  schedule:
+    - cron: '47 2 * * *'   # 07:47 по Астане
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: 'Тема статьи (пусто — следующая из плана)'
+        required: false
+      force:
+        description: 'Писать, даже если статья за сегодня уже вышла'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-daily
+  cancel-in-progress: false
+
+jobs:
+  write:
+    if: github.event_name == 'workflow_dispatch' || vars.BLOG_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install the Claude SDK
+        run: npm install --prefix "$RUNNER_TEMP/sdk" --no-audit --no-fund --silent @anthropic-ai/sdk@1.10.0
+
+      - name: Write the article
+        id: blog
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BLOG_MODEL: ${{ vars.BLOG_MODEL }}
+          BLOG_TOPIC: ${{ inputs.topic }}
+          BLOG_FORCE: ${{ inputs.force && '1' || '' }}
+          SDK_DIR: ${{ runner.temp }}/sdk
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::Не задан секрет ANTHROPIC_API_KEY (Settings → Secrets and variables → Actions)"; exit 1
+          fi
+          node scripts/blog/blog.js write
+
+      - name: Publish
+        if: steps.blog.outputs.slug != ''
+        env:
+          SLUG: ${{ steps.blog.outputs.slug }}
+          TITLE: ${{ steps.blog.outputs.title }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "scripts/blog/articles/$SLUG.json" "$RUNNER_TEMP/article.json"
+          for i in 1 2 3 4; do
+            git add -A blog kk/blog en/blog scripts/blog sitemap.xml llms.txt
+            git diff --cached --quiet || git commit -q -m "Блог: $TITLE"
+            if git push -q origin HEAD:main; then echo "Опубликовано"; exit 0; fi
+            # Кто-то успел запушить раньше: берём свежий main и пересобираем блог с этой статьёй
+            sleep $((i * 5))
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            mkdir -p scripts/blog/articles
+            cp "$RUNNER_TEMP/article.json" "scripts/blog/articles/$SLUG.json"
+            node scripts/blog/blog.js render
+          done
+          echo "::error::Не удалось запушить статью"; exit 1
+
+      - name: Tell search engines (IndexNow)
+        if: steps.blog.outputs.slug != ''
+        env:
+          URLS: ${{ steps.blog.outputs.urls }}
+        run: |
+          first="${URLS%% *}"
+          for i in $(seq 1 20); do
+            [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$first")" = 200 ] && break
+            sleep 30
+          done
+          node scripts/indexnow.js $URLS https://airl.kz/blog/ https://airl.kz/kk/blog/ https://airl.kz/en/blog/ https://airl.kz/sitemap.xml https://airl.kz/llms.txt || true
