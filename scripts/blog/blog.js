@@ -27,6 +27,8 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const DIR = __dirname;
 const ARTICLES = path.join(DIR, 'articles');
+// Черновик: русский текст уже оплачен, но переводы не успели. Следующий запуск допишет его, а не начнёт заново.
+const DRAFT = path.join(DIR, 'draft.json');
 const SITE = 'https://airl.kz';
 const MODEL = (process.env.BLOG_MODEL || '').trim() || 'claude-opus-5-5';
 const CSS_VERSION = 24;
@@ -182,7 +184,7 @@ function claude() {
 const usage = { input: 0, output: 0 };
 let fakeQueue = null;
 
-async function ask(system, user) {
+async function ask(system, user, effort = 'high') {
   if (process.env.BLOG_FAKE) {   // проверка без ключа: ответы по очереди из файла
     fakeQueue = fakeQueue || JSON.parse(fs.readFileSync(process.env.BLOG_FAKE, 'utf8'));
     return JSON.parse(JSON.stringify(fakeQueue.shift()));
@@ -191,7 +193,7 @@ async function ask(system, user) {
   const req = {
     model: MODEL, max_tokens: 16000, system,
     thinking: { type: 'adaptive' },
-    output_config: { effort: 'high', format: { type: 'json_schema', schema: ARTICLE_SCHEMA } },
+    output_config: { effort, format: { type: 'json_schema', schema: ARTICLE_SCHEMA } },
     messages: [{ role: 'user', content: user }],
   };
   let msg;
@@ -255,6 +257,8 @@ function sameShape(ru, tr) {
       && (tr.sections[i].blocks[j].items || []).length === (b.items || []).length));
 }
 
+const saveDraft = (art) => fs.writeFileSync(DRAFT, JSON.stringify(art, null, 2) + '\n');
+
 const slugify = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
 
 // ---------------------------------------------------------------- написать статью
@@ -277,38 +281,51 @@ async function writeArticle() {
     : 'Темы из плана закончились. Выбери сам новую полезную тему про ИИ для бизнеса, которая не повторяет уже опубликованные статьи.';
   brief += `\n\nУже опубликованы статьи (не повторяй их и не пересказывай):\n${existing.map((t) => `- ${t}`).join('\n')}\n\nСегодня ${date}.`;
 
-  let ru = null;
-  let problems = [];
-  for (let attempt = 0; attempt < 2; attempt++) {
-    const prompt = problems.length ? `${brief}\n\nПрошлый вариант не прошёл проверку. Исправь:\n${problems.map((x) => `- ${x}`).join('\n')}` : brief;
-    ru = await ask(SYSTEM, prompt);
-    problems = check(ru, 'ru');
-    if (!problems.length) break;
-    console.log('Проверка не пройдена:', problems.join(' | '));
+  let art = null;
+  if (!forced && fs.existsSync(DRAFT)) {
+    art = JSON.parse(fs.readFileSync(DRAFT, 'utf8'));
+    art.date = date;
+    console.log(`Дописываю черновик прошлого запуска: «${art.ru.title}» — русский текст уже готов, заново не пишу.`);
   }
-  if (problems.length) throw new Error('Статья не прошла проверку: ' + problems.join(' | '));
+  if (!art) {
+    let ru = null;
+    let problems = [];
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const prompt = problems.length ? `${brief}\n\nПрошлый вариант не прошёл проверку. Исправь:\n${problems.map((x) => `- ${x}`).join('\n')}` : brief;
+      ru = await ask(SYSTEM, prompt);
+      problems = check(ru, 'ru');
+      if (!problems.length) break;
+      console.log('Проверка не пройдена:', problems.join(' | '));
+    }
+    if (problems.length) throw new Error('Статья не прошла проверку: ' + problems.join(' | '));
 
-  let slug = slugify(ru.slug) || `ai-${date}`;
-  const taken = new Set([...published.map((a) => a.slug), ...fs.readdirSync(path.join(ROOT, 'blog')).map((f) => f.replace(/\.html$/, ''))]);
-  if (taken.has(slug)) slug = `${slug}-${date.replace(/-/g, '')}`;
-  ru.slug = slug;
+    let slug = slugify(ru.slug) || `ai-${date}`;
+    const taken = new Set([...published.map((a) => a.slug), ...fs.readdirSync(path.join(ROOT, 'blog')).map((f) => f.replace(/\.html$/, ''))]);
+    if (taken.has(slug)) slug = `${slug}-${date.replace(/-/g, '')}`;
+    ru.slug = slug;
 
-  const art = { slug, date, topic: next ? next.topic : ru.title, minutes: Math.max(3, Math.round(words(ru) / 180)), model: MODEL, ru };
+    art = { slug, date, topic: next ? next.topic : ru.title, minutes: Math.max(3, Math.round(words(ru) / 180)), model: MODEL, ru };
+    saveDraft(art);
+  }
+  const ru = art.ru;
   for (const lang of ['kk', 'en']) {
+    if (art[lang]) continue;
     let tr = null;
     for (let attempt = 0; attempt < 2 && !sameShape(ru, tr); attempt++) {
-      tr = await ask(TRANSLATE[lang], `Переведи эту статью. Верни тот же JSON.\n\n${JSON.stringify(ru)}`);
-      if (tr) { tr.slug = slug; tr.rubric = ru.rubric; }
+      tr = await ask(TRANSLATE[lang], `Переведи эту статью. Верни тот же JSON.\n\n${JSON.stringify(ru)}`, 'low');
+      if (tr) { tr.slug = art.slug; tr.rubric = ru.rubric; }
     }
     if (!sameShape(ru, tr)) throw new Error(`Перевод на ${lang} не совпал с оригиналом по структуре`);
     const bad = check(tr, lang).filter((x) => !x.startsWith('description'));
     if (bad.length) throw new Error(`Перевод на ${lang} не прошёл проверку: ${bad.join(' | ')}`);
     art[lang] = tr;
+    saveDraft(art);
   }
   fs.mkdirSync(ARTICLES, { recursive: true });
-  fs.writeFileSync(path.join(ARTICLES, slug + '.json'), JSON.stringify(art, null, 2) + '\n');
+  fs.writeFileSync(path.join(ARTICLES, art.slug + '.json'), JSON.stringify(art, null, 2) + '\n');
+  fs.rmSync(DRAFT, { force: true });
   const price = { 'claude-opus-5-5': [4, 20], 'claude-sonnet-5-5': [2, 10] }[MODEL];
-  console.log(`Статья: «${ru.title}» → ${url('ru', slug)}`);
+  console.log(`Статья: «${ru.title}» → ${url('ru', art.slug)}`);
   if (price) console.log(`Расход: ≈ $${(usage.input / 1e6 * price[0] + usage.output / 1e6 * price[1]).toFixed(3)} (${usage.input} + ${usage.output} токенов)`);
   return art;
 }
@@ -582,4 +599,11 @@ function render() {
     console.log('node scripts/blog/blog.js write | render');
     process.exit(1);
   }
-})().catch((e) => { console.error('Ошибка:', e.message); process.exit(1); });
+})().catch((e) => {
+  if (e && e.status === 400 && /credit balance/i.test(e.message || '')) {
+    console.log('::error::На счёте Anthropic закончились деньги. Пополните баланс: console.anthropic.com → Settings → Billing, потом запустите workflow ещё раз.'
+      + (fs.existsSync(DRAFT) ? ' Уже написанный текст сохранён в черновике и платить за него второй раз не придётся.' : ''));
+  }
+  console.error('Ошибка:', e.message);
+  process.exit(1);
+});

@@ -58,6 +58,22 @@ jobs:
           fi
           node scripts/blog/blog.js write
 
+      # Если запуск упал после того, как русский текст уже написан (например, кончился баланс
+      # на переводе), сохраняем черновик в репозиторий — следующий запуск только допереведёт его.
+      - name: Keep the draft for the next run
+        if: failure() && steps.blog.outcome == 'failure'
+        run: |
+          [ -f scripts/blog/draft.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/blog/draft.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Блог: черновик статьи — допишется при следующем запуске"
+          for i in 1 2 3 4; do
+            git push -q origin HEAD:main && { echo "Черновик сохранён"; exit 0; }
+            sleep $((i * 5)); git pull -q --rebase origin main
+          done
+
       - name: Publish
         if: steps.blog.outputs.slug != ''
         env:
@@ -75,6 +91,7 @@ jobs:
             sleep $((i * 5))
             git fetch -q origin main
             git reset -q --hard origin/main
+            rm -f scripts/blog/draft.json   # черновик этой статьи больше не нужен
             mkdir -p scripts/blog/articles
             cp "$RUNNER_TEMP/article.json" "scripts/blog/articles/$SLUG.json"
             node scripts/blog/blog.js render
