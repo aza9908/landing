@@ -1878,24 +1878,24 @@ window.AIRLDelivery = (function () {
   }
   // Результаты агента — только в канал AIRL-diagnostics (AIRL_TELEGRAM_AGENT).
   // Запасного канала нет: во внутренний «Задачи AIRL» диагностика не уходит.
-  function tg() {
-    var t = window.AIRL_TELEGRAM_AGENT || {};
-    if (!t.botToken || !t.chatId) throw new Error("Telegram не настроен в firebase-bridge.js");
-    return t;
-  }
-  function sendMessage(text, html) {
-    var t = tg(), body = { chat_id: t.chatId, text: text, disable_web_page_preview: true };
-    if (html) body.parse_mode = "HTML";
-    return fetch("https://api.telegram.org/bot" + t.botToken + "/sendMessage", {
+  // Отправляет сервер (POST /api/notify): токена бота в браузере нет.
+  function relay(body) {
+    return fetch("/api/notify", {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
     }).then(okJson);
   }
+  function sendMessage(text, html) {
+    return relay({ text: String(text), html: !!html });
+  }
   function sendDocument(blob, filename, caption) {
-    var t = tg(), fd = new FormData();
-    fd.append("chat_id", t.chatId);
-    fd.append("caption", caption.slice(0, 1000));
-    fd.append("document", blob, filename);
-    return fetch("https://api.telegram.org/bot" + t.botToken + "/sendDocument", { method: "POST", body: fd }).then(okJson);
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(String(fr.result).split(",")[1] || ""); };
+      fr.onerror = function () { reject(new Error("не удалось прочитать файл")); };
+      fr.readAsDataURL(blob);
+    }).then(function (b64) {
+      return relay({ text: String(caption || filename).slice(0, 1000), document: { filename: filename, base64: b64 } });
+    });
   }
 
   function groupLine(g) {

@@ -48,9 +48,101 @@ const COOKIE = '__session';
 const COOKIE_ATTRS = `Path=${HUB_PATH}; HttpOnly; Secure; SameSite=Strict`;
 const SESSION_SECONDS = 90 * 24 * 3600;   // вход помнится 90 дней и продлевается при каждом открытии хаба
 
+// ── Сессия хаба зашифрована ─────────────────────────────────────────────────
+// Раньше в cookie лежали логин и пароль в base64: кто увидел cookie, тот узнал
+// пароль. Теперь в cookie — шифротекст AES-256-GCM: без ключа сервера из неё
+// нельзя ни прочитать пароль, ни подделать сессию, ни продлить её срок.
+// Ключ: AIRL_SESSION_SECRET из env-файла, иначе файл session.key в папке данных
+// (создаётся сам), иначе случайный на время жизни процесса.
+const crypto = require('crypto');
+const SESSION_KEY = (() => {
+  if (process.env.AIRL_SESSION_SECRET && process.env.AIRL_SESSION_SECRET.length >= 32) {
+    return crypto.createHash('sha256').update(process.env.AIRL_SESSION_SECRET).digest();
+  }
+  const dir = process.env.AIRL_DATA_DIR;
+  if (dir) {
+    const file = path_.join(dir, 'session.key');
+    try {
+      const k = fs.readFileSync(file);
+      if (k.length === 32) return k;
+    } catch (e) { /* ключа ещё нет */ }
+    try {
+      const k = crypto.randomBytes(32);
+      fs.writeFileSync(file, k, { mode: 0o600, flag: 'wx' });
+      return k;
+    } catch (e) {
+      try { const k = fs.readFileSync(file); if (k.length === 32) return k; } catch (e2) { /* ниже */ }
+    }
+  }
+  return crypto.randomBytes(32);
+})();
+
+function sealSession(basic) {   // basic — «Basic xxx»
+  const iv = crypto.randomBytes(12);
+  const c = crypto.createCipheriv('aes-256-gcm', SESSION_KEY, iv);
+  const body = JSON.stringify({ a: basic.slice(6), e: Date.now() + SESSION_SECONDS * 1000 });
+  const enc = Buffer.concat([c.update(body, 'utf8'), c.final()]);
+  return 'v2.' + Buffer.concat([iv, c.getAuthTag(), enc]).toString('base64url');
+}
+
+function openSession(v) {
+  try {
+    const raw = Buffer.from(v.slice(3), 'base64url');
+    if (raw.length < 29) return null;
+    const d = crypto.createDecipheriv('aes-256-gcm', SESSION_KEY, raw.subarray(0, 12));
+    d.setAuthTag(raw.subarray(12, 28));
+    const s = JSON.parse(Buffer.concat([d.update(raw.subarray(28)), d.final()]).toString('utf8'));
+    if (!s || typeof s.a !== 'string' || !(s.e > Date.now())) return null;
+    return 'Basic ' + s.a;
+  } catch (e) { return null; }
+}
+
+function sessionCookie(basic) {
+  return `${COOKIE}=${sealSession(basic)}; Max-Age=${SESSION_SECONDS}; ${COOKIE_ATTRS}`;
+}
+
 function hubAuth(req) {
-  const m = (req.headers.cookie || '').match(/(?:^|;\s*)__session=([A-Za-z0-9+/=_-]+)/);
-  return m ? 'Basic ' + m[1] : null;
+  const m = (req.headers.cookie || '').match(/(?:^|;\s*)__session=([A-Za-z0-9+/=_.-]+)/);
+  if (!m) return null;
+  if (m[1].startsWith('v2.')) return openSession(m[1]);
+  // Старая cookie (логин:пароль в base64) ещё принимается, чтобы никого не
+  // разлогинить; при следующем открытии хаба она заменяется зашифрованной.
+  // Выключить приём старых cookie: AIRL_HUB_LEGACY_COOKIE=off.
+  if (process.env.AIRL_HUB_LEGACY_COOKIE === 'off') return null;
+  return /^[A-Za-z0-9+/=]+$/.test(m[1]) ? 'Basic ' + m[1] : null;
+}
+
+// ── Защита входа в хаб от перебора паролей ─────────────────────────────────
+// Считаются только неудачные попытки: с одного IP — 10 за 15 минут,
+// на один логин — 30 за час (с любых IP), на весь хаб — 300 за час.
+const loginFails = new Map();
+function failsIn(key, windowMs) {
+  const now = Date.now();
+  const arr = (loginFails.get(key) || []).filter((t) => now - t < windowMs);
+  if (arr.length) loginFails.set(key, arr); else loginFails.delete(key);
+  return arr;
+}
+const LOGIN_LIMITS = [['ip', 10, 15 * 60000], ['user', 30, 3600000], ['all', 300, 3600000]];
+function loginKeys(req, user) {
+  return { ip: 'ip:' + clientIp(req), user: 'user:' + user, all: 'all' };
+}
+function loginBlocked(req, user) {
+  const k = loginKeys(req, user);
+  return LOGIN_LIMITS.some(([n, max, win]) => failsIn(k[n], win).length >= max);
+}
+function loginFailed(req, user) {
+  const k = loginKeys(req, user);
+  for (const [n, , win] of LOGIN_LIMITS) {
+    const arr = failsIn(k[n], win);
+    arr.push(Date.now());
+    loginFails.set(k[n], arr);
+  }
+}
+setInterval(() => { for (const k of [...loginFails.keys()]) failsIn(k, 3600000); }, 600000).unref();
+
+// nginx перед контейнером всегда ставит X-Real-IP; без nginx — адрес сокета.
+function clientIp(req) {
+  return String(req.headers['x-real-ip'] || (req.socket && req.socket.remoteAddress) || 'unknown');
 }
 
 function loginPage(res, status, error, extra, user) {
@@ -78,10 +170,18 @@ function upstream(method, path, auth, cb, body) {
 
 // Чат с агентами: единственное место, где хаб принимает данные от пользователя.
 // Только JSON и только с этой страницы (cookie SameSite=Strict + проверка типа содержимого).
+let kpUploads = 0;
 function hubApiPost(req, res, path, auth) {
   if (!/^application\/json\b/i.test(req.headers['content-type'] || '')) { res.writeHead(415, NO_STORE); return res.end(); }
   // обычные сообщения — до 20 КБ; файл ТЗ для агента КП — до 10 МБ (в JSON он занимает на треть больше)
-  const limit = path === HUB_PATH + 'api/kp' ? 15 * 1024 * 1024 : 20000;
+  const isKp = path === HUB_PATH + 'api/kp';
+  const limit = isKp ? 15 * 1024 * 1024 : 20000;
+  // Не больше трёх загрузок ТЗ одновременно: каждая держит в памяти до 15 МБ.
+  if (isKp) {
+    if (kpUploads >= 3) { res.writeHead(503, { ...NO_STORE, 'Retry-After': '30' }); return res.end(); }
+    kpUploads++;
+    res.on('close', () => { kpUploads--; });
+  }
   const chunks = [];
   let size = 0, big = false;
   req.on('data', (c) => {
@@ -142,11 +242,18 @@ function hubLogin(req, res) {
     const rawUser = f.get('username') || '', pass = f.get('password') || '';
     const shown = rawUser.trim().toLowerCase();
     if (!rawUser.trim() || !pass) return loginPage(res, 401, 'Введите логин и пароль.', null, shown);
+    if (rawUser.length > 64 || pass.length > 256) return loginPage(res, 401, 'Неверный логин или пароль.', null, '');
+    const who = shown.slice(0, 64);
+    if (loginBlocked(req, who)) {
+      return setTimeout(() => loginPage(res, 429, 'Слишком много неудачных попыток входа. Подождите 15 минут и попробуйте снова.',
+        { 'Retry-After': '900' }, shown), 1200);
+    }
     // Пароль проверяет сервер AIRL. Здесь только пробуем частые опечатки ввода по очереди:
     // заглавная буква в логине, пробел по краям, русская или казахская раскладка, нажатый Caps Lock.
     const tries = loginVariants(rawUser, pass);
     const attempt = (i) => {
       if (i >= tries.length) {
+        loginFailed(req, who);
         // небольшая пауза затрудняет перебор паролей
         return setTimeout(() => loginPage(res, 401, 'Неверный логин или пароль. Если браузер сам подставил пароль, сотрите его и введите заново: он мог запомнить старый.', null, tries[0] ? tries[0].u : shown), 1200);
       }
@@ -156,7 +263,7 @@ function hubLogin(req, res) {
         r.resume();
         if (r.statusCode === 200) {
           res.writeHead(303, { ...NO_STORE, Location: HUB_PATH,
-            'Set-Cookie': `${COOKIE}=${token}; Max-Age=${SESSION_SECONDS}; ${COOKIE_ATTRS}` });
+            'Set-Cookie': sessionCookie('Basic ' + token) });
           return res.end();
         }
         if (r.statusCode !== 401) return unavailable(res);
@@ -204,7 +311,10 @@ function proxyHub(req, res, path) {
   if (path === HUB_PATH + 'login' && req.method === 'POST') return hubLogin(req, res);
   if (path === HUB_PATH + 'logout') { res.writeHead(303, { ...NO_STORE, ...clear, Location: HUB_PATH }); return res.end(); }
   if (req.method === 'POST' && path.startsWith(HUB_PATH + 'api/')) {
-    const a = hubAuth(req);
+    // Данные хаб принимает только по зашифрованной сессии: её нельзя подделать,
+    // поэтому большой файл от неавторизованного запроса даже не читается.
+    const m = (req.headers.cookie || '').match(/(?:^|;\s*)__session=(v2\.[A-Za-z0-9_-]+)/);
+    const a = m && openSession(m[1]);
     if (!a) { res.writeHead(401, NO_STORE); return res.end(); }
     return hubApiPost(req, res, path, a);
   }
@@ -238,7 +348,7 @@ function proxyHub(req, res, path) {
     if (local) {
       r.resume();
       if (r.statusCode !== 200) return unavailable(res);
-      const renew = path === HUB_PATH ? { 'Set-Cookie': `${COOKIE}=${auth.slice(6)}; Max-Age=${SESSION_SECONDS}; ${COOKIE_ATTRS}` } : {};
+      const renew = path === HUB_PATH ? { 'Set-Cookie': sessionCookie(auth) } : {};
       res.writeHead(200, { ...NO_STORE, ...renew, 'Content-Type': local[0], 'Content-Length': local[1].length });
       return res.end(req.method === 'HEAD' ? undefined : local[1]);
     }
@@ -349,7 +459,86 @@ function proxyAcme(res, pathname) {
   up.end();
 }
 
+// ── Что сайт не отдаёт ─────────────────────────────────────────────────────
+// Статика раздаётся из корня репозитория, а в нём лежат и служебные файлы:
+// .git, node_modules, скрипты деплоя, исходники функций и сервера. Наружу
+// отдаём только то, что нужно страницам; остальное — 404, будто его нет.
+const PRIVATE_DIRS = new Set(['node_modules', 'deploy', 'functions', 'scripts', 'i18n', 'api',
+  'express-diagnostics', 'hub-server', 'hub-app', 'data']);
+const PRIVATE_FILES = new Set(['server.js', 'package.json', 'package-lock.json', 'firestore.rules',
+  'firebase.json']);
+const PRIVATE_EXT = /\.(md|py|sh|sqlite|db|bak|log|env|key|pem|map|lock|ya?ml|rules|ini|conf)$/i;
+
+function isPrivatePath(rawUrl) {
+  let p;
+  try { p = decodeURIComponent((rawUrl || '/').split('?')[0]); } catch (e) { return true; }
+  if (p.includes('\0') || p.includes('\\')) return true;
+  const parts = p.split('/').filter(Boolean);
+  if (parts.some((s) => s === '..' || (s.startsWith('.') && !(parts[0] === '.well-known')))) return true;
+  if (parts.length && PRIVATE_DIRS.has(parts[0].toLowerCase())) return true;
+  if (parts.length === 1 && PRIVATE_FILES.has(parts[0].toLowerCase())) return true;
+  return PRIVATE_EXT.test(p);
+}
+
+// ── Защитные заголовки на каждый ответ ─────────────────────────────────────
+// HSTS — только HTTPS; nosniff — браузер не исполняет файл не того типа;
+// frame-ancestors/X-Frame-Options — сайт нельзя встроить в чужую страницу
+// (кликджекинг); base-uri/object-src — закрывают частые приёмы XSS;
+// Permissions-Policy — камера, микрофон и геолокация страницам не нужны.
+const SECURITY_HEADERS = {
+  'Strict-Transport-Security': 'max-age=31536000',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Content-Security-Policy': "frame-ancestors 'self'; base-uri 'self'; object-src 'none'",
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
+};
+
+// ── Строгий CSP для панели (admin, stats) ─────────────────────────────────
+// На этих страницах вводится пароль и видны телефоны клиентов. Разрешаем
+// только их собственные встроенные скрипты (по хэшу, считается при старте),
+// Chart.js с cdnjs и запросы к своему API. Даже если в данные попадёт
+// <script> или onerror=…, браузер его не выполнит и никуда ничего не отправит.
+function inlineScriptHashes(file) {
+  try {
+    const html = fs.readFileSync(path_.join(__dirname, file), 'utf8');
+    return [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+      .map((m) => `'sha256-${crypto.createHash('sha256').update(m[1], 'utf8').digest('base64')}'`);
+  } catch (e) { return []; }
+}
+function panelCsp(file) {
+  return [
+    "default-src 'none'",
+    `script-src ${inlineScriptHashes(file).join(' ')} https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js`,
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src https://fonts.gstatic.com",
+    "img-src 'self' data:",
+    "connect-src 'self' https://europe-west1-landing-page-8e314.cloudfunctions.net",
+    "frame-ancestors 'none'", "base-uri 'none'", "form-action 'self'", "object-src 'none'",
+  ].join('; ');
+}
+// Страницы панели меняются без перезапуска сервера (автодеплой перезапускает
+// его только при правке server.js), поэтому CSP пересчитывается, как только
+// у файла сменилось время изменения.
+const panelCache = {};
+function panelCspFor(name) {
+  const file = name + '.html';
+  let mtime = 0;
+  try { mtime = fs.statSync(path_.join(__dirname, file)).mtimeMs; } catch (e) { /* нет файла */ }
+  const c = panelCache[name];
+  if (c && c.mtime === mtime) return c.csp;
+  const csp = panelCsp(file);
+  panelCache[name] = { mtime, csp };
+  return csp;
+}
+const PANEL_RE = /^\/(admin|stats)(\.html)?\/?$/i;
+
 http.createServer(async (req, res) => {
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.setHeader(k, v);
+  if (req.method !== 'GET' && req.method !== 'HEAD' && req.method !== 'POST' && req.method !== 'OPTIONS' &&
+      !LMS_RE.test((req.url || '/').split('?')[0])) {
+    res.writeHead(405); return res.end();
+  }
   const apiPath = (req.url || '/').split('?')[0];
   if (ACME_HOST && ACME_RE.test(apiPath)) return proxyAcme(res, apiPath);
   if (apiPath === '/api' || apiPath.startsWith('/api/')) return api.handle(req, res, apiPath);
@@ -358,6 +547,15 @@ http.createServer(async (req, res) => {
   const path = hubPath(req.url || '/');
   if (path) return proxyHub(req, res, path);
   if (/^\/hub-(app|server)(\/|$)/i.test((req.url || '').split('?')[0])) { res.writeHead(404); return res.end(); }
+  if (isPrivatePath(req.url)) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Not found'); }
+  if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
+  const panel = (req.url || '').split('?')[0].match(PANEL_RE);
+  if (panel) {
+    res.setHeader('Content-Security-Policy', panelCspFor(panel[1].toLowerCase()));
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  }
   await compress(req, res);
-  return handler(req, res, { etag: true, headers: STATIC_CACHE });
+  return handler(req, res, { etag: true, headers: STATIC_CACHE, directoryListing: false });
 }).listen(PORT, () => console.log(`airl.kz landing on :${PORT}`));

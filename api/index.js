@@ -8,6 +8,7 @@
     POST /api/online-registrations   регистрация на онлайн-урок (копия уходит в Google-таблицу)
     GET  /api/groups-public/{code}   есть ли такой код и активен ли он
     POST /api/interview              чат-агент диагностики (с лимитами)
+    POST /api/notify                 уведомление менеджеру в Telegram с сайта (с лимитами)
     GET  /api/files/{key}/{name}     файл агента по ссылке со сроком действия
     GET  /api/health                 {store:true}, если сервер хранит данные
 
@@ -27,7 +28,7 @@ const ORIGIN = (process.env.AIRL_PUBLIC_ORIGIN || 'https://airl.kz').replace(/\/
 const ADMIN_LOGIN = 'admin';
 
 const ROUTE_RE = new RegExp('^/api/(health|leads|express-diagnostics|online-registrations|groups-public/[^/]+|' +
-  'interview|leadStats|onlineRegistrations|group|diagnostics|lesson1|closeGroup|files/[^/]+/[^/]+)$');
+  'interview|notify|leadStats|onlineRegistrations|group|diagnostics|lesson1|closeGroup|files/[^/]+/[^/]+)$');
 
 class HttpError extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -445,9 +446,14 @@ function legacyImport(token) {
 async function guard(req) {
   const { store, legacy } = init();
   const ip = clientIp(req);
-  if (count(`adminfail:${ip}`, 900000).length >= 10) throw new HttpError(429, 'Слишком много попыток. Подождите 15 минут.');
+  // С одного IP — 10 ошибок за 15 минут; со всех IP вместе — 50 за час
+  // (перебор пароля с множества адресов тоже упирается в потолок).
+  if (count(`adminfail:${ip}`, 900000).length >= 10 || count('adminfail:all', HOUR).length >= 50) {
+    throw new HttpError(429, 'Слишком много попыток. Подождите 15 минут.');
+  }
   const deny = () => {
     count(`adminfail:${ip}`, 900000).push(Date.now());
+    count('adminfail:all', HOUR).push(Date.now());
     return new HttpError(401, 'Неверный логин или пароль.');
   };
   const login = req.headers['x-airl-login'];
@@ -614,6 +620,44 @@ async function interview(req, res) {
   send(res, 200, body);
 }
 
+/* --- уведомление менеджеру с сайта ---------------------------------------
+   Раньше браузер слал сообщения в Telegram сам, и токен бота лежал в
+   firebase-bridge.js у каждого посетителя: с ним можно было читать заявки
+   из канала, править и удалять сообщения. Теперь токен есть только у
+   сервера, а сайт присылает сюда текст (и PDF диагностики). Разметку не
+   пропускаем: текст уходит без HTML, так в канал нельзя подсунуть
+   замаскированную ссылку. */
+function plainText(t) {
+  return String(t).replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]*>/g, '')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+}
+
+async function notify(req, res) {
+  limit(req, 'notify', 10, 1000);
+  const b = await readJson(req, 4 * 1024 * 1024);
+  onlyKeys(b, ['text', 'html', 'document']);
+  let msg = text(b, 'text', 12000, 1);
+  if (b.html === true) msg = plainText(msg);
+  msg = '🌐 С сайта airl.kz\n' + msg.slice(0, 4000);
+  const { telegram } = init();
+  if (b.document !== undefined) {
+    const d = b.document;
+    if (!d || typeof d !== 'object' || typeof d.base64 !== 'string' || typeof d.filename !== 'string') {
+      throw new HttpError(400, 'Некорректный файл.');
+    }
+    const name = d.filename.replace(/[^\p{L}\p{N} ._()-]/gu, '').slice(0, 100) || 'file.pdf';
+    if (!/\.pdf$/i.test(name)) throw new HttpError(400, 'Можно прислать только PDF.');
+    const data = Buffer.from(d.base64, 'base64');
+    if (!data.length || data.length > 3 * 1024 * 1024 || data.subarray(0, 5).toString('latin1') !== '%PDF-') {
+      throw new HttpError(400, 'Можно прислать только PDF до 3 МБ.');
+    }
+    const ok = await telegram.sendTelegramDocument('leads', data, name, msg);
+    return send(res, ok ? 200 : 502, { ok });
+  }
+  await telegram.notifyTelegram('leads', msg);
+  send(res, 200, { ok: true });
+}
+
 /* --- маршруты ----------------------------------------------------------- */
 function method(req, ...allowed) {
   if (!allowed.includes(req.method)) throw new HttpError(405, `Только ${allowed.join(' или ')}.`);
@@ -628,6 +672,7 @@ async function route(req, res, pathname) {
   if (name === 'onlineRegistrations') { method(req, 'GET'); return onlineRegistrations(req, res, query); }
   if (name.startsWith('groups-public/')) { method(req, 'GET'); return groupPublic(req, res, name.split('/')[1]); }
   if (name === 'interview') { method(req, 'POST'); return interview(req, res); }
+  if (name === 'notify') { method(req, 'POST'); return notify(req, res); }
   if (name === 'leadStats') { method(req, 'GET'); return leadStats(req, res, query); }
   if (name === 'group') { method(req, 'GET', 'POST'); return group(req, res, query); }
   if (name === 'diagnostics' || name === 'lesson1') { method(req, 'POST'); return agent(req, res, name); }

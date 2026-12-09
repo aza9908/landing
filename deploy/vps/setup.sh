@@ -69,9 +69,36 @@ if grep -rlsE "server_name([[:space:]]+[^;[:space:]]+)*[[:space:]]+(www\.)?airl\
   echo "Another nginx site already claims airl.kz (listed above) — refusing to continue."; exit 1
 fi
 NAMES="airl.kz www.airl.kz online.airl.kz"
+# Общие настройки проксирования в контейнер лендинга.
+UP='
+        proxy_pass http://127.0.0.1:'"$PORT"';
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;'
+# Защита от перебора и наводнения запросами (лимиты на один IP):
+#  - вход в хаб — 10 попыток в минуту; API форм и панели — 5 запросов в секунду;
+#  - весь сайт — 50 запросов в секунду с запасом 200 (с запасом на мобильные
+#    сети, где один IP у многих абонентов; посетители и
+#    поисковые/ИИ-краулеры в него укладываются, флуд — нет);
+#  - сканеры уязвимостей (sqlmap, nikto и т. п.) и пустой User-Agent — 403.
 PROXY='
     location /.well-known/acme-challenge/ { root '"$WEBROOT"'; }
+    if ($airl_bad_bot) { return 403; }
+    location ~ /\.(?!well-known/) { return 404; }
+    location = /airl-hub/login {
+        limit_req zone=airl_login burst=5 nodelay;'"$UP"'
+    }
+    location ^~ /api/ {
+        limit_req zone=airl_api burst=30 nodelay;'"$UP"'
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+    }
     location / {
+        limit_req zone=airl_req burst=200 nodelay;
+        limit_conn airl_conn 100;
         proxy_pass http://127.0.0.1:'"$PORT"';
         proxy_http_version 1.1;
         proxy_set_header Host $host;
@@ -140,9 +167,16 @@ CERT=/etc/letsencrypt/live/airl.kz/fullchain.pem
 {
   echo "# Managed by landing/deploy/vps/setup.sh — edits are overwritten."
   echo 'map $http_upgrade $connection_upgrade_airl { default upgrade; "" close; }'
+  echo 'limit_req_zone $binary_remote_addr zone=airl_req:10m rate=50r/s;'
+  echo 'limit_req_zone $binary_remote_addr zone=airl_api:10m rate=5r/s;'
+  echo 'limit_req_zone $binary_remote_addr zone=airl_login:10m rate=10r/m;'
+  echo 'limit_conn_zone $binary_remote_addr zone=airl_conn:10m;'
+  echo 'map $http_user_agent $airl_bad_bot { default 0; "" 1; ~*(sqlmap|nikto|nmap|masscan|zgrab|nuclei|acunetix|wpscan|dirbuster|gobuster|ffuf|feroxbuster|havij|netsparker|jorgee) 1; }'
   echo "server {"
   echo "    listen 80; listen [::]:80;"
   echo "    server_name $NAMES;"
+  echo "    server_tokens off;"
+  echo "    limit_req_status 429; limit_conn_status 429;"
   echo "    client_max_body_size 25m;"
   if [ -f "$CERT" ]; then
     echo '    location /.well-known/acme-challenge/ { root '"$WEBROOT"'; }'
@@ -153,6 +187,8 @@ CERT=/etc/letsencrypt/live/airl.kz/fullchain.pem
     # [::]:443 без http2 — как у остальных сайтов сервера: опции сокета общие на всех.
     echo "    listen 443 ssl http2; listen [::]:443 ssl;"
     echo "    server_name $NAMES;"
+    echo "    server_tokens off;"
+    echo "    limit_req_status 429; limit_conn_status 429;"
     echo "    client_max_body_size 25m;"
     echo "    ssl_certificate $CERT;"
     echo "    ssl_certificate_key /etc/letsencrypt/live/airl.kz/privkey.pem;"

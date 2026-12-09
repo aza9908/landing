@@ -70,6 +70,9 @@ function validateDepartment(v) {
   if (DEPARTMENTS.includes(v)) return v;
   const custom = clampString(v, MAX_CUSTOM_DEPARTMENT_LEN);
   if (custom.length < 2) throw new Error("Неизвестное направление.");
+  // Своё название — только буквы, цифры, пробелы и простая пунктуация:
+  // никакой HTML-разметки и спецсимволов, которые могли бы стать кодом.
+  if (!/^[\p{L}\p{N} .,()\/+-]+$/u.test(custom)) throw new Error("Название направления: только буквы, цифры и пробелы.");
   return custom;
 }
 
