@@ -628,7 +628,7 @@ a { color: inherit; text-decoration: none; }
 .lp-bg {
   background:
     radial-gradient(circle at 50% 42%, transparent 0%, #03030655 60%, #030306 100%),
-    url('/lp-hero-bg.png') center top / cover no-repeat,
+    url('/lp-hero-bg.webp') center top / cover no-repeat,
     #030306;
 }
 
@@ -1065,7 +1065,7 @@ a { color: inherit; text-decoration: none; }
 
 
 /* ── v10: читаемость на тёмном фоне ──
-   Фон /lp-hero-bg.png — яркая пиксельная сетка. Тонкий серый Victor Mono
+   Фон /lp-hero-bg.webp — яркая пиксельная сетка. Тонкий серый Victor Mono
    с прозрачностью 45–60 % на ней сливался. Притемняем фон под контентом,
    текст делаем светлее и плотнее, карточкам даём плотную подложку. */
 html:not([data-theme='light']) .lp-bg::after {

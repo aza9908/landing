@@ -11,7 +11,8 @@
        scripts/blog/blog.js there: `render`, then `write` with BLOG_FAKE (a
        generated article, no network, no API key), then `render` again to make
        sure the output is stable.
-    4. Links: every local href/src in tracked *.html files must point to a file.
+    4. Links: every local href/src in tracked *.html files and url(...) in
+       tracked *.css files must point to a file.
 
   Nothing in the repo is changed: the check fails if `git status` differs
   before and after.
@@ -106,7 +107,7 @@ const PRIVATE = [
 // Public files the site and its workflows rely on.
 const PUBLIC = [
   ['/', /<html/i], ['/blog/', /<html/i], ['/kk/', /<html/i], ['/en/', /<html/i],
-  ['/landing.css', /lp-hero-bg/], ['/robots.txt', /./], ['/sitemap.xml', /<urlset/], ['/llms.txt', /./],
+  ['/landing.css', /lp-hero-bg/], ['/lp-hero-bg.webp', /./], ['/robots.txt', /./], ['/sitemap.xml', /<urlset/], ['/llms.txt', /./],
   // IndexNow key file: .github/workflows/indexnow.yml waits for it on airl.kz.
   ['/23dd6fdba3b2fc2795580228b6ffc85a.txt', /^23dd6fdba3b2fc2795580228b6ffc85a/],
 ];
@@ -300,6 +301,23 @@ function checkLinks() {
     }
   }
   if (!bad) ok(`${count} links in ${files.length} pages`);
+
+  section('url(...) in *.css');
+  const css = gitFiles('*.css') || [];
+  let cssCount = 0, cssBad = 0;
+  for (const f of css) {
+    const text = fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const m of text.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) {
+      const raw = m[1].trim();
+      if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(raw)) continue;
+      const u = raw.split('#')[0].split('?')[0];
+      const p = u.startsWith('/') ? u : path.posix.join('/', path.posix.dirname(f), u);
+      cssCount++;
+      const abs = path.join(ROOT, decodeURIComponent(p));
+      if (!(fs.existsSync(abs) && fs.statSync(abs).isFile())) { cssBad++; fail(`${f}: url(${raw})`); }
+    }
+  }
+  if (!cssBad) ok(`${cssCount} urls in ${css.length} stylesheets`);
 }
 
 // ------------------------------------------------------------------ main
