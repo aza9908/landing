@@ -1,0 +1,32 @@
+name: Checks
+
+# Smoke check for every PR and every push to main: syntax, the server on a
+# temp data folder, the blog generator in BLOG_FAKE mode, internal links.
+# Uses no secrets and touches nothing outside the runner.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - run: npm run check
