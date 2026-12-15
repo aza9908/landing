@@ -9,7 +9,7 @@ ME=$(curl -s4 --max-time 10 https://api.ipify.org || true)
 [ -n "$ME" ] || exit 0
 have=$(openssl x509 -in "$CERT" -noout -ext subjectAltName 2>/dev/null || true)
 need=""
-for d in airl.kz www.airl.kz online.airl.kz; do
+for d in airl.kz www.airl.kz online.airl.kz bizedu.airl.kz; do
   ip=$( (getent ahostsv4 "$d" || true) | awk '{print $1}' | sort -u | tr '\n' ' ')
   case " $ip " in *" $ME "*) ;; *) continue;; esac
   echo "$have" | grep -q "DNS:$d\\b" || need="$need $d"

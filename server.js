@@ -427,6 +427,17 @@ function isOnlineHost(req) {
   return ONLINE_HOST_RE.test(host);
 }
 
+// ── AI for Business: https://bizedu.airl.kz/ ───────────────────────────────
+// Отдельный сайт на поддомене. Все его файлы лежат в папке bizedu/:
+// bizedu.airl.kz/ → bizedu/index.html, /img/… → bizedu/img/….
+// Страницы airl.kz, /lms и хаб с этого адреса не открываются.
+const BIZEDU_HOST_RE = /^bizedu\.airl\.kz(:\d+)?$/i;
+
+function isBizeduHost(req) {
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
+  return BIZEDU_HOST_RE.test(host);
+}
+
 // Картинки, видео и шрифты кэширует CDN Firebase. Без Cache-Control каждый
 // кусок видео шёл с контейнера заново (~0,4 с на запрос), и ролики кейсов
 // подвисали. Чтобы заменить файл сразу, меняйте ?v= в ссылке на него.
@@ -543,6 +554,8 @@ http.createServer(async (req, res) => {
   if (ACME_HOST && ACME_RE.test(apiPath)) return proxyAcme(res, apiPath);
   if (apiPath === '/api' || apiPath.startsWith('/api/')) return api.handle(req, res, apiPath);
   if (isOnlineHost(req) && ONLINE_PAGE_RE.test(req.url || '/')) req.url = '/online' + (req.url || '/');
+  // /index.html → / : иначе serve-handler уводит на /bizedu/index, которого с поддомена нет
+  if (isBizeduHost(req)) req.url = '/bizedu' + (req.url || '/').replace(/^\/index(\.html)?(?=\?|$)/i, '/');
   if (LMS_RE.test((req.url || '/').split('?')[0])) return proxyLms(req, res);
   const path = hubPath(req.url || '/');
   if (path) return proxyHub(req, res, path);

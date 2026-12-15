@@ -26,7 +26,7 @@ reaches() {
 }
 
 DOMAINS=""
-for d in airl.kz www.airl.kz online.airl.kz; do
+for d in airl.kz www.airl.kz online.airl.kz bizedu.airl.kz; do
   dns=$( (getent ahostsv4 "$d" || true) | awk '{print $1}' | sort -u | tr '\n' ' ')
   WHY=""
   if [ -n "$dns" ] && reaches "$d"; then
