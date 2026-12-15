@@ -8,7 +8,7 @@ echo "== nginx site:"; grep -E 'server_name|listen|ssl_certificate ' /etc/nginx/
 echo "== certificate:"; (openssl x509 -in /etc/letsencrypt/live/airl.kz/fullchain.pem -noout -enddate -ext subjectAltName 2>/dev/null) || echo "none yet"
 ns() { (dig +short NS "$1" 2>/dev/null || host -t ns "$1" 2>/dev/null | awk '{print $NF}' || nslookup -type=ns "$1" 2>/dev/null | awk '/nameserver/{print $NF}') | tr '\n' ' '; }
 echo "== DNS provider (NS of airl.kz): $(ns airl.kz)"
-for h in airl.kz www.airl.kz online.airl.kz server.airl.kz; do
+for h in airl.kz www.airl.kz online.airl.kz bizedu.airl.kz server.airl.kz; do
   printf '  %-18s → %s\n' "$h" "$( (getent ahostsv4 "$h" || true) | awk '{print $1}' | sort -u | tr '\n' ' ')"
 done
 echo "  AAAA airl.kz: $(getent ahostsv6 airl.kz | awk '{print $1}' | sort -u | tr '\n' ' ')"
@@ -22,7 +22,7 @@ for n in $(ns airl.kz); do
     "$(dig +short +time=4 +tries=1 @"$n" online.airl.kz A 2>/dev/null | tr '\n' ' ')"
 done
 echo "== each name as a visitor gets it (certificate verified strictly, no -k):"
-for h in airl.kz www.airl.kz online.airl.kz; do
+for h in airl.kz www.airl.kz online.airl.kz bizedu.airl.kz; do
   printf '  http://%-16s → %s\n' "$h" "$(curl -s -o /dev/null --max-time 10 -w '%{http_code} %{redirect_url}' --resolve "$h:80:127.0.0.1" "http://$h/")"
   printf '  https://%-15s → %s\n' "$h" "$(curl -sS --max-time 10 --resolve "$h:443:127.0.0.1" -o /tmp/.airl-page -w '%{http_code} %{redirect_url}' "https://$h/" 2>&1 | tail -1) $(grep -o '<title>[^<]*' /tmp/.airl-page 2>/dev/null | head -1 | cut -c8-70)"
 done

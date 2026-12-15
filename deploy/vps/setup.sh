@@ -68,7 +68,7 @@ mkdir -p "$WEBROOT"
 if grep -rlsE "server_name([[:space:]]+[^;[:space:]]+)*[[:space:]]+(www\.)?airl\.kz([[:space:]]|;)" /etc/nginx/sites-enabled /etc/nginx/conf.d | grep -v "/airl.kz$"; then
   echo "Another nginx site already claims airl.kz (listed above) — refusing to continue."; exit 1
 fi
-NAMES="airl.kz www.airl.kz online.airl.kz"
+NAMES="airl.kz www.airl.kz online.airl.kz bizedu.airl.kz"
 # Общие настройки проксирования в контейнер лендинга.
 UP='
         proxy_pass http://127.0.0.1:'"$PORT"';
@@ -248,7 +248,7 @@ Persistent=true
 [Install]
 WantedBy=timers.target
 UNIT
-# Сертификат сам расширяется на поддомены (www, online), когда их DNS начинает
+# Сертификат сам расширяется на поддомены (www, online, bizedu), когда их DNS начинает
 # указывать на этот сервер: проверка раз в 10 минут, выпуск не чаще раза в час.
 install -m 755 "$APP_DIR/deploy/vps/cert-watch.sh" /usr/local/bin/airl-landing-cert-watch
 install -m 755 "$APP_DIR/deploy/vps/enable-https.sh" /usr/local/bin/airl-landing-enable-https
