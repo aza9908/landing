@@ -48,7 +48,7 @@ section{padding-top:clamp(64px,8vw,112px)!important}
 @media(max-width:940px){.nav nav{display:none}.nav{justify-content:space-between}}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:36px}.hero .pic{height:380px;min-height:0}}
 </style>
-<header class="nav"><a href="https://airl.kz/" aria-label="AI Research Labs, главный сайт"><img src="img/logo-white.png" width="440" height="140" alt="AI Research Labs"></a><nav aria-label="Разделы"><a href="#tasks">Задачи</a><a href="#format">Формат</a><a href="#case">Кейс</a><a href="#team">Команда</a><a href="#faq">Вопросы</a></nav><a class="btn lt" data-wa href="https://wa.me/77779659601">Обсудить задачу</a></header>
+<header class="nav"><a href="https://airl.kz/" aria-label="AI Research Labs, главный сайт"><img src="img/logo-white.png" width="440" height="140" alt="AI Research Labs"></a><nav aria-label="Разделы"><a href="#tasks">Задачи</a><a href="#format">Формат</a><a href="#case">Кейсы</a><a href="#team">Команда</a><a href="#faq">Вопросы</a></nav><a class="btn lt" data-wa href="https://wa.me/77779659601">Обсудить задачу</a></header>
 <main>
 <div class="w hero">
 <div><h1>AI for <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="g" x1="60" y1="0" x2="60" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#b7e087"/><stop offset=".35" stop-color="#8fd0c9"/><stop offset=".68" stop-color="#8f7bf0"/><stop offset="1" stop-color="#e08bd4"/></linearGradient></defs><path d="M60 6C63 34 66 42 74 50 82 58 90 61 114 60 90 63 82 66 74 74 66 82 63 90 60 114 57 90 54 82 46 74 38 66 30 63 6 60 30 57 38 54 46 46 54 38 57 30 60 6Z" stroke="url(#g)" stroke-width="3.5" stroke-linejoin="round" fill="none"/></svg><br>Business</h1>
@@ -117,6 +117,48 @@ section{padding-top:clamp(64px,8vw,112px)!important}
 </div><figure><img src="img/pingwin.jpg" width="1200" height="900" loading="lazy" alt="Команда PINGWIN Entertainment Group на встрече с AIRL"><figcaption>Команда PINGWIN Entertainment Group на встрече с AIRL, Астана</figcaption></figure></div>
 <p class="fine">Это результат одной компании. У вас он будет зависеть от задач, данных и времени команды.</p></div></section>
 
+<style>
+.cases-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:16px;margin-top:32px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.cc{scroll-snap-align:start;background:#fff;border-radius:24px;padding:12px 12px 24px;color:var(--mute);display:flex;flex-direction:column}
+.cv{position:relative;display:block;width:100%;aspect-ratio:9/16;max-height:520px;border:0;padding:0;border-radius:16px;overflow:hidden;background:var(--black);cursor:pointer}
+.cv img,.cv video{width:100%;height:100%;object-fit:cover;display:block}
+.cv span{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:#ffffffe6;color:var(--ink);display:grid;place-items:center;font-size:24px;padding-left:4px;transition:transform .2s}.cv:hover span{transform:scale(1.08)}
+.ct2{padding:20px 12px 0}.ct2 .tag{margin-bottom:14px}.ct2 h3{color:var(--ink);font-size:clamp(21px,1.8vw,24px);margin-bottom:12px}.ct2 p{font-size:16px}.ct2 p+p{margin-top:10px}.ct2 strong{color:var(--ink);font-weight:500}
+.ct2 details{margin-top:12px}.ct2 summary{cursor:pointer;color:var(--violet);font-size:16px}.ct2 details p{margin-top:10px}
+.cases-nav{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:20px}.cases-nav .arr{display:flex;gap:8px}
+.arr button{width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:20px;cursor:pointer}.arr button:hover{background:var(--indigo)}
+@media(min-width:1100px){.cases-row{grid-auto-columns:calc((100% - 32px)/3)}}
+@media(max-width:620px){.cases-row{grid-auto-columns:82%}}
+</style>
+<section class="w" id="cases"><h2>Что собрали участники наших программ</h2><p class="lead">Руководители и специалисты без опыта в коде. Нажмите на видео, чтобы посмотреть историю.</p>
+<div class="cases-row" tabindex="0" aria-label="Кейсы участников">
+<article class="cc">
+<button class="cv" type="button" data-src="https://airl.kz/ai-for-work/cases/media/aigerim.mp4?v=3" aria-label="Смотреть видео: Айгерим"><img src="https://airl.kz/ai-for-work/cases/media/aigerim.jpg?v=3" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true">▶</span></button>
+<div class="ct2"><span class="tag">Айгерим · Управляющий директор IT-компании</span><h3>Личный кабинет пациента и CRM для аптек — с обеда до пяти вечера</h3><p><strong>Результат.</strong> Всё это собрано за один день — с обеда до 17:00. Вместо журнала у бизнеса появилась цифровая история каждого пациента.</p><details><summary>Вся история</summary><p><strong>Кто.</strong> Айгерим — управляющий директор IT-компании. «Работаю в IT, но никогда не кодила». На воркшопе назначила себя бизнес-аналитиком и вайб-кодером и взяла задачу из бизнеса родителей: у них аптеки и процедурные кабинеты.</p><p><strong>Проблема.</strong> Лекарства учитываются в системе автоматически, а процедуры до сих пор записывают в бумажный журнал. Пациент не видит своей истории, руководитель — общей картины.</p><p><strong>Что сделала с ИИ.</strong> Личный кабинет пациента: после входа он видит хронологию анализов, какие капельницы ставили, какие рекомендации дал врач, сколько раз был в аптеке и сколько стоил визит. Плюс дашборд руководителя и CRM-система с пациентами и процедурами.</p></details></div>
+</article>
+<article class="cc">
+<button class="cv" type="button" data-src="https://airl.kz/ai-for-work/cases/media/kairat.mp4?v=3" aria-label="Смотреть видео: Кайрат"><img src="https://airl.kz/ai-for-work/cases/media/kairat.jpg?v=3" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true">▶</span></button>
+<div class="ct2"><span class="tag">Кайрат · Юрист нефтегазовой компании</span><h3>Сборщик тендерных заявок, который находит «заточку» под поставщика</h3><p><strong>Результат.</strong> Обе цели достигнуты. Уже на первой проверке инструмент нашёл несколько пунктов техспецификации, заточенных под конкретного поставщика.</p><details><summary>Вся история</summary><p><strong>Кто.</strong> Кайрат — юрист по закупкам в нефтегазовой компании. Каждый тендер — это десятки требований и документов, и команде нужно понимать, что именно собирать.</p><p><strong>Две цели.</strong> Первая — собрать конкурсную заявку так, чтобы всем было понятно, как её собирать. Вторая — находить в техспецификациях заточку под конкретного поставщика.</p><p><strong>Что сделал с ИИ.</strong> «Сборщик конкурсных заявок»: загружаешь тендерную документацию — получаешь чек-лист документов и сверку с папкой компании. Второй модуль разбирает техспецификацию, сам ищет информацию в интернете и показывает, под кого она примерно написана. Плюс отдельная страница с описанием инструмента.</p></details></div>
+</article>
+<article class="cc">
+<button class="cv" type="button" data-src="https://airl.kz/ai-for-work/cases/media/danil.mp4?v=3" aria-label="Смотреть видео: Данил"><img src="https://airl.kz/ai-for-work/cases/media/danil.jpg?v=3" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true">▶</span></button>
+<div class="ct2"><span class="tag">Данил · Системный администратор IT-компании</span><h3>Увольнение или отпуск сотрудника — права и лицензии меняются сами</h3><p><strong>Результат.</strong> «Это значительно облегчило нашу работу». Или, как говорит сам Данил: «ИИ делает сложное простым».</p><details><summary>Вся история</summary><p><strong>Кто.</strong> Данил — системный администратор. Его цель была простой: сократить объём ручной работы и упростить процессы.</p><p><strong>Проблема.</strong> Учётные записи и права доступа живут в двух порталах Microsoft 365. Каждое увольнение или отпуск — это ручное отключение доступов к папкам, файлам и почте.</p><p><strong>Что сделал с ИИ.</strong> Объединил систему с порталами Microsoft 365. У каждого отдела свои права, менять отделы могут только кадры и руководство. Ставишь сотруднику статус «уволен» или «в отпуске» — и через Admin Center сразу отключаются права, освобождается лицензия, а почта остаётся доступной ещё 30 дней, чтобы передать её замещающему.</p></details></div>
+</article>
+<article class="cc">
+<button class="cv" type="button" data-src="https://airl.kz/ai-for-work/cases/media/firia.mp4?v=3" aria-label="Смотреть видео: Фирия"><img src="https://airl.kz/ai-for-work/cases/media/firia.jpg?v=3" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true">▶</span></button>
+<div class="ct2"><span class="tag">Фирия · Стратегический эксперт по развитию бизнеса</span><h3>Сайт и система контроля стратегий для клиентов — без программиста</h3><p><strong>Результат.</strong> «Мне осталось просто загружать туда данные». По каждому клиенту — понятный контроль. «Был барьер, но всё-таки я это сделала».</p><details><summary>Вся история</summary><p><strong>Кто.</strong> Фирия — эксперт по систематизации и развитию бизнеса, 20 лет в бизнесе. Работает с собственниками: пишет им стратегии и каждый месяц проверяет, каких шагов они достигли.</p><p><strong>Проблема.</strong> Стратегии, доходы и маржа по каждому клиенту — это таблицы, в которых «очень много цифр». Следить за ними вручную тяжело.</p><p><strong>Что сделала с ИИ.</strong> Сайт «Бизнес-партнёр собственника» с её историей, форматом работы и записью на знакомство. И рабочий инструмент: по каждому проекту видны доход, маржа и вся статистика, а главное — как выполняются стратегические задачи.</p></details></div>
+</article>
+<article class="cc">
+<button class="cv" type="button" data-src="https://airl.kz/ai-for-work/cases/media/alfira.mp4?v=3" aria-label="Смотреть видео: Альфира"><img src="https://airl.kz/ai-for-work/cases/media/alfira.jpg?v=3" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true">▶</span></button>
+<div class="ct2"><span class="tag">Альфира · Проектный менеджер школы китайского языка</span><h3>Заявки, задачи учителей и Telegram-бот для учеников</h3><p><strong>Результат.</strong> Вместо ручной работы в Google Диске — система, где у каждого свои задачи, а ученики занимаются в Telegram.</p><details><summary>Вся история</summary><p><strong>Кто.</strong> Альфира — проектный менеджер в школе китайского языка.</p><p><strong>Проблема.</strong> «Моя большая боль была в том, что я обрабатывала всех студентов сама через Google Диск»: заявки, расписание, материалы — всё вручную.</p><p><strong>Что сделала с ИИ.</strong> Сайт, где слушатели оставляют заявку, а она сразу попадает к менеджеру. Кабинет, где каждый сотрудник видит свои задачи на сегодня. Отдельный аккаунт для учителей с материалами для учеников. И Telegram-бот для учеников: слушаешь, смотришь на картинку, отвечаешь «верно» или «неверно», смотришь уроки и свои результаты, тренируешь произношение.</p></details></div>
+</article>
+<article class="cc">
+<button class="cv" type="button" data-src="https://airl.kz/ai-for-work/cases/media/aina.mp4?v=3" aria-label="Смотреть видео: Участник воркшопа"><img src="https://airl.kz/ai-for-work/cases/media/aina.jpg?v=3" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true">▶</span></button>
+<div class="ct2"><span class="tag">Участник воркшопа · Личный проект для семьи</span><h3>«Айна» — своя умная колонка вместо «Алисы»</h3><p><strong>Вывод.</strong> Вайб-кодинг — это не только про работу. Если есть идея, её можно собрать самому.</p><details><summary>Вся история</summary><p><strong>Идея.</strong> У участника воркшопа по AI-трансформации был личный проект для семьи. Он задумался: почему бы не собрать свою станцию вместо готовой колонки?</p><p><strong>Что сделал с ИИ.</strong> Благодаря вайб-кодингу собрал голосового ассистента «Айна». Она синхронизирована со Spotify: «Айна, поставь Меладзе» — и музыка играет. Распознаёт жанры, узнаёт голоса членов семьи и обращается к каждому по имени, а гостей приветствует.</p><p><strong>Дальше.</strong> Следующий шаг — отдельный гаджет, который будет распознавать голос ещё чище.</p></details></div>
+</article>
+</div>
+<div class="cases-nav"><div class="arr"><button type="button" data-dir="-1" aria-label="Предыдущие кейсы">←</button><button type="button" data-dir="1" aria-label="Следующие кейсы">→</button></div><a class="btn" href="https://airl.kz/ai-for-work/cases/" target="_blank" rel="noopener">Все кейсы на airl.kz</a></div></section>
+
 <style>.ph{grid-template-columns:repeat(3,minmax(0,1fr))}.ph .card{padding:12px 12px 24px}.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}.ph h3{margin:20px 12px 8px}.ph p{margin:0 12px;font-size:16px}@media(max-width:820px){.ph{grid-template-columns:minmax(0,1fr)}}</style>
 <section class="w" id="clients"><h2>С кем мы уже работали</h2>
 <div class="grid ph">
@@ -164,6 +206,14 @@ const msg='Здравствуйте! Хочу обсудить программ�
 links.forEach(a=>{a.href='https://wa.me/77779659601?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener'});
 go.textContent=t.length?'Отправить мои задачи ('+t.length+')':'Обсудить свою задачу'};
 boxes.forEach(b=>b.addEventListener('change',upd));upd();
+}</script>
+<script>{
+const row=document.querySelector('.cases-row');
+document.querySelectorAll('.arr button').forEach(b=>b.addEventListener('click',()=>{const c=row.querySelector('.cc');row.scrollBy({left:(c.offsetWidth+16)*+b.dataset.dir,behavior:'smooth'})}));
+row.addEventListener('click',e=>{const b=e.target.closest('.cv');if(!b)return;
+row.querySelectorAll('video').forEach(v=>v.pause());
+const v=document.createElement('video');v.src=b.dataset.src;v.controls=true;v.playsInline=true;v.autoplay=true;v.poster=b.querySelector('img').src;
+const d=document.createElement('div');d.className='cv';d.appendChild(v);b.replaceWith(d);v.play().catch(()=>{})});
 }</script>
 </body>
 </html>
