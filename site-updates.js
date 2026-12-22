@@ -428,6 +428,48 @@
     });
   }
 
+  // Карточка прошедшего мероприятия → страница с рассказом и фото (/events/…).
+  // Страницы собирает scripts/events/build.js из scripts/events/data.js.
+  const EVENT_PAGES = {
+    '/events/img/pavlodar-1.jpg': 'pavlodar-memorandum',
+    '/event-almaty-dirui-kazakhstan.jpg': 'dirui-kazakhstan',
+    '/event-master-coffee.jpg': 'master-coffee',
+    '/event-astana-aitu-sunday-open-nov.jpg': 'aitu-sunday-open-november',
+    '/event-tashkent-orzu-medical.jpg': 'orzu-medical-tashkent',
+    '/event-almaty-yassa-workshop.jpg': 'yassa-education-almaty',
+    '/event-yassa-ai-transformation.jpg': 'yassa-education-astana',
+    '/event-astana-msu-seminar.jpg': 'msu-seminar',
+    '/event-astana-aitu-sunday-open.jpg': 'aitu-sunday-open-faculty',
+    '/event-almaty-kaizen-vibecoding.jpg': 'kaizen-center-almaty',
+    '/event-pingwin-premium.jpg': 'pingwin-premium',
+    '/event-pingwin-premium-2.jpg': 'pingwin-premium',
+    '/event-almaty-women-business.jpg': 'almaty-women-business',
+    '/event-almaty-ai-levels.jpg': 'almaty-entrepreneurs',
+    '/event-astana-agi.jpg': 'astana-business-club',
+  };
+  const EVENTS_ALL = { ru: 'Все новости и мероприятия', kk: 'Барлық жаңалықтар мен іс-шаралар', en: 'All news and events' }[LANG];
+
+  function linkPastEvents() {
+    document.querySelectorAll('.past-card').forEach((card) => {
+      const img = card.querySelector('.past-img');
+      const title = card.querySelector('.past-title');
+      const slug = img && EVENT_PAGES[img.getAttribute('src')];
+      if (!slug || !title || title.querySelector('a')) return;
+      const link = document.createElement('a');
+      link.href = P(`/events/${slug}`);
+      link.className = 'past-link';
+      link.textContent = title.textContent;
+      title.replaceChildren(link);
+    });
+    const grid = document.querySelector('.past-grid');
+    if (!grid || document.querySelector('.past-all')) return;
+    const all = document.createElement('a');
+    all.href = P('/events/');
+    all.className = 'past-all';
+    all.textContent = EVENTS_ALL;
+    grid.after(all);
+  }
+
   // Preserve the existing detail buttons while making program pages discoverable.
   function linkProgramHeadings() {
     const programs = [
@@ -450,7 +492,6 @@
     { name: 'Kaizen Center', logo: '/partner-kaizen.png' },
     { name: 'Astana IT University', logo: '/partner-aitu.png' },
     { name: 'Yassa Education', logo: '/partner-yassa.png' },
-    { name: 'Q.ai', logo: '/partner-qai.png', small: true },
     {
       name: {
         ru: 'Казахстанский филиал МГУ имени М. В. Ломоносова',
@@ -459,6 +500,20 @@
       },
       logo: '/partner-mgu.png',
       wide: true,
+    },
+    {
+      name: { ru: 'Торайгыров университет', kk: 'Торайғыров университеті', en: 'Toraighyrov University' },
+      logo: '/partner-tou.png',
+    },
+    {
+      // Знак колледжа без названия: подписываем рядом.
+      name: {
+        ru: 'Высший колледж информационных технологий',
+        kk: 'Ақпараттық технологиялар жоғары колледжі',
+        en: 'Higher College of Information Technologies',
+      },
+      logo: '/partner-vkit.png',
+      caption: true,
     },
   ];
   const PARTNERS_UI = {
@@ -488,9 +543,10 @@
     // сдвиг на -50% зацикливается без шва. Читалкам экрана — только первый набор.
     const REPEAT = 4;
     const card = (p, hidden) =>
-      `<li class="partners-card${p.wide ? ' partners-card--wide' : ''}${p.small ? ' partners-card--small' : ''}"` +
+      `<li class="partners-card${p.wide ? ' partners-card--wide' : ''}${p.caption ? ' partners-card--caption' : ''}"` +
       `${hidden ? ' aria-hidden="true"' : ''}>` +
-      `<img src="${p.logo}" alt="${hidden ? '' : (p.name[LANG] || p.name)}" loading="lazy" decoding="async" /></li>`;
+      `<img src="${p.logo}" alt="${hidden || p.caption ? '' : (p.name[LANG] || p.name)}" loading="lazy" decoding="async" />` +
+      `${p.caption ? `<span class="partners-caption">${p.name[LANG]}</span>` : ''}</li>`;
     const half = (copy) =>
       Array.from({ length: REPEAT }, (_, r) => PARTNERS.map((p) => card(p, copy || r > 0)).join('')).join('');
 
@@ -683,6 +739,7 @@
     setTimeout(bindTeamCardTaps, 800);
     setTimeout(bindTeamCardTaps, 2500);
     linkTeamCards();
+    linkPastEvents();
     linkProgramHeadings();
     setTimeout(linkTeamCards, 2500);
     window.addEventListener('resize', placeHeroStar);
