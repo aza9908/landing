@@ -80,9 +80,9 @@ function freePort() {
   });
 }
 
-function request(port, urlPath, method = 'GET') {
+function request(port, urlPath, method = 'GET', headers = {}) {
   return new Promise((resolve) => {
-    const req = http.request({ host: '127.0.0.1', port, path: urlPath, method, timeout: 10000 }, (res) => {
+    const req = http.request({ host: '127.0.0.1', port, path: urlPath, method, headers, timeout: 10000 }, (res) => {
       let body = '';
       res.setEncoding('utf8');
       res.on('data', (c) => { if (body.length < 200000) body += c; });
@@ -161,6 +161,13 @@ async function checkServer() {
     const home = await request(port, '/');
     if (home.headers['x-content-type-options'] === 'nosniff' && home.headers['strict-transport-security']) ok('security headers on /');
     else fail('security headers missing on /');
+
+    // The old address must send every page to the same page on airl.kz.
+    for (const h of ['host', 'x-forwarded-host']) {
+      const old = await request(port, '/kk/blog/?a=1', 'GET', { [h]: 'airl.magauin.kz' });
+      if (old.status === 301 && old.headers.location === 'https://airl.kz/kk/blog/?a=1') ok(`airl.magauin.kz (${h}) -> 301 airl.kz`);
+      else fail(`airl.magauin.kz (${h}) -> ${old.status} ${old.headers.location}`);
+    }
 
     const admin = await request(port, '/admin');
     if (admin.status === 200 && /default-src 'none'/.test(admin.headers['content-security-policy'] || '')) ok('/admin -> strict CSP');

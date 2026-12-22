@@ -438,6 +438,16 @@ function isBizeduHost(req) {
   return BIZEDU_HOST_RE.test(host);
 }
 
+// ── Прежний адрес: https://airl.magauin.kz/ ────────────────────────────────
+// Сайт переехал на airl.kz. Старый адрес отдавал полную копию и попадал в Google.
+// 301 ведёт каждую страницу на ту же страницу airl.kz. API и ACME не трогаем.
+const OLD_HOST_RE = /^airl\.magauin\.kz(:\d+)?$/i;
+
+function isOldHost(req) {
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
+  return OLD_HOST_RE.test(host);
+}
+
 // Картинки, видео и шрифты кэширует CDN Firebase. Без Cache-Control каждый
 // кусок видео шёл с контейнера заново (~0,4 с на запрос), и ролики кейсов
 // подвисали. Чтобы заменить файл сразу, меняйте ?v= в ссылке на него.
@@ -553,6 +563,12 @@ http.createServer(async (req, res) => {
   const apiPath = (req.url || '/').split('?')[0];
   if (ACME_HOST && ACME_RE.test(apiPath)) return proxyAcme(res, apiPath);
   if (apiPath === '/api' || apiPath.startsWith('/api/')) return api.handle(req, res, apiPath);
+  if (isOldHost(req) && (req.method === 'GET' || req.method === 'HEAD')) {
+    // Location всегда начинается с https://airl.kz/, поэтому увести на чужой сайт нельзя.
+    const to = 'https://airl.kz/' + (req.url || '/').replace(/^https?:\/\/[^/?#]*/i, '').replace(/^\/+/, '');
+    res.writeHead(301, { Location: to, 'Cache-Control': 'public, max-age=3600' });
+    return res.end();
+  }
   if (isOnlineHost(req) && ONLINE_PAGE_RE.test(req.url || '/')) req.url = '/online' + (req.url || '/');
   // /index.html → / : иначе serve-handler уводит на /bizedu/index, которого с поддомена нет
   if (isBizeduHost(req)) req.url = '/bizedu' + (req.url || '/').replace(/^\/index(\.html)?(?=\?|$)/i, '/');
