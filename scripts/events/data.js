@@ -90,9 +90,9 @@ module.exports = [
     slug: 'master-coffee', sort: '2026-11-20', home: ['/event-master-coffee.jpg'],
     img: ['master-coffee-1', 'master-coffee-2', 'master-coffee-3', 'master-coffee-4', 'master-coffee-5'],
     ru: {
-      date: 'Ноябрь 2026', city: '', tag: 'Корпоративное обучение',
+      date: 'Ноябрь 2026', city: 'Астана', tag: 'Корпоративное обучение',
       title: 'Команда «Мастер Кофе» собирает свои продукты вместе с ИИ',
-      lead: 'В ноябре AI Research Labs провёл обучение для команды «Мастер Кофе». Главная мысль дня: доменная экспертиза плюс ИИ равно суперсила.',
+      lead: 'В ноябре AI Research Labs провёл в Астане обучение для команды «Мастер Кофе». Главная мысль дня: доменная экспертиза плюс ИИ равно суперсила.',
       p: [
         'Никто не знает кофейный бизнес лучше тех, кто в нём работает. Они видят, где теряются время и деньги, и понимают правила дела. ИИ добавляет то, чего раньше не хватало: умеет писать код, тексты и интерфейсы. На пересечении появляется продукт, который раньше пришлось бы заказывать разработчикам.',
         'Как устроено приложение, объясняли на примере ресторана: официант — это API, кухня — бэкенд, кладовая — база данных. А дальше была практика: участники работали за своими ноутбуками, а тренеры подходили к каждому и помогали пройти сложные места.',
@@ -101,9 +101,9 @@ module.exports = [
       caps: ['Команда «Мастер Кофе» и тренеры AI Research Labs', 'Жанибек Серкулов объясняет устройство приложения на примере ресторана', 'Участники работают над своими проектами', 'Тренер помогает разобраться в задаче', 'Доменная экспертиза + ИИ = суперсила'],
     },
     kk: {
-      date: '2026 ж. қараша', city: '', tag: 'Корпоративтік оқыту',
+      date: '2026 ж. қараша', city: 'Астана', tag: 'Корпоративтік оқыту',
       title: '«Мастер Кофе» командасы ЖИ көмегімен өз өнімдерін жасап жатыр',
-      lead: 'Қарашада AI Research Labs «Мастер Кофе» командасын оқытты. Күннің басты ойы: салалық тәжірибе мен ЖИ қосылса, үлкен күшке айналады.',
+      lead: 'Қарашада AI Research Labs Астанада «Мастер Кофе» командасын оқытты. Күннің басты ойы: салалық тәжірибе мен ЖИ қосылса, үлкен күшке айналады.',
       p: [
         'Кофе бизнесін сол салада жұмыс істейтін адамдардан артық ешкім білмейді. Олар уақыт пен ақшаның қай жерде жоғалатынын көреді, істің қыр-сырын түсінеді. ЖИ бұрын жетіспеген нәрсені қосады: код, мәтін және интерфейс жаза алады. Осы екеуінің тоғысында бұрын әзірлеушілерге тапсырыс беруге тура келетін өнім пайда болады.',
         'Қосымшаның қалай құрылғанын мейрамхана мысалымен түсіндірдік: даяшы — API, ас үй — бэкенд, қойма — дерекқор. Одан әрі практика басталды: қатысушылар өз ноутбуктерінде жұмыс істеді, ал тренерлер әрқайсысына жеке көмектесті.',
@@ -112,9 +112,9 @@ module.exports = [
       caps: ['«Мастер Кофе» командасы мен AI Research Labs тренерлері', 'Жанибек Серкулов қосымшаның құрылымын мейрамхана мысалымен түсіндіруде', 'Қатысушылар өз жобаларымен жұмыс істеуде', 'Тренер міндетті шешуге көмектесуде', 'Салалық тәжірибе + ЖИ = үлкен күш'],
     },
     en: {
-      date: 'November 2026', city: '', tag: 'Corporate training',
+      date: 'November 2026', city: 'Astana', tag: 'Corporate training',
       title: 'The Master Coffee team builds its own products with AI',
-      lead: 'In November, AI Research Labs trained the Master Coffee team. The main idea of the day: domain expertise plus AI equals a superpower.',
+      lead: 'In November, AI Research Labs trained the Master Coffee team in Astana. The main idea of the day: domain expertise plus AI equals a superpower.',
       p: [
         'Nobody knows the coffee business better than the people who work in it. They see where time and money slip away and they know the rules of the trade. AI adds what used to be missing: it can write code, copy and interfaces. Where the two meet, you get a product that once had to be ordered from developers.',
         'We explained how an app works using a restaurant: the waiter is the API, the kitchen is the back end, the pantry is the database. Then came practice. Participants worked on their own laptops while trainers helped each person through the hard parts.',
