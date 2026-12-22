@@ -27,7 +27,7 @@ AI Research Labs занимается обучением. Сайт: https://airl
 - [Азамат Арманұлы](https://airl.kz/team/azamat-armanuly): CTO, Tech Lead, ML инженер, full-stack, тренер; M.S. KAIST; ex-ML инженер CerebraAI; тренер сборной РК по робототехнике.
 - [Куаныш Магауин](https://airl.kz/team/kuanysh-magauin): Robotics & AI Edu Learning Designer, тренер сборной РК по робототехнике, Apple Certified Trainer.
 - [Алиби Джангельдин](https://airl.kz/team/alibi-dzhangeldin): директор департамента ИИ, АО «Казахтелеком».
-- [Айбек Тугелбаев](https://airl.kz/team/aibek-tugelbayev): коммерческий директор, 6+ лет запуска EdTech-проектов, выпускник НИШ и MNU (Университет Максута Нарикбаева).
+- [Айбек Тугелбаев](https://airl.kz/team/aibek-tugelbayev): коммерческий директор, 6+ лет запуска EdTech-проектов, выпускник НИШ и MNU.
 
 Партнёры: Kaizen Center, Astana IT University, Yassa Education.
 
