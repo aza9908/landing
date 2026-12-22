@@ -579,9 +579,9 @@
   const TRAINERS = [
     {
       photo: '/trainer-yerzhigit.jpg?v=2',
-      ru: { name: 'Ержигит Усунов', role: 'Главный специалист, ЕНПФ', facts: [['Экспертиза', 'Data Science и системный анализ'], ['Образование', 'MBA, риск-менеджмент']] },
-      kk: { name: 'Ержигит Усунов', role: 'БЖЗҚ бас маманы', facts: [['Сараптама', 'Data Science және жүйелік талдау'], ['Білімі', 'MBA, тәуекел-менеджмент']] },
-      en: { name: 'Yerzhigit Ussunov', role: 'Chief Specialist, UAPF', facts: [['Expertise', 'Data science and systems analysis'], ['Education', 'MBA, Risk Management']] },
+      ru: { name: 'Ержигит Усунов', role: 'Senior Backend Engineer, ЕНПФ', facts: [['Экспертиза', 'Data Science и системный анализ'], ['Образование', 'MBA, риск-менеджмент']] },
+      kk: { name: 'Ержигит Усунов', role: 'Senior Backend Engineer, БЖЗҚ', facts: [['Сараптама', 'Data Science және жүйелік талдау'], ['Білімі', 'MBA, тәуекел-менеджмент']] },
+      en: { name: 'Yerzhigit Ussunov', role: 'Senior Backend Engineer, UAPF', facts: [['Expertise', 'Data science and systems analysis'], ['Education', 'MBA, Risk Management']] },
     },
     {
       photo: '/trainer-bakhtiyar.jpg?v=2',

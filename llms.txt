@@ -24,14 +24,14 @@ AI Research Labs занимается обучением. Сайт: https://airl
 
 - [Жанибек Серкулов](https://airl.kz/team/zhanibek-serkulov): CEO AI Research Labs, ex-Head of University, Choco.
 - [Дмитрий Мун](https://airl.kz/team/dmitry-mun): экс-вице-министр ИИ и цифрового развития РК, CEO Q.AI.
-- [Азамат Арманұлы](https://airl.kz/team/azamat-armanuly): CTO, Tech Lead, ML инженер, full-stack, тренер; M.S. KAIST; ex-ML инженер CerebraAI; тренер сборной РК по робототехнике.
-- [Куаныш Магауин](https://airl.kz/team/kuanysh-magauin): Robotics & AI Edu Learning Designer, тренер сборной РК по робототехнике, Apple Certified Trainer.
+- [Азамат Арманұлы](https://airl.kz/team/azamat-armanuly): CTO, Tech Lead, ML инженер, full-stack, тренер AIRL; M.S. KAIST; ex-ML инженер CerebraAI; тренер сборной РК по робототехнике.
+- [Куаныш Магауин](https://airl.kz/team/kuanysh-magauin): Robotics & AI Edu Learning Designer, тренер AIRL, тренер сборной РК по робототехнике, Apple Certified Trainer.
 - [Алиби Джангельдин](https://airl.kz/team/alibi-dzhangeldin): директор департамента ИИ, АО «Казахтелеком».
 - [Айбек Тугелбаев](https://airl.kz/team/aibek-tugelbayev): коммерческий директор, 6+ лет запуска EdTech-проектов, выпускник НИШ и MNU.
 
 ## Тренеры
 
-- Ержигит Усунов — главный специалист, ЕНПФ. Data Science и системный анализ, MBA (риск-менеджмент).
+- Ержигит Усунов — Senior Backend Engineer, ЕНПФ. Data Science и системный анализ, MBA (риск-менеджмент).
 - Бахтияр Оспанов — Lead Software Engineer, 8 лет в индустрии, выпускник мехмата МГУ.
 - Алмас Исмаилов — продакт-менеджер в Birmarket, техлид в Freedom Holding, 5+ лет в IT.
 
