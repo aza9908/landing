@@ -572,6 +572,95 @@
     });
   }
 
+  // Секция «Наши тренеры» сразу под «Кто мы»: карточки листаются вбок
+  // (свайп, тачпад, стрелки). Новый тренер = новая запись в TRAINERS;
+  // тот же текст нужен в .home-fallback трёх index.html и в llms.txt.
+  const TRAINERS = [
+    {
+      photo: '/trainer-yerzhigit.jpg',
+      linkedin: 'https://www.linkedin.com/in/yerzhigit-ussunov-4b500315b/',
+      ru: { name: 'Ержигит Усунов', role: 'Главный специалист, ЕНПФ', facts: [] },
+      kk: { name: 'Ержигит Усунов', role: 'БЖЗҚ бас маманы', facts: [] },
+      en: { name: 'Yerzhigit Ussunov', role: 'Chief Specialist, UAPF (Unified Accumulative Pension Fund)', facts: [] },
+    },
+    {
+      photo: '/trainer-bakhtiyar.jpg',
+      ru: { name: 'Бахтияр Оспанов', role: 'Lead Software Engineer', facts: ['8 лет в индустрии', 'Выпускник мехмата МГУ'] },
+      kk: { name: 'Бахтияр Оспанов', role: 'Lead Software Engineer', facts: ['Салада 8 жыл', 'ММУ механика-математика факультетінің түлегі'] },
+      en: { name: 'Bakhtiyar Ospanov', role: 'Lead Software Engineer', facts: ['8 years in the industry', 'Graduate of Mechanics and Mathematics, Moscow State University'] },
+    },
+    {
+      photo: '/trainer-almas.jpg',
+      ru: { name: 'Алмас Исмаилов', role: 'Продакт-менеджер, Birmarket', facts: ['Техлид в Freedom Holding', '5+ лет в IT'] },
+      kk: { name: 'Алмас Исмаилов', role: 'Birmarket өнім менеджері', facts: ['Freedom Holding техлиді', 'IT саласында 5+ жыл'] },
+      en: { name: 'Almas Ismailov', role: 'Product Manager, Birmarket', facts: ['Tech Lead at Freedom Holding', '5+ years in IT'] },
+    },
+  ];
+  const TRAINERS_UI = {
+    ru: { eyebrow: 'Тренеры', title: 'Наши тренеры', prev: 'Предыдущий тренер', next: 'Следующий тренер' },
+    kk: { eyebrow: 'Тренерлер', title: 'Біздің тренерлер', prev: 'Алдыңғы тренер', next: 'Келесі тренер' },
+    en: { eyebrow: 'Trainers', title: 'Our trainers', prev: 'Previous trainer', next: 'Next trainer' },
+  }[LANG];
+
+  function buildTrainersSection() {
+    const team = document.getElementById('team');
+    if (!team || document.getElementById('trainers')) return;
+
+    const card = (t) => {
+      const d = t[LANG];
+      return `
+        <li class="trainer-card">
+          <img class="trainer-photo" src="${t.photo}" alt="${d.name}" width="880" height="880" loading="lazy" decoding="async" />
+          <div class="trainer-info">
+            <h3 class="trainer-name">${d.name}</h3>
+            <p class="trainer-role">${d.role}</p>
+            ${d.facts.length ? `<ul class="trainer-facts">${d.facts.map((f) => `<li>${f}</li>`).join('')}</ul>` : ''}
+            ${t.linkedin ? `<a class="trainer-link" href="${t.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>` : ''}
+          </div>
+        </li>`;
+    };
+    const arrow = (dir, d) =>
+      `<button type="button" class="trainers-arrow" data-dir="${dir}" aria-label="${dir < 0 ? TRAINERS_UI.prev : TRAINERS_UI.next}">` +
+      `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></button>`;
+
+    const section = document.createElement('section');
+    section.id = 'trainers';
+    section.className = 'trainers-section';
+    section.innerHTML = `
+      <div class="trainers-head">
+        <div>
+          <span class="partners-eyebrow">${TRAINERS_UI.eyebrow}</span>
+          <h2 class="partners-title">${TRAINERS_UI.title}</h2>
+        </div>
+        <div class="trainers-arrows">${arrow(-1, 'M19 12H5M11 6l-6 6 6 6')}${arrow(1, 'M5 12h14M13 6l6 6-6 6')}</div>
+      </div>
+      <ul class="trainers-track" tabindex="0" aria-label="${TRAINERS_UI.title}">${TRAINERS.map(card).join('')}</ul>
+    `;
+    team.after(section);
+
+    const track = section.querySelector('.trainers-track');
+    const buttons = [...section.querySelectorAll('.trainers-arrow')];
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      buttons[0].disabled = track.scrollLeft <= 4;
+      buttons[1].disabled = track.scrollLeft >= max - 4;
+      section.classList.toggle('trainers-section--fits', max <= 4);
+    };
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const [a, c] = track.children;
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        track.scrollBy({
+          left: Number(b.dataset.dir) * (c.offsetLeft - a.offsetLeft),
+          behavior: calm ? 'auto' : 'smooth',
+        });
+      })
+    );
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+  }
+
   function swapBrandLogos() {
     const targets = [
       document.querySelector('.header .logo'),
@@ -607,6 +696,7 @@
     moveUpcomingEvents();
     rebuildForWhomSection();
     rebuildTeamSection();
+    buildTrainersSection();
     bindLeadersButton();
     window.addEventListener('resize', rebuildTeamSection, { passive: true });
   });
