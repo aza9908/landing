@@ -1508,3 +1508,132 @@ body.m-menu-lock { overflow: hidden; }
 .footer-privacy { margin: 0; font-family: 'Victor Mono', monospace; font-size: 12px; font-weight: 600; line-height: 1.5; opacity: .5; }
 .footer-privacy a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .footer-privacy a:hover { opacity: .8; }
+
+/* ══════════════════════════════════════
+   Наши тренеры — карточки, которые листаются вбок (site-updates.js)
+   ══════════════════════════════════════ */
+.trainers-section {
+  --side: max(clamp(20px, 3vw, 40px), calc((100% - 1200px) / 2));
+  position: relative;
+  z-index: 1;
+  background: #ededf3;
+  padding: 40px 0 112px;
+  overflow: hidden;
+}
+.trainers-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+  padding: 0 var(--side);
+}
+.trainers-section .partners-eyebrow::after { display: none; }
+.trainers-arrows { display: flex; gap: 12px; }
+.trainers-arrow {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #16161a;
+  color: #fff;
+  cursor: pointer;
+  transition: background .2s ease, opacity .2s ease;
+}
+.trainers-arrow:hover:not(:disabled) { background: #6c5ce0; }
+.trainers-arrow:disabled { opacity: .25; cursor: default; }
+.trainers-section--fits .trainers-arrows { display: none; }
+
+.trainers-track {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 4px var(--side) 28px;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--side);
+  scrollbar-width: none;
+}
+.trainers-track::-webkit-scrollbar { display: none; }
+.trainers-arrow:focus-visible,
+.trainers-track:focus-visible,
+.trainer-link:focus-visible { outline: 2px solid #6c5ce0; outline-offset: 3px; }
+
+.trainer-card {
+  flex: 0 0 min(600px, 80vw);
+  display: flex;
+  align-items: stretch;
+  gap: 28px;
+  padding: 14px;
+  box-sizing: border-box;
+  background: #16161a;
+  border-radius: 24px;
+  box-shadow: 0 8px 28px -8px #170d3340;
+  scroll-snap-align: start;
+}
+.trainer-photo {
+  flex: 0 0 280px;
+  width: 280px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.trainer-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 10px 14px 0;
+}
+.trainer-name {
+  margin: 0;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.02em;
+  color: #fff;
+}
+.trainer-role,
+.trainer-facts {
+  font-family: 'Victor Mono', monospace;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.trainer-role { margin: 14px 0 0; color: #cbbaff; }
+.trainer-facts { margin: 20px 0 0; padding: 0; list-style: none; color: #ffffffb3; }
+.trainer-facts li + li { margin-top: 8px; }
+.trainer-link {
+  margin-top: auto;
+  padding: 10px 18px;
+  border: 1px solid #ffffff40;
+  border-radius: 28px;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease;
+}
+.trainer-link:hover { background: #fff; color: #16161a; }
+
+@media (max-width: 768px) {
+  .trainers-section { --side: 16px; padding: 16px 0 56px; }
+  .trainers-head { margin-bottom: 24px; }
+  .trainers-arrows { gap: 8px; }
+  .trainers-arrow { width: 44px; height: 44px; }
+  .trainers-track { gap: 14px; }
+  .trainer-card { flex-basis: min(320px, 82vw); flex-direction: column; gap: 6px; }
+  .trainer-photo { flex: none; width: 100%; height: auto; aspect-ratio: 1; }
+  .trainer-info { padding: 12px 6px 8px; }
+  .trainer-name { font-size: 24px; }
+  .trainer-role { margin-top: 8px; }
+  .trainer-facts { margin-top: 12px; }
+  .trainer-link { margin-top: 16px; }
+}

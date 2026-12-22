@@ -33,6 +33,9 @@ Robotics & AI Edu Learning Designer, номера телефонов, цены, 
 | Азамат Арманұлы | Азамат Арманұлы | Azamat Armanuly |
 | Алиби Джангельдин (Джангельдин Алиби) | Алиби Джангельдин | Alibi Dzhangeldin |
 | Айбек Тугелбаев | Айбек Тугелбаев | Aibek Tugelbayev |
+| Ержигит Усунов | Ержигит Усунов | Yerzhigit Ussunov |
+| Бахтияр Оспанов | Бахтияр Оспанов | Bakhtiyar Ospanov |
+| Алмас Исмаилов | Алмас Исмаилов | Almas Ismailov |
 
 В казахской версии имена пишем так же, как на русской: так они записаны
 у самих людей, «казахизировать» написание нельзя.
@@ -125,6 +128,7 @@ Robotics & AI Edu Learning Designer, номера телефонов, цены, 
 | Министерство ИИ и цифрового развития РК | ҚР Жасанды интеллект және цифрлық даму министрлігі | Ministry of Artificial Intelligence and Digital Development of Kazakhstan |
 | экс-вице-министр ИИ и цифрового развития РК | ҚР Жасанды интеллект және цифрлық даму министрлігінің бұрынғы вице-министрі | former Vice Minister of Artificial Intelligence and Digital Development of Kazakhstan |
 | тренер сборной РК по робототехнике | ҚР робототехника құрамасының жаттықтырушысы | coach of Kazakhstan's national robotics team |
+| ЕНПФ | БЖЗҚ | UAPF (Unified Accumulative Pension Fund) |
 | директор департамента ИИ | ЖИ департаментінің директоры | Director of AI |
 
 ## Даты, числа, деньги

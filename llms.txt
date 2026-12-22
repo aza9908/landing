@@ -29,6 +29,12 @@ AI Research Labs занимается обучением. Сайт: https://airl
 - [Алиби Джангельдин](https://airl.kz/team/alibi-dzhangeldin): директор департамента ИИ, АО «Казахтелеком».
 - [Айбек Тугелбаев](https://airl.kz/team/aibek-tugelbayev): коммерческий директор, 6+ лет запуска EdTech-проектов, выпускник НИШ и MNU.
 
+## Тренеры
+
+- [Ержигит Усунов](https://www.linkedin.com/in/yerzhigit-ussunov-4b500315b/) — главный специалист, ЕНПФ.
+- Бахтияр Оспанов — Lead Software Engineer, 8 лет в индустрии, выпускник мехмата МГУ.
+- Алмас Исмаилов — продакт-менеджер в Birmarket, техлид в Freedom Holding, 5+ лет в IT.
+
 Партнёры: Kaizen Center, Astana IT University, Yassa Education.
 
 ## Блог
