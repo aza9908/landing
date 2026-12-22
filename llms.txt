@@ -18,7 +18,27 @@ AI Research Labs занимается обучением. Сайт: https://airl
 
 ## Где проходило обучение
 
-Воркшопы и обучение AI Research Labs проводились в Астане, Алматы и Ташкенте (Узбекистан): для PINGWIN Premium, бизнес-клуба Астаны, предпринимателей и женского бизнес-сообщества Алматы, Кайзен центра, Astana IT University (Sunday Open), МГУ, Yassa Education, Orzu Medical и Мастер Кофе.
+Воркшопы и обучение AI Research Labs проводились в Астане, Алматы и Ташкенте (Узбекистан): для PINGWIN Premium, бизнес-клуба Астаны, предпринимателей и женского бизнес-сообщества Алматы, Кайзен центра, Astana IT University (Sunday Open), МГУ, Yassa Education, Orzu Medical, Мастер Кофе и Dirui Kazakhstan.
+
+## Новости и мероприятия
+
+<!-- events:auto:start -->
+- [Все мероприятия](https://airl.kz/events/)
+- [AI Research Labs подписал два меморандума в Павлодаре: с Торайгыров университетом и Высшим колледжем информационных технологий](https://airl.kz/events/pavlodar-memorandum): Декабрь 2026 · Павлодар
+- [AI for Work для топ-менеджеров медицинской компании Dirui Kazakhstan](https://airl.kz/events/dirui-kazakhstan): Декабрь 2026 · Алматы
+- [Команда «Мастер Кофе» собирает свои продукты вместе с ИИ](https://airl.kz/events/master-coffee): Ноябрь 2026
+- [AITU Sunday Open: открытый воркшоп AI for Work в Астане](https://airl.kz/events/aitu-sunday-open-november): 15 ноября 2026 · Астана
+- [Два дня с ИИ в Ташкенте: обучение сотрудников Orzu Medical](https://airl.kz/events/orzu-medical-tashkent): Ноябрь 2026 · Ташкент, Узбекистан
+- [ИИ-трансформация с Yassa Education: двухдневное обучение в Алматы](https://airl.kz/events/yassa-education-almaty): Октябрь 2026 · Алматы
+- [Yassa Education и AI Research Labs: два дня ИИ-трансформации в Астане](https://airl.kz/events/yassa-education-astana): Октябрь 2026 · Астана
+- [Семинар в МГУ: готов ли выпускник к работе в эпоху ИИ](https://airl.kz/events/msu-seminar): Октябрь 2026 · Астана
+- [Sunday Open AITU: преподаватели университета осваивают ИИ](https://airl.kz/events/aitu-sunday-open-faculty): Октябрь 2026 · Астана
+- [Кайдзен и вайб-кодинг: воркшоп для Кайзен центра в Алматы](https://airl.kz/events/kaizen-center-almaty): Август 2026 · Алматы
+- [Вайб-кодинг с Claude: воркшоп для команды PINGWIN Premium в Астане](https://airl.kz/events/pingwin-premium): Июль 2026 · Астана
+- [ИИ для предпринимательниц: воркшоп для женского бизнес-сообщества Алматы](https://airl.kz/events/almaty-women-business): 2026 · Алматы
+- [Уровни внедрения ИИ в бизнес: воркшоп для предпринимателей Алматы](https://airl.kz/events/almaty-entrepreneurs): 2026 · Алматы
+- [Будущее с ИИ: воркшоп для членов бизнес-клуба Астаны](https://airl.kz/events/astana-business-club): 2026 · Астана
+<!-- events:auto:end -->
 
 ## Команда
 
@@ -35,10 +55,11 @@ AI Research Labs занимается обучением. Сайт: https://airl
 - Бахтияр Оспанов — Lead Software Engineer, 8 лет в индустрии, выпускник мехмата МГУ.
 - Алмас Исмаилов — продакт-менеджер в Birmarket, техлид в Freedom Holding, 5+ лет в IT.
 
-Партнёры: Kaizen Center, Astana IT University, Yassa Education.
+Партнёры: Kaizen Center, Astana IT University, Yassa Education, Казахстанский филиал МГУ имени М. В. Ломоносова, Торайгыров университет (Павлодар), Высший колледж информационных технологий (Павлодар).
 
 ## Блог
 
+- [Обучение ИИ в Казахстане: как выбрать курс для себя, команды или вуза](https://airl.kz/blog/ai-training-kazakhstan)
 - [Как настроить Claude Code в VS Code: пошаговый гайд для новичков](https://airl.kz/blog/setup-vibe-coding)
 - [90 дней до первого ИИ-результата в компании](https://airl.kz/blog/ai-90-days)
 - [Как вузам строить прикладные ИИ-лаборатории](https://airl.kz/blog/ai-university-labs)
