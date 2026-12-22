@@ -575,25 +575,25 @@
   // Секция «Наши тренеры» сразу под «Кто мы»: карточки листаются вбок
   // (свайп, тачпад, стрелки). Новый тренер = новая запись в TRAINERS;
   // тот же текст нужен в .home-fallback трёх index.html и в llms.txt.
+  // facts — пары «подпись, значение», по две на карточку, чтобы ряд был ровным.
   const TRAINERS = [
     {
-      photo: '/trainer-yerzhigit.jpg',
-      linkedin: 'https://www.linkedin.com/in/yerzhigit-ussunov-4b500315b/',
-      ru: { name: 'Ержигит Усунов', role: 'Главный специалист, ЕНПФ', facts: [] },
-      kk: { name: 'Ержигит Усунов', role: 'БЖЗҚ бас маманы', facts: [] },
-      en: { name: 'Yerzhigit Ussunov', role: 'Chief Specialist, UAPF (Unified Accumulative Pension Fund)', facts: [] },
+      photo: '/trainer-yerzhigit.jpg?v=2',
+      ru: { name: 'Ержигит Усунов', role: 'Главный специалист, ЕНПФ', facts: [['Экспертиза', 'Data Science и системный анализ'], ['Образование', 'MBA, риск-менеджмент']] },
+      kk: { name: 'Ержигит Усунов', role: 'БЖЗҚ бас маманы', facts: [['Сараптама', 'Data Science және жүйелік талдау'], ['Білімі', 'MBA, тәуекел-менеджмент']] },
+      en: { name: 'Yerzhigit Ussunov', role: 'Chief Specialist, UAPF', facts: [['Expertise', 'Data science and systems analysis'], ['Education', 'MBA, Risk Management']] },
     },
     {
-      photo: '/trainer-bakhtiyar.jpg',
-      ru: { name: 'Бахтияр Оспанов', role: 'Lead Software Engineer', facts: ['8 лет в индустрии', 'Выпускник мехмата МГУ'] },
-      kk: { name: 'Бахтияр Оспанов', role: 'Lead Software Engineer', facts: ['Салада 8 жыл', 'ММУ механика-математика факультетінің түлегі'] },
-      en: { name: 'Bakhtiyar Ospanov', role: 'Lead Software Engineer', facts: ['8 years in the industry', 'Graduate of Mechanics and Mathematics, Moscow State University'] },
+      photo: '/trainer-bakhtiyar.jpg?v=2',
+      ru: { name: 'Бахтияр Оспанов', role: 'Lead Software Engineer', facts: [['Опыт', '8 лет в индустрии'], ['Образование', 'Мехмат МГУ']] },
+      kk: { name: 'Бахтияр Оспанов', role: 'Lead Software Engineer', facts: [['Тәжірибе', 'Салада 8 жыл'], ['Білімі', 'ММУ, механика-математика факультеті']] },
+      en: { name: 'Bakhtiyar Ospanov', role: 'Lead Software Engineer', facts: [['Experience', '8 years in the industry'], ['Education', 'Moscow State University, Mechanics and Mathematics']] },
     },
     {
-      photo: '/trainer-almas.jpg',
-      ru: { name: 'Алмас Исмаилов', role: 'Продакт-менеджер, Birmarket', facts: ['Техлид в Freedom Holding', '5+ лет в IT'] },
-      kk: { name: 'Алмас Исмаилов', role: 'Birmarket өнім менеджері', facts: ['Freedom Holding техлиді', 'IT саласында 5+ жыл'] },
-      en: { name: 'Almas Ismailov', role: 'Product Manager, Birmarket', facts: ['Tech Lead at Freedom Holding', '5+ years in IT'] },
+      photo: '/trainer-almas.jpg?v=2',
+      ru: { name: 'Алмас Исмаилов', role: 'Продакт-менеджер, Birmarket', facts: [['Опыт', '5+ лет в IT'], ['Карьера', 'Техлид, Freedom Holding']] },
+      kk: { name: 'Алмас Исмаилов', role: 'Birmarket өнім менеджері', facts: [['Тәжірибе', 'IT саласында 5+ жыл'], ['Мансап', 'Freedom Holding техлиді']] },
+      en: { name: 'Almas Ismailov', role: 'Product Manager, Birmarket', facts: [['Experience', '5+ years in IT'], ['Career', 'Tech Lead, Freedom Holding']] },
     },
   ];
   const TRAINERS_UI = {
@@ -610,12 +610,11 @@
       const d = t[LANG];
       return `
         <li class="trainer-card">
-          <img class="trainer-photo" src="${t.photo}" alt="${d.name}" width="880" height="880" loading="lazy" decoding="async" />
+          <img class="trainer-photo" src="${t.photo}" alt="${d.name}" width="800" height="976" loading="lazy" decoding="async" />
           <div class="trainer-info">
-            <h3 class="trainer-name">${d.name}</h3>
+            <h3 class="trainer-name">${d.name.split(' ').map((w) => `<span>${w}</span>`).join(' ')}</h3>
             <p class="trainer-role">${d.role}</p>
-            ${d.facts.length ? `<ul class="trainer-facts">${d.facts.map((f) => `<li>${f}</li>`).join('')}</ul>` : ''}
-            ${t.linkedin ? `<a class="trainer-link" href="${t.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>` : ''}
+            <dl class="trainer-facts">${d.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
           </div>
         </li>`;
     };
