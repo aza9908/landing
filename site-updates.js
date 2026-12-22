@@ -403,12 +403,14 @@
     'Куаныш Магауин': '/team/kuanysh-magauin',
     'Азамат Арманұлы': '/team/azamat-armanuly',
     'Джангельдин Алиби': '/team/alibi-dzhangeldin',
+    'Айбек Тугелбаев': '/team/aibek-tugelbayev',
     // Английская версия: имена в бандле латиницей.
     'Zhanibek Serkulov': '/team/zhanibek-serkulov',
     'Dmitry Mun': '/team/dmitry-mun',
     'Kuanysh Magauin': '/team/kuanysh-magauin',
     'Azamat Armanuly': '/team/azamat-armanuly',
     'Alibi Dzhangeldin': '/team/alibi-dzhangeldin',
+    'Aibek Tugelbayev': '/team/aibek-tugelbayev',
   };
 
   function linkTeamCards() {
