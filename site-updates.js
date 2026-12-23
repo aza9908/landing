@@ -436,17 +436,17 @@
   // Страницы собирает scripts/events/build.js из scripts/events/data.js.
   const EVENT_PAGES = {
     '/events/img/pavlodar-1.jpg': 'pavlodar-memorandum',
-    '/event-almaty-dirui-kazakhstan.jpg': 'dirui-kazakhstan',
-    '/event-master-coffee.jpg': 'master-coffee',
-    '/event-astana-aitu-sunday-open-nov.jpg': 'aitu-sunday-open-november',
-    '/event-tashkent-orzu-medical.jpg': 'orzu-medical-tashkent',
-    '/events/img/yassa-almaty-group.jpg': 'yassa-education-almaty',
-    '/event-yassa-ai-transformation.jpg': 'yassa-education-astana',
-    '/event-astana-msu-seminar.jpg': 'msu-seminar',
-    '/event-astana-aitu-sunday-open.jpg': 'aitu-sunday-open-faculty',
-    '/event-almaty-kaizen-vibecoding.jpg': 'kaizen-center-almaty',
-    '/event-pingwin-premium.jpg': 'pingwin-premium',
-    '/event-almaty-women-business.jpg': 'almaty-women-business',
+    '/events/img/dirui-team-card.jpg': 'dirui-kazakhstan',
+    '/events/img/master-coffee-team-card.jpg': 'master-coffee',
+    '/events/img/aitu-nov-group-card.jpg': 'aitu-sunday-open-november',
+    '/events/img/orzu-1-card.jpg': 'orzu-medical-tashkent',
+    '/events/img/yassa-almaty-group-card.jpg': 'yassa-education-almaty',
+    '/events/img/yassa-astana-group-card.jpg': 'yassa-education-astana',
+    '/events/img/msu-seminar-card.jpg': 'msu-seminar',
+    '/events/img/aitu-faculty-1-card.jpg': 'aitu-sunday-open-faculty',
+    '/events/img/kaizen-team-card.jpg': 'kaizen-center-almaty',
+    '/events/img/pingwin-team-card.jpg': 'pingwin-premium',
+    '/events/img/almaty-women-workshop-card.jpg': 'almaty-women-business',
   };
   const EVENTS_ALL = { ru: 'Все новости и мероприятия', kk: 'Барлық жаңалықтар мен іс-шаралар', en: 'All news and events' }[LANG];
 
