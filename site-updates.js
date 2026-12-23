@@ -3,6 +3,10 @@
   // Внутренняя ссылка на языке страницы (/blog/ → /kk/blog/), см. lang-switch.js.
   const P = window.AIRL_PATH || ((path) => path);
 
+  // Сохраняем локализованное описание из HTML до того, как Vue заменит содержимое #app.
+  // Оно остаётся на странице и без JavaScript.
+  const profile = document.querySelector('.home-fallback #about .airl-profile');
+
   const AUDIENCES_BY_LANG = {
     ru: [
     {
@@ -732,6 +736,8 @@
   }
 
   waitForApp(() => {
+    const aboutHeader = document.querySelector('#about .about-header');
+    if (profile && aboutHeader) aboutHeader.appendChild(profile);
     buildMobileMenu();
     swapBrandLogos();
     setTimeout(swapBrandLogos, 1200);
