@@ -178,6 +178,9 @@ function eventPage(e, i, lang) {
           <figcaption>${esc(x.caps[k])}</figcaption>
         </figure>`;
   const rest = pics.slice(1);
+  // Ширину альбома с одним небольшим снимком ограничиваем размером оригинала.
+  const albumSize = rest.length === 1 && rest[0].w < 920
+    ? ` style="max-width: ${rest[0].w}px; margin-inline: auto"` : '';
   const others = [1, 2, 3].map((d) => EVENTS[(i + d) % EVENTS.length]);
   const main = `      <article class="ev-article">
         <a class="ev-back" href="${PREFIX[lang]}/events/">${t.all}</a>
@@ -188,7 +191,7 @@ function eventPage(e, i, lang) {
         <div class="ev-text">
 ${x.p.map((p) => `          <p>${inline(p, lang)}</p>`).join('\n')}
         </div>
-${rest.length ? `        <section aria-labelledby="album">\n          <h2 class="ev-album" id="album">${t.photos}</h2>\n          <div class="ev-gallery ev-gallery--${rest.length}">
+${rest.length ? `        <section aria-labelledby="album"${albumSize}>\n          <h2 class="ev-album" id="album">${t.photos}</h2>\n          <div class="ev-gallery ev-gallery--${rest.length}">
         ${rest.map((im, k) => fig(im, k + 1, im.h > im.w ? 'ev-shot ev-shot--tall' : 'ev-shot')).join('\n        ')}
           </div>\n        </section>\n` : ''}        <aside class="ev-cta">
           <p>${t.cta}</p>
