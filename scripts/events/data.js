@@ -13,7 +13,10 @@ module.exports = [
   {
     slug: 'pavlodar-memorandum', sort: '2026-12', published: '2026-12-22',
     home: ['/events/img/pavlodar-1.jpg'],
-    img: ['pavlodar-1', 'pavlodar-2', 'pavlodar-4', 'pavlodar-3'],
+    img: ['pavlodar-1', 'pavlodar-2', 'pavlodar-4', 'pavlodar-airl'],
+    full: {
+      'pavlodar-airl': 'pavlodar-airl-4k',
+    },
     ru: {
       date: 'Декабрь 2026', city: 'Павлодар', tag: 'Партнёрство',
       title: 'Студенты из Павлодара смогут пройти стажировку в AIRL',
@@ -55,7 +58,10 @@ module.exports = [
     },
   },
   {
-    slug: 'dirui-kazakhstan', sort: '2026-12', home: ['/event-almaty-dirui-kazakhstan.jpg'], img: ['dirui-1'],
+    slug: 'dirui-kazakhstan', sort: '2026-12', home: ['/events/img/dirui-team-card.jpg'], img: ['dirui-team'],
+    full: {
+      'dirui-team': 'dirui-team-4k',
+    },
     ru: {
       date: 'Декабрь 2026', city: 'Алматы', tag: 'Корпоративное обучение',
       title: 'Какие задачи можно доверить ИИ в Dirui Kazakhstan',
@@ -97,8 +103,11 @@ module.exports = [
     },
   },
   {
-    slug: 'master-coffee', sort: '2026-11-20', home: ['/event-master-coffee.jpg'],
-    img: ['master-coffee-1', 'master-coffee-2', 'master-coffee-3', 'master-coffee-4', 'master-coffee-5', 'master-coffee-6', 'master-coffee-7', 'master-coffee-8', 'master-coffee-9'],
+    slug: 'master-coffee', sort: '2026-11-20', home: ['/events/img/master-coffee-team-card.jpg'],
+    img: ['master-coffee-team', 'master-coffee-2', 'master-coffee-3', 'master-coffee-4', 'master-coffee-5', 'master-coffee-6', 'master-coffee-7', 'master-coffee-8', 'master-coffee-9'],
+    full: {
+      'master-coffee-team': 'master-coffee-team-4k',
+    },
     ru: {
       date: 'Ноябрь 2026', city: 'Астана', tag: 'Корпоративное обучение',
       title: 'Как команда «Мастер Кофе» училась создавать приложения с ИИ',
@@ -170,8 +179,11 @@ module.exports = [
     },
   },
   {
-    slug: 'aitu-sunday-open-november', sort: '2026-11-15', home: ['/event-astana-aitu-sunday-open-nov.jpg'],
-    img: ['aitu-nov-1', 'aitu-nov-4', 'aitu-nov-5', 'aitu-nov-6', 'aitu-nov-project', 'aitu-nov-3', 'aitu-nov-2'],
+    slug: 'aitu-sunday-open-november', sort: '2026-11-15', home: ['/events/img/aitu-nov-group-card.jpg'],
+    img: ['aitu-nov-group', 'aitu-nov-4', 'aitu-nov-5', 'aitu-nov-6', 'aitu-nov-project', 'aitu-nov-certificate', 'aitu-nov-trainers'],
+    full: {
+      'aitu-nov-certificate': 'aitu-nov-certificate-full',
+    },
     ru: {
       date: '15 ноября 2026', city: 'Астана', tag: 'Открытый воркшоп',
       title: 'Что успели собрать за шесть часов на AITU Sunday Open',
@@ -189,7 +201,7 @@ module.exports = [
         "Участники работают над проектами, а тренеры AIRL переходят от стола к столу и отвечают на вопросы",
         "Тренер показывает каждый шаг на большом экране, чтобы все успевали повторить за ним",
         "Участник Sunday Open представляет свой проект",
-        "Жанибек Серкулов вручает участнику Sunday Open сертификат AI for Work",
+        "Участник ноябрьской встречи Sunday Open с сертификатом AI for Work",
         "Тренеры AIRL, которые помогали участникам Sunday Open собрать первые прототипы",
       ],
     },
@@ -210,7 +222,7 @@ module.exports = [
         "Қатысушылар өз жобаларымен жұмыс істеп отыр. AIRL тренерлері үстелдерді аралап, сұрақтарға жауап береді",
         "Тренер әр қадамды үлкен экраннан көрсетеді. Қатысушылар оны өз ноутбуктерінде қайталайды",
         "Sunday Open қатысушысы өз жобасын таныстырып жатыр",
-        "Жанибек Серкулов Sunday Open қатысушысына AI for Work сертификатын табыстап жатыр",
+        "Қарашадағы Sunday Open кездесуінің қатысушысы AI for Work сертификатымен",
         "AIRL тренерлері Sunday Open қатысушыларына алғашқы прототиптерін жасауға көмектесті",
       ],
     },
@@ -231,13 +243,20 @@ module.exports = [
         "AIRL trainers go from table to table answering questions as participants work on their projects",
         "The trainer walks through an example on the big screen so everyone can follow along",
         "A Sunday Open participant presents his project",
-        "Zhanibek Serkulov presents a Sunday Open participant with an AI for Work certificate",
+        "A participant with his AI for Work certificate at the November Sunday Open",
         "The AIRL trainers who helped Sunday Open participants build their first prototypes",
       ],
     },
   },
   {
-    slug: 'orzu-medical-tashkent', sort: '2026-11', home: ['/event-tashkent-orzu-medical.jpg'], img: ['orzu-1', 'orzu-3', 'orzu-2', 'orzu-4', 'orzu-5', 'orzu-6'],
+    slug: 'orzu-medical-tashkent', sort: '2026-11', home: ['/events/img/orzu-1-card.jpg'], img: ['orzu-1', 'orzu-queue', 'orzu-protocol', 'orzu-reports', 'orzu-telegram', 'orzu-audit'],
+    full: {
+      'orzu-queue': 'orzu-queue-4k',
+      'orzu-protocol': 'orzu-protocol-4k',
+      'orzu-reports': 'orzu-reports-full',
+      'orzu-telegram': 'orzu-telegram-full',
+      'orzu-audit': 'orzu-audit-4k',
+    },
     ru: {
       date: 'Ноябрь 2026', city: 'Ташкент, Узбекистан', tag: 'Корпоративное обучение',
       title: 'Пять прототипов для клиник Orzu Medical в Ташкенте',
@@ -303,11 +322,11 @@ module.exports = [
     },
   },
   {
-    slug: 'yassa-education-almaty', sort: '2026-10-4', home: ['/events/img/yassa-almaty-group.jpg'], img: ['yassa-almaty-group', 'yassa-almaty-practice', 'yassa-almaty-discussion'],
+    slug: 'yassa-education-almaty', sort: '2026-10-4', home: ['/events/img/yassa-almaty-group-card.jpg'], img: ['yassa-almaty-group', 'yassa-almaty-practice', 'yassa-almaty-discussion'],
     full: { 'yassa-almaty-group': 'yassa-almaty-group-4k' },
     ru: {
       date: 'Октябрь 2026', city: 'Алматы', tag: 'ИИ-трансформация',
-      title: 'Как ИИ помогает отвечать на запросы клиентов',
+      title: 'Практикум Yassa Education в Алматы. Как отвечать клиентам с помощью ИИ',
       lead: 'На двухдневном практикуме с Yassa Education в Алматы мы разбирали, в каких случаях ИИ может ответить клиенту сам, а когда стоит подключить сотрудника. Одним из примеров стал отель FlyZoo компании Alibaba.',
       p: [
         '«Наш поезд приезжает в девять утра. Можно заселиться к десяти?» Представьте, что вы отвечаете гостю отеля, а у него в бронировании указан заезд с двух часов дня.',
@@ -320,7 +339,7 @@ module.exports = [
     },
     kk: {
       date: '2026 ж. қазан', city: 'Алматы', tag: 'ЖИ-трансформация',
-      title: 'ЖИ клиенттердің сұрақтарына жауап беруге қалай көмектеседі?',
+      title: 'Алматыдағы Yassa Education практикумы. Клиенттерге ЖИ көмегімен қалай жауап беруге болады?',
       lead: 'Алматыда Yassa Education ұйымымен бірге екі күндік практикум өткіздік. Alibaba компаниясының FlyZoo қонақүйін мысалға алып, қай істі ЖИ-ге тапсыруға болатынын және қай кезде клиентпен тікелей сөйлесу керегін талқыладық.',
       p: [
         '«Пойызымыз таңғы тоғызда келеді. Сағат онда бөлмеге кіре аламыз ба?» Қонақүйге осындай хабарлама келді делік. Ал қонақ бөлмені сол күні түскі сағат екіден бастап брондаған.',
@@ -333,7 +352,7 @@ module.exports = [
     },
     en: {
       date: 'October 2026', city: 'Almaty', tag: 'AI transformation',
-      title: 'How AI helps teams respond to customer requests',
+      title: 'Using AI to answer customer questions at the Yassa Education workshop in Almaty',
       lead: 'At a two-day workshop with Yassa Education in Almaty, we explored which tasks AI can handle and when a customer needs to speak to someone. One example came from Alibaba’s FlyZoo Hotel.',
       p: [
         '“Our train gets in at nine in the morning. Could we check in at ten?” Imagine you’re replying to a hotel guest whose reservation says the room will be available from two in the afternoon.',
@@ -346,11 +365,18 @@ module.exports = [
     },
   },
   {
-    slug: 'yassa-education-astana', sort: '2026-10-3', home: ['/event-yassa-ai-transformation.jpg'], img: ['yassa-astana-1'],
+    slug: 'yassa-education-astana', sort: '2026-10-3', home: ['/events/img/yassa-astana-group-card.jpg'], img: ['yassa-astana-group', 'yassa-astana-session', 'yassa-astana-practice', 'yassa-astana-signing', 'yassa-astana-agreement'],
+    full: {
+      'yassa-astana-group': 'yassa-astana-group-4k',
+      'yassa-astana-session': 'yassa-astana-session-4k',
+      'yassa-astana-practice': 'yassa-astana-practice-4k',
+      'yassa-astana-signing': 'yassa-astana-signing-full',
+      'yassa-astana-agreement': 'yassa-astana-agreement-4k',
+    },
     ru: {
       date: 'Октябрь 2026', city: 'Астана', tag: 'ИИ-трансформация',
-      title: 'Как понять, сколько времени экономит ИИ',
-      lead: 'На встрече с Yassa Education в Астане мы обсуждали, как выбрать первую задачу для ИИ. Два дня работали в небольшой группе, поэтому можно было подробно разобрать, кто и как выполняет эту работу сейчас.',
+      title: 'AIRL и Yassa Education подписали меморандум о сотрудничестве в Астане',
+      lead: '17 и 18 октября в Астане мы с командой Yassa Education провели практикум. Разбирались, с какой задачи начать работу с ИИ и как посчитать, сколько времени он экономит всей команде. В конце второго дня мы подписали меморандум о сотрудничестве.',
       p: [
         'Допустим, каждую пятницу вы тратите на отчёт два часа. Сегодня ИИ подготовил черновик за десять минут. Получается, у вас освободился час и пятьдесят минут?',
         'Давайте посчитаем. Полчаса вы собирали таблицы из филиалов. Ещё полчаса проверяли суммы и вносили правки. Вместе с подготовкой черновика на отчёт ушёл час и десять минут. Вы сэкономили 50 минут.',
@@ -358,12 +384,18 @@ module.exports = [
         'В следующий раз попробуйте заранее договориться, как называть столбцы и в каком формате записывать даты. А в пятницу посчитайте, сколько времени вся команда потратила на отчёт, от первой записи до отправки письма. Сравните с прошлой неделей.',
         'После Астаны мы встретились с [группой в Алматы](/events/yassa-education-almaty). Обе встречи прошли в рамках соглашения AIRL и Yassa Education. Если вы выбираете задачу для своей команды, посмотрите наш [план на первые 90 дней](/blog/ai-90-days).',
       ],
-      caps: ['Общее фото на память о двух днях практики с Yassa Education и AIRL в Астане'],
+      caps: [
+        'Участники практикума Yassa Education и AIRL в Астане',
+        'Тренер AIRL разбирает пример у доски',
+        'Тренер AIRL помогает участнице с заданием',
+        '18 октября в Астане представители Yassa Education и AIRL подписывают меморандум',
+        'После подписания меморандума о сотрудничестве в Астане',
+      ],
     },
     kk: {
       date: '2026 ж. қазан', city: 'Астана', tag: 'ЖИ-трансформация',
-      title: 'ЖИ қанша уақыт үнемдейтінін қалай білуге болады?',
-      lead: 'Астанада Yassa Education ұйымымен өткен кездесуде ЖИ-ге алдымен қандай жұмыс тапсыру керегін талқыладық. Екі күн бойы шағын топпен жұмыс істедік. Сондықтан әр істі қазір кім қалай атқарып жүргенін егжей-тегжейлі талдауға мүмкіндік болды.',
+      title: 'AIRL мен Yassa Education Астанада ынтымақтастық туралы меморандумға қол қойды',
+      lead: '17 және 18 қазанда Астанада Yassa Education командасымен бірге практикум өткіздік. ЖИ-ге алдымен қандай жұмысты тапсырған жөн екенін және бүкіл команда қанша уақыт үнемдегенін қалай есептеуге болатынын талқыладық. Екінші күннің соңында ынтымақтастық туралы меморандумға қол қойдық.',
       p: [
         'Әр жұма сайын есеп дайындауға екі сағат жұмсайсыз делік. Бүгін ЖИ есептің алғашқы нұсқасын он минутта әзірлеп берді. Сонда бір сағат елу минутыңыз босады ма?',
         'Есептеп көрейік. Филиалдардан кестелерді жинауға жарты сағат кетті. Сомаларды тексеріп, қатесін түзетуге тағы жарты сағат жұмсадыңыз. ЖИ-дің алғашқы нұсқаны дайындаған уақытын қоссақ, барлығы бір сағат он минут болды. Сіз 50 минут үнемдедіңіз.',
@@ -371,12 +403,18 @@ module.exports = [
         'Келесі жолы бағандарды қалай атайтыныңызды және күнді қандай үлгіде жазатыныңызды алдын ала келісіп көріңіз. Жұма күні алғашқы деректі енгізгеннен бастап дайын есепті жібергенге дейін бүкіл топ қанша уақыт жұмсағанын есептеп, өткен аптамен салыстырыңыз.',
         'Астанадан кейін [Алматыдағы топпен](/events/yassa-education-almaty) кездестік. Екі кездесу де AIRL мен Yassa Education арасындағы келісім аясында өтті. Өз командаңыз үшін неден бастарыңызды ойлап жүрсеңіз, [алғашқы 90 күнге арналған жоспарымызды](/blog/ai-90-days) қарап шығыңыз.',
       ],
-      caps: ['Астанада Yassa Education мен AIRL өткізген екі күндік сабақтан кейін қатысушылар бірге суретке түсті'],
+      caps: [
+        'Астанадағы Yassa Education және AIRL практикумына қатысушылар',
+        'AIRL тренері тақтада мысал талдап жатыр',
+        'AIRL тренері қатысушыға тапсырманы орындауға көмектесіп отыр',
+        '18 қазанда Астанада Yassa Education және AIRL өкілдері меморандумға қол қойып жатыр',
+        'Астанада ынтымақтастық туралы меморандумға қол қойғаннан кейін',
+      ],
     },
     en: {
       date: 'October 2026', city: 'Astana', tag: 'AI transformation',
-      title: 'How much time does AI really save?',
-      lead: 'At a workshop with Yassa Education in Astana, we explored how to pick a first task for AI. Working in a small group for two days gave us time to look closely at who does the work today and how.',
+      title: 'AIRL and Yassa Education signed a memorandum of cooperation in Astana',
+      lead: 'On October 17 and 18, we held a workshop with Yassa Education in Astana. We looked at how to choose a first task for AI and measure how much time the whole team saves. At the end of the second day, we signed a memorandum of cooperation.',
       p: [
         'Imagine you spend two hours every Friday preparing a report. Today AI drafted it in ten minutes. Have you just saved an hour and 50 minutes?',
         'Let’s add it up. You spent half an hour collecting spreadsheets from the branches and another half hour checking the totals and editing the draft. Counting the ten minutes it took to draft the report, that’s an hour and ten minutes in all. You saved 50 minutes.',
@@ -384,12 +422,19 @@ module.exports = [
         'Next time, try agreeing on column names and a date format before anyone starts. On Friday, compare how much time the whole team spent on the report, from entering the first figure to sending the email.',
         'After Astana, we met [another group in Almaty](/events/yassa-education-almaty). Both workshops were part of the agreement between AIRL and Yassa Education. If you’re choosing a project for your team, take a look at our [plan for the first 90 days](/blog/ai-90-days).',
       ],
-      caps: ['The group gives a thumbs up at the two-day Yassa Education and AIRL workshop in Astana'],
+      caps: [
+        'Participants at the Yassa Education and AIRL workshop in Astana',
+        'An AIRL trainer walks through an example at the flip chart',
+        'An AIRL trainer helps a participant with an exercise',
+        'Yassa Education and AIRL representatives sign the memorandum in Astana on October 18',
+        'The two representatives with the signed memorandum in Astana',
+      ],
     },
   },
   {
-    slug: 'msu-seminar', sort: '2026-10-2', home: ['/event-astana-msu-seminar.jpg'], img: ['msu-1', 'msu-dmitry-mun-v2', 'msu-robotics-v2'],
+    slug: 'msu-seminar', sort: '2026-10-2', home: ['/events/img/msu-seminar-card.jpg'], img: ['msu-seminar', 'msu-dmitry-mun-v2', 'msu-robotics-v2'],
     full: {
+      'msu-seminar': 'msu-seminar-full',
       'msu-dmitry-mun-v2': 'msu-dmitry-mun-4k',
       'msu-robotics-v2': 'msu-robotics-v2-4k',
     },
@@ -437,7 +482,7 @@ module.exports = [
     },
   },
   {
-    slug: 'aitu-sunday-open-faculty', sort: '2026-10-1', home: ['/event-astana-aitu-sunday-open.jpg'], img: ['aitu-faculty-1'],
+    slug: 'aitu-sunday-open-faculty', sort: '2026-10-1', home: ['/events/img/aitu-faculty-1-card.jpg'], img: ['aitu-faculty-1'],
     ru: {
       date: 'Октябрь 2026', city: 'Астана', tag: 'Для учителей',
       title: 'Как работать с ответами ИИ на уроке',
@@ -479,7 +524,10 @@ module.exports = [
     },
   },
   {
-    slug: 'kaizen-center-almaty', sort: '2026-08', home: ['/event-almaty-kaizen-vibecoding.jpg'], img: ['kaizen-1', 'kaizen-2', 'kaizen-3', 'kaizen-4', 'kaizen-5'],
+    slug: 'kaizen-center-almaty', sort: '2026-08', home: ['/events/img/kaizen-team-card.jpg'], img: ['kaizen-team', 'kaizen-2', 'kaizen-3', 'kaizen-4', 'kaizen-5'],
+    full: {
+      'kaizen-team': 'kaizen-team-4k',
+    },
     ru: {
       date: 'Август 2026', city: 'Алматы', tag: 'Вайб-кодинг',
       title: 'Как команда Kaizen Center училась создавать приложения в Алматы',
@@ -539,7 +587,7 @@ module.exports = [
     },
   },
   {
-    slug: 'pingwin-premium', sort: '2026-07', home: ['/event-pingwin-premium.jpg'], img: ['pingwin-1', 'pingwin-2'],
+    slug: 'pingwin-premium', sort: '2026-07', home: ['/events/img/pingwin-team-card.jpg'], img: ['pingwin-team', 'pingwin-workshop'],
     ru: {
       date: 'Июль 2026', city: 'Астана', tag: 'Вайб-кодинг',
       title: 'Как команда Pingwin Entertainment Group создала 14 систем за 100 дней',
@@ -581,7 +629,11 @@ module.exports = [
     },
   },
   {
-    slug: 'almaty-women-business', sort: '2026-03', home: ['/event-almaty-women-business.jpg'], img: ['almaty-women-1'],
+    slug: 'almaty-women-business', sort: '2026-03', home: ['/events/img/almaty-women-workshop-card.jpg'], img: ['almaty-women-workshop', 'almaty-women-questions'],
+    full: {
+      'almaty-women-workshop': 'almaty-women-workshop-4k',
+      'almaty-women-questions': 'almaty-women-questions-4k',
+    },
     ru: {
       date: '2026', city: 'Алматы', tag: 'Для бизнеса',
       title: 'Как ответить клиенту своими словами, даже если черновик написал ИИ',
@@ -593,7 +645,10 @@ module.exports = [
         'Если покупательница помнит только диагональ экрана, уточните ширину корпуса. Даже у двух ноутбуков с одинаковой диагональю она может отличаться. А перед отправкой прочитайте сообщение вслух. Вы бы так сказали покупательнице в магазине? Если нет, перепишите фразу своими словами.',
         'Посмотрите, [как другие участницы программ AIRL используют ИИ в работе](/ai-for-work/cases/). В коротких видео Фирия показывает, как следит за выполнением стратегии клиентов, а Альфира рассказывает о Telegram-боте для учеников.',
       ],
-      caps: ['Жанибек Серкулов обсуждает с предпринимательницами Алматы, как использовать ИИ в своём бизнесе'],
+      caps: [
+        'Жанибек Серкулов обсуждает с предпринимательницами Алматы, как использовать ИИ в своём бизнесе',
+        'Жанибек Серкулов разбирает с участницами пример из практики отдела продаж',
+      ],
     },
     kk: {
       date: '2026', city: 'Алматы', tag: 'Бизнеске',
@@ -606,7 +661,10 @@ module.exports = [
         'Сатып алушы экранның диагоналін ғана білсе, ноутбуктің енін өлшеп жіберуін өтініңіз. Экранының диагоналі бірдей екі ноутбуктің ені әртүрлі болуы мүмкін. Хабарламаны жібермес бұрын дауыстап оқып көріңіз. Дүкенде сатып алушыға дәл осылай айтар ма едіңіз? Айтпасаңыз, өз сөзіңізбен қайта жазыңыз.',
         '[AIRL бағдарламаларына қатысқан кәсіпкер әйелдердің қысқа видеоларында](/ai-for-work/cases/) Фирия клиенттерінің стратегияны іске асыру барысын қалай қадағалайтынын көрсетеді. Ал Альфира оқушыларына арналған Telegram-бот туралы әңгімелейді.',
       ],
-      caps: ['Жанибек Серкулов алматылық кәсіпкер әйелдермен ЖИ-ді өз ісінде қалай қолдануға болатынын талқылап жатыр'],
+      caps: [
+        'Жанибек Серкулов алматылық кәсіпкер әйелдермен ЖИ-ді өз ісінде қалай қолдануға болатынын талқылап жатыр',
+        'Жанибек Серкулов қатысушылармен бірге сату бөлімінің жұмысынан мысал талдап отыр',
+      ],
     },
     en: {
       date: '2026', city: 'Almaty', tag: 'For business',
@@ -619,7 +677,10 @@ module.exports = [
         'If she only knows the screen size, ask how wide the laptop itself is. Two laptops with the same screen size can have different widths. Before you send the message, read it aloud. Would you say it that way if she were standing in your shop? Change anything that doesn’t sound like you.',
         'In [short videos from AIRL programs](/ai-for-work/cases/), Firia shows how she tracks her clients’ progress as they put their strategies into practice. Alfira shares a Telegram bot she built for her students.',
       ],
-      caps: ['Zhanibek Serkulov and women entrepreneurs in Almaty discuss how to use AI in their businesses'],
+      caps: [
+        'Zhanibek Serkulov and women entrepreneurs in Almaty discuss how to use AI in their businesses',
+        'Zhanibek Serkulov walks the group through a sales example',
+      ],
     },
   },
 ];

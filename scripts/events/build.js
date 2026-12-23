@@ -18,7 +18,7 @@ const ROOT = path.join(__dirname, '..', '..');
 const SITE = 'https://airl.kz';
 const LANGS = ['ru', 'kk', 'en'];
 const PREFIX = { ru: '', kk: '/kk', en: '/en' };
-const CSS_VERSION = 4;
+const CSS_VERSION = 5;
 const JS_VERSION = 3;
 const revised = (e) => [pub(e), e.modified || '2026-12-23'].sort().pop();
 
@@ -76,7 +76,7 @@ function jpegSize(rel) {
   throw new Error(`${rel}: не JPEG`);
 }
 function photo(name) {
-  const file = `events/img/${name}.jpg`;
+  const file = name.startsWith('/') ? name.slice(1) : `events/img/${name}.jpg`;
   const [w, h] = jpegSize(file);
   return { src: '/' + file, w, h };
 }
@@ -86,7 +86,7 @@ const pub = (e) => e.published || '2026-12-22';
 
 const org = { '@type': 'EducationalOrganization', '@id': `${SITE}/#organization`, name: 'AI Research Labs', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/logo-airl.png` } };
 
-function page({ lang, slug, title, desc, image, type, ld, main, fullPhotos }) {
+function page({ lang, slug, title, desc, image, type, ld, main }) {
   const t = T[lang];
   const P = PREFIX[lang];
   return `<!doctype html>
@@ -118,14 +118,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }, null, 2).re
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/events/events.css?v=${CSS_VERSION}" />${fullPhotos ? `
-    <style>
-      .ev-article .ev-gallery .ev-shot img { aspect-ratio: auto; object-fit: contain; }
-      .ev-article .ev-zoom:hover img { transform: none; }
-      .ev-box img { object-fit: scale-down; }
-      @media (min-width: 721px) { .ev-gallery--2 { grid-template-columns: var(--photo-columns); } }
-      @media (max-width: 720px) { .ev-gallery { grid-template-columns: minmax(0, 1fr); } }
-    </style>` : ''}
+    <link rel="stylesheet" href="/events/events.css?v=${CSS_VERSION}" />
     <script src="/airl-attr.js?v=1"></script>
   </head>
   <body>
@@ -168,7 +161,7 @@ const crumbs = (lang, last) => ({
 
 function card(e, lang, big) {
   const x = e[lang];
-  const im = photo(e.img[0]);
+  const im = photo(e.home[0]);
   return `        <article class="ev-card${big ? ' ev-card--big' : ''}">
           <div class="ev-cover"><img src="${im.src}" alt="${esc(x.caps[0])}" width="${im.w}" height="${im.h}"${big ? '' : ' loading="lazy"'} /></div>
           <div class="ev-card-body">
@@ -190,18 +183,21 @@ function eventPage(e, i, lang) {
     if (!e.img.includes(name) || !e.full[name]) throw new Error(`${e.slug}: проверьте full для ${name}`);
   }
   const originals = e.img.map((name, k) => e.full?.[name] ? photo(e.full[name]) : pics[k]);
-  const figureSize = im => e.full && im.w < 920 ? ` style="max-width: ${im.w}px; margin-inline: auto; width: 100%"` : '';
-  const fig = (im, k, cls) => `<figure class="${cls}"${figureSize(im)}>
+  const fig = (im, k, cls) => `<figure class="${cls}">
           <a class="ev-zoom" href="${originals[k].src}" aria-label="${t.open}: ${esc(x.caps[k])}"><img src="${im.src}" alt="${esc(x.caps[k])}" width="${im.w}" height="${im.h}"${k ? ' loading="lazy"' : ' fetchpriority="high"'} /><span aria-hidden="true" class="ev-expand">⤢</span></a>
           <figcaption>${esc(x.caps[k])}</figcaption>
         </figure>`;
   const rest = pics.slice(1);
-  // Сохраняем полные кадры одной высоты, даже если рядом с портретом стоит панорама.
-  const columns = e.full && rest.length === 2
-    ? ` style="--photo-columns: ${rest.map(im => `minmax(0, ${(im.w / im.h).toFixed(4)}fr)`).join(' ')}"` : '';
-  // Ширину альбома с одним небольшим снимком ограничиваем размером оригинала.
-  const albumSize = rest.length === 1 && rest[0].w < 920
-    ? ` style="max-width: ${rest[0].w}px; margin-inline: auto"` : '';
+  // Пропорции колонок дают одинаковую высоту парным снимкам без обрезки.
+  const rows = [];
+  for (let j = 0; j < rest.length; j += 2) {
+    const row = rest.slice(j, j + 2);
+    const columns = row.map(im => `minmax(0, ${(im.w / im.h).toFixed(4)}fr)`).join(' ');
+    const single = row.length === 1 && row[0].h > row[0].w ? ' ev-row--portrait' : '';
+    rows.push(`            <div class="ev-row${single}" style="--photo-columns: ${columns}">
+              ${row.map((im, k) => fig(im, j + k + 1, 'ev-shot')).join('\n              ')}
+            </div>`);
+  }
   const others = [1, 2, 3].map((d) => EVENTS[(i + d) % EVENTS.length]);
   const main = `      <article class="ev-article">
         <a class="ev-back" href="${PREFIX[lang]}/events/">${t.all}</a>
@@ -212,8 +208,8 @@ function eventPage(e, i, lang) {
         <div class="ev-text">
 ${x.p.map((p) => `          <p>${inline(p, lang)}</p>`).join('\n')}
         </div>
-${rest.length ? `        <section aria-labelledby="album"${albumSize}>\n          <h2 class="ev-album" id="album">${t.photos}</h2>\n          <div class="ev-gallery ev-gallery--${rest.length}"${columns}>
-        ${rest.map((im, k) => fig(im, k + 1, im.h > im.w ? 'ev-shot ev-shot--tall' : 'ev-shot')).join('\n        ')}
+${rest.length ? `        <section aria-labelledby="album">\n          <h2 class="ev-album" id="album">${t.photos}</h2>\n          <div class="ev-gallery">
+${rows.join('\n')}
           </div>\n        </section>\n` : ''}        <aside class="ev-cta">
           <p>${t.cta}</p>
           <a href="${PREFIX[lang]}/#contacts">${t.btn}</a>
@@ -228,7 +224,7 @@ ${others.map((o) => card(o, lang)).join('\n')}
   const u = url(lang, e.slug);
   const words = [x.lead, ...x.p].map(plain).join(' ').split(/\s+/).length;
   return page({
-    lang, slug: e.slug, title: x.title, desc: x.lead, image: originals[0].src, type: 'article', main, fullPhotos: e.full,
+    lang, slug: e.slug, title: x.title, desc: x.lead, image: originals[0].src, type: 'article', main,
     ld: [{
       '@type': 'NewsArticle', '@id': `${u}#article`, mainEntityOfPage: u, url: u, headline: x.title, description: x.lead,
       image: originals.map((p, k) => ({
