@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Как настроить Claude Code в VS Code: пошаговый гайд для новичков | AI Research Labs</title>
+    <title>Как настроить Claude Code в VS Code и собрать первую страницу | AI Research Labs</title>
     <link rel="canonical" href="https://airl.kz/blog/setup-vibe-coding" />
     <!-- i18n:start -->
     <link rel="alternate" hreflang="ru" href="https://airl.kz/blog/setup-vibe-coding" />
@@ -16,8 +16,8 @@
     <meta property="og:site_name" content="AI Research Labs" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:url" content="https://airl.kz/blog/setup-vibe-coding" />
-    <meta property="og:title" content="Как настроить Claude Code в VS Code: пошаговый гайд для новичков | AI Research Labs" />
-    <meta property="og:description" content="Пошаговая инструкция для начинающих: как с нуля настроить Claude Code внутри VS Code на Mac и Windows. Google-почта, аккаунт GitHub, установка редактора и первое задание ИИ — без терминала." />
+    <meta property="og:title" content="Как настроить Claude Code в VS Code и собрать первую страницу" />
+    <meta property="og:description" content="Установите VS Code на Mac или Windows, подключите Claude Code и сделайте страницу-визитку. Внутри три готовых запроса и способ проверить результат в браузере." />
     <meta property="og:image" content="https://airl.kz/blog/cover-setup-guide.svg" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
@@ -29,11 +29,11 @@
       "@id": "https://airl.kz/blog/setup-vibe-coding#article",
       "mainEntityOfPage": "https://airl.kz/blog/setup-vibe-coding",
       "url": "https://airl.kz/blog/setup-vibe-coding",
-      "headline": "Как настроить Claude Code в VS Code: пошаговый гайд для новичков",
-      "description": "Пошаговая инструкция для начинающих: как с нуля настроить Claude Code внутри VS Code на Mac и Windows. Google-почта, аккаунт GitHub, установка редактора и первое задание ИИ — без терминала.",
+      "headline": "Как настроить Claude Code в VS Code и собрать первую страницу",
+      "description": "Установите VS Code на Mac или Windows, подключите Claude Code и сделайте страницу-визитку. Внутри три готовых запроса и способ проверить результат в браузере.",
       "image": "https://airl.kz/blog/cover-setup-guide.svg",
       "inLanguage": "ru",
-      "dateModified": "2026-10-07",
+      "dateModified": "2026-12-23",
       "author": {
         "@type": "EducationalOrganization",
         "@id": "https://airl.kz/#organization",
@@ -67,15 +67,45 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Как настроить Claude Code в VS Code: пошаговый гайд для новичков",
+          "name": "Как настроить Claude Code в VS Code и собрать первую страницу",
           "item": "https://airl.kz/blog/setup-vibe-coding"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://airl.kz/blog/setup-vibe-coding#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Где найти Claude, если звёздочки нет?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Откройте index.html. Нажмите Cmd+Shift+P на Mac или Ctrl+Shift+P на Windows и найдите команду Claude Code: Open Walkthrough. Если команды нет, проверьте, включено ли расширение."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему в браузере по-прежнему старая страница?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Сохраните index.html в редакторе. Проверьте, что открыли файл из папки my-card, и обновите вкладку браузера."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Могут ли другие люди увидеть страницу?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Пока файл хранится только на вашем компьютере, у страницы нет публичного адреса. Для публикации сайта нужен отдельный шаг."
+          }
         }
       ]
     }
   ]
 }
     </script>
-    <meta name="description" content="Пошаговая инструкция для начинающих: как с нуля настроить Claude Code внутри VS Code на Mac и Windows. Google-почта, аккаунт GitHub, установка редактора и первое задание ИИ — без терминала." />
+    <meta name="description" content="Установите VS Code на Mac или Windows, подключите Claude Code и сделайте страницу-визитку. Внутри три готовых запроса и способ проверить результат в браузере." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -107,7 +137,7 @@
           <span class="tag">Для новичков</span>
         </div>
 
-        <h1 class="article-title">Как настроить Claude Code в VS Code: пошаговый гайд для новичков</h1>
+        <h1 class="article-title">Как настроить Claude Code в VS Code и собрать первую страницу</h1>
 
         <div class="article-meta">
           <div class="blog-post-author">
@@ -117,289 +147,54 @@
               <span>Центр прикладного ИИ</span>
             </div>
           </div>
-          <span>2026 · 10 мин чтения</span>
+          <span>Обновлено <time datetime="2026-12-23">23 декабря 2026</time> · 6 мин чтения</span>
         </div>
 
         <figure class="article-hero">
-          <img src="/blog/cover-setup-guide.svg" alt="Схема: Claude Code в центре, вокруг — VS Code, GitHub и подписка Claude Pro" />
+          <img src="/blog/cover-setup-guide.svg" alt="Как связаны редактор VS Code, расширение Claude Code, подписка Claude Pro и GitHub" />
         </figure>
 
         <article class="article-body">
-          <p class="lead">
-            Этот гайд — для тех, кто никогда не писал код, но хочет собирать сайты и приложения,
-            описывая их словами, — этот подход называют вайб-кодингом. Мы поставим всего одну связку: редактор VS Code и внутри него
-            ИИ-помощника Claude Code. Никакого «чёрного окна» терминала — только мышка, кнопки
-            и понятный чат. Пройти всё можно примерно за час.
-          </p>
-
-          <div class="guide-note tip">
-            <span class="guide-note-icon">💡</span>
-            <p><strong>Как читать этот гайд.</strong> Сначала пробегите глазами весь текст
-            до конца, а потом вернитесь и идите строго по шагам. Каждый шаг подписан
-            отдельно для Mac и для Windows, если между ними есть разница.</p>
-          </div>
-
-          <h2>Что мы поставим и зачем</h2>
-          <p>
-            Чтобы «программировать словами», нужно всего три вещи. Вот они простыми аналогиями:
-          </p>
-          <ul>
-            <li><strong>VS Code</strong> — как Microsoft Word, только для кода. Это окно, в котором мы работаем.</li>
-            <li><strong>Claude Code</strong> — ИИ-помощник, который живёт внутри VS Code. Вы пишете ему задачу обычными словами — он пишет код.</li>
-            <li><strong>GitHub</strong> — облако для кода, как Google Диск, но с историей всех изменений. Здесь код хранится и отсюда сайт попадает в интернет.</li>
-          </ul>
-          <p>
-            Сам набор инструментов бесплатный. Платная только подписка Claude Pro —
-            это «зарплата» вашему ИИ-помощнику, около $20 в месяц.
-          </p>
-
-          <h2>Шаг 0. Заведите почту Google (Gmail)</h2>
-          <p>
-            С неё начинается всё остальное. Через Google-почту удобнее всего регистрироваться
-            в GitHub и в Claude — не придётся заводить и запоминать отдельные пароли.
-            <strong>Если у вас уже есть Gmail — этот шаг можно пропустить.</strong>
-          </p>
-
-          <div class="guide-steps">
-            <div class="guide-step">
-              <div class="guide-step-body">
-                <h3>Откройте страницу регистрации</h3>
-                <p>Зайдите на <strong>accounts.google.com/signup</strong> в любом браузере.</p>
-              </div>
-            </div>
-            <div class="guide-step">
-              <div class="guide-step-body">
-                <h3>Заполните имя и придумайте адрес</h3>
-                <p>Google предложит свободные варианты адреса. Выберите спокойный, «взрослый»
-                вариант — его вы будете называть коллегам и указывать в резюме.</p>
-              </div>
-            </div>
-            <div class="guide-step">
-              <div class="guide-step-body">
-                <h3>Задайте пароль и подтвердите телефон</h3>
-                <p>Google пришлёт код по SMS. Введите его — и почта готова.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="guide-note tip">
-            <span class="guide-note-icon">💡</span>
-            <p><strong>Совет.</strong> Запишите логин и пароль от Google в надёжное место
-            (например, в заметки телефона под кодом). Дальше мы будем входить через этот
-            аккаунт в другие сервисы.</p>
-          </div>
-
-          <h2>Шаг 1. Создайте аккаунт на GitHub через Google</h2>
-          <p>
-            GitHub — это облако, где хранится ваш код. Регистрируемся один раз.
-          </p>
-
-          <figure class="guide-figure">
-            <img src="/blog/guide-github.svg" alt="Регистрация на GitHub: используем существующую Google-почту, вводим username и создаём аккаунт" />
-            <figcaption>Регистрация на github.com/signup — почтой укажите свой Gmail</figcaption>
-          </figure>
-
-          <div class="guide-steps">
-            <div class="guide-step">
-              <div class="guide-step-body">
-                <h3>Откройте github.com/signup</h3>
-                <p>В поле почты введите <strong>свой Gmail</strong>, который завели на шаге 0.</p>
-              </div>
-            </div>
-            <div class="guide-step">
-              <div class="guide-step-body">
-                <h3>Придумайте username</h3>
-                <p>Это имя станет частью адреса ваших проектов: <em>github.com/ваш-username</em>.
-                Возьмите короткое и понятное, например <em>azamat-dev</em>.</p>
-              </div>
-            </div>
-            <div class="guide-step">
-              <div class="guide-step-body">
-                <h3>Подтвердите почту</h3>
-                <p>GitHub пришлёт код на ваш Gmail. Введите его — и аккаунт готов.
-                Тариф выбирайте <strong>Free</strong>, его хватит на всё обучение.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="guide-note tip">
-            <span class="guide-note-icon">🔗</span>
-            <p><strong>Зачем нужен Gmail именно здесь.</strong> Когда почта GitHub совпадает
-            с вашей Google-почтой, вход в другие сервисы (и восстановление доступа, если
-            забудете пароль) проходит без лишней возни. Поэтому Gmail желательно иметь всем.</p>
-          </div>
-
-          <h2>Шаг 2. Установите VS Code</h2>
-          <p>
-            VS Code — бесплатный редактор от Microsoft, самый популярный в мире.
-            Это то окно, в котором вы будете видеть проект и общаться с Claude.
-          </p>
-
-          <figure class="guide-figure">
-            <img src="/blog/guide-vscode.svg" alt="Скачивание VS Code и установка отдельно для Mac и для Windows" />
-            <figcaption>code.visualstudio.com/download — сайт сам предложит версию под вашу систему</figcaption>
-          </figure>
-
-          <div class="guide-steps">
-            <div class="guide-step">
-              <div class="guide-step-body">
-                <h3>Скачайте установщик</h3>
-                <p>Зайдите на <strong>code.visualstudio.com/download</strong> и нажмите большую
-                кнопку под вашу систему. Сайт обычно сам определяет, Mac у вас или Windows.</p>
-              </div>
-            </div>
-            <div class="guide-step">
-              <div class="guide-step-body">
-                <h3>Установите</h3>
-                <div class="guide-os">
-                  <div class="guide-os-col">
-                    <h4> Mac</h4>
-                    <p>Откройте скачанный файл и перетащите иконку VS Code в папку «Программы».</p>
-                  </div>
-                  <div class="guide-os-col">
-                    <h4>▦ Windows</h4>
-                    <p>Запустите скачанный .exe и жмите «Далее» на всех экранах — настройки по умолчанию подходят.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="guide-step">
-              <div class="guide-step-body">
-                <h3>Откройте VS Code</h3>
-                <p>Запустите программу. Слева будут файлы проекта, посередине — рабочая область.
-                Пока просто убедитесь, что редактор открывается.</p>
-              </div>
-            </div>
-          </div>
-
-          <h2>Шаг 3. Поставьте расширение Claude Code</h2>
-          <p>
-            Расширение — это «надстройка» к редактору. Нам нужна ровно одна: <strong>Claude Code</strong>.
-            Она добавляет ИИ-помощника прямо в окно VS Code.
-          </p>
-
-          <figure class="guide-figure">
-            <img src="/blog/guide-extension.svg" alt="Панель расширений в VS Code: ищем Claude Code и нажимаем Install" />
-            <figcaption>Панель Extensions → поиск «Claude Code» → кнопка Install</figcaption>
-          </figure>
-
-          <div class="guide-steps">
-            <div class="guide-step">
-              <div class="guide-step-body">
-                <h3>Откройте панель расширений</h3>
-                <p>Слева в VS Code найдите иконку из четырёх квадратиков (Extensions).
-                На Mac её также открывает <em>Cmd+Shift+X</em>, на Windows — <em>Ctrl+Shift+X</em>.</p>
-              </div>
-            </div>
-            <div class="guide-step">
-              <div class="guide-step-body">
-                <h3>Найдите Claude Code</h3>
-                <p>В строке поиска наберите <strong>Claude Code</strong>. Нужное расширение — от Anthropic.</p>
-              </div>
-            </div>
-            <div class="guide-step">
-              <div class="guide-step-body">
-                <h3>Нажмите Install</h3>
-                <p>Дождитесь окончания установки. Больше ничего ставить не нужно —
-                Claude сам умеет форматировать код, находить ошибки и сохранять изменения.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="guide-note warn">
-            <span class="guide-note-icon">⚠️</span>
-            <p><strong>Не ставьте лишнее.</strong> Новичку легко закопаться в десятках расширений.
-            Для старта достаточно одного Claude Code — остальное только запутает.</p>
-          </div>
-
-          <h2>Шаг 4. Войдите в Claude и оформите подписку</h2>
-          <p>
-            Чтобы помощник заработал, нужен аккаунт Claude и подписка Pro.
-          </p>
-
-          <div class="guide-steps">
-            <div class="guide-step">
-              <div class="guide-step-body">
-                <h3>Создайте аккаунт Claude</h3>
-                <p>Зайдите на <strong>claude.ai</strong> и войдите <strong>через Google</strong> —
-                тем же Gmail. Отдельный пароль заводить не придётся.</p>
-              </div>
-            </div>
-            <div class="guide-step">
-              <div class="guide-step-body">
-                <h3>Оформите Claude Pro</h3>
-                <p>На странице <strong>claude.ai/upgrade</strong> выберите тариф Pro (около $20/мес).
-                Бесплатного тарифа для полноценной работы с Claude Code не хватает.</p>
-              </div>
-            </div>
-            <div class="guide-step">
-              <div class="guide-step-body">
-                <h3>Подключите Claude Code к аккаунту</h3>
-                <p>Вернитесь в VS Code, откройте панель Claude Code (иконка искры слева)
-                и нажмите «Войти». Откроется браузер — подтвердите вход тем же аккаунтом Claude.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="guide-note tip">
-            <span class="guide-note-icon">💳</span>
-            <p><strong>Оплата из Казахстана.</strong> Карты Kaspi и Halyk напрямую часто
-            не проходят. Обычно оформляют виртуальную долларовую карту (например, Wise)
-            и пополняют её через Kaspi — способ полностью легальный.</p>
-          </div>
-
-          <h2>Шаг 5. Дайте Claude первое задание</h2>
-          <p>
-            Всё готово. Теперь самое приятное — просто попросите Claude что-нибудь сделать
-            обычными словами.
-          </p>
-
-          <figure class="guide-figure">
-            <img src="/blog/guide-claude-chat.svg" alt="Панель Claude Code в VS Code: пользователь пишет задачу словами, Claude отвечает, что создал файлы" />
-            <figcaption>Панель Claude Code: пишете задачу словами — он создаёт файлы</figcaption>
-          </figure>
-
-          <div class="guide-say">
-            <span class="guide-say-label">✦ Пишем Claude</span>
-            <p>Сделай простую страницу-визитку обо мне: имя, профессия и кнопка «написать мне». Потом покажи, как её открыть в браузере.</p>
-          </div>
-
-          <p>
-            Claude создаст нужные файлы и подскажет, как открыть предпросмотр. Если что-то
-            хочется поменять — просто напишите об этом следующим сообщением, например:
-          </p>
-
-          <div class="guide-say">
-            <span class="guide-say-label">✦ Пишем Claude</span>
-            <p>Сделай фон тёмным, а кнопку — фиолетовой и покрупнее.</p>
-          </div>
-
-          <p>
-            Когда результат нравится, попросите сохранить его в облако GitHub:
-          </p>
-
-          <div class="guide-say">
-            <span class="guide-say-label">✦ Пишем Claude</span>
-            <p>Сохрани проект и загрузи его на мой GitHub с понятным описанием.</p>
-          </div>
-
-          <div class="guide-note tip">
-            <span class="guide-note-icon">🗣️</span>
-            <p><strong>Главный принцип.</strong> Не бойтесь «глупых» вопросов и обычного языка.
-            Claude для того и нужен: вы формулируете задачу словами, он превращает её в код
-            и объясняет, что сделал.</p>
-          </div>
-
-          <h2>Короткий чек-лист</h2>
-          <p>Пройдитесь по нему — если все пункты отмечены, вы готовы работать.</p>
-          <ul class="guide-checklist">
-            <li>Есть почта Google (Gmail)</li>
-            <li>Создан аккаунт на GitHub через этот Gmail</li>
-            <li>Установлен VS Code (Mac или Windows)</li>
-            <li>Поставлено расширение Claude Code — и только оно</li>
-            <li>Оформлена подписка Claude Pro и выполнен вход</li>
-            <li>Claude выполнил первое задание, написанное словами</li>
-          </ul>
+          <p class="lead">Для первого опыта сделаем страницу-визитку для вымышленного фотографа из Астаны. Она целиком поместится в один файл. Вы увидите, как Claude меняет страницу по вашей просьбе, а потом проверите, удобно ли нажимать на кнопку с телефона.</p>
+          <h2>Что понадобится</h2>
+          <p>Файлы проекта вы увидите в редакторе <strong>VS Code</strong>. Рядом откроется чат <strong>Claude Code</strong>. Вы описываете, какой должна быть страница, ИИ пишет код, а вы смотрите, что получилось. Такой подход называют вайб-кодингом.</p>
+          <p>Для занятия в AIRL мы используем Claude Pro. Если у вас уже есть доступ к Claude Code через работу, сначала проверьте, можно ли им воспользоваться. Для этого упражнения хватит редактора и браузера. Шаги с Gmail и GitHub можно пройти позже.</p>
+          <h2>Шаг 0. Выберите почту</h2>
+          <p>Подойдёт адрес, на который вы можете получить письмо с подтверждением. Если хотите завести отдельный ящик для учёбы, откройте <a href="https://accounts.google.com/signup">Gmail</a>, укажите имя и выберите свободный адрес. Завершите проверку, если её запросит Google.</p>
+          <h2>Шаг 1. Подготовьте GitHub для хранения проекта</h2>
+          <p>На GitHub удобно хранить версии файлов. Например, вы поменяли оформление, а через неделю решили вернуть прежние цвета. Сохранённая версия поможет восстановить их.</p>
+          <p>Откройте <a href="https://github.com/signup">github.com/signup</a>. Введите адрес почты или выберите <strong>Continue with Google</strong>. Придумайте короткое имя пользователя, например <em>azamat-dev</em>, если оно свободно. Подтвердите адрес по инструкции GitHub. Для учебного проекта подойдёт тариф Free.</p>
+          <figure class="guide-figure"><img src="/blog/guide-github.svg" alt="Форма регистрации GitHub с полями для почты и имени пользователя" /><figcaption>Имя пользователя станет частью адреса профиля. Выберите такое, которое легко продиктовать.</figcaption></figure>
+          <h2>Шаг 2. Установите VS Code и откройте пустую папку</h2>
+          <p>На <a href="https://code.visualstudio.com/download">code.visualstudio.com/download</a> выберите версию для своей системы.</p>
+          <div class="guide-os"><div class="guide-os-col"><h4>Mac</h4><p>Откройте скачанный файл .dmg, перетащите Visual Studio Code в «Программы» и запустите редактор оттуда.</p></div><div class="guide-os-col"><h4>Windows</h4><p>Скачайте User Installer, запустите файл .exe и пройдите шаги установщика. Затем откройте Visual Studio Code через меню «Пуск».</p></div></div>
+          <figure class="guide-figure"><img src="/blog/guide-vscode.svg" alt="Установка Visual Studio Code на Mac и Windows" /><figcaption>На Mac перетащите приложение в «Программы». В Windows установку завершит мастер.</figcaption></figure>
+          <p>Создайте пустую папку <strong>my-card</strong> на рабочем столе. В VS Code выберите <strong>File → Open Folder</strong> и откройте её. Слева в проводнике нажмите <strong>New File</strong>, введите <strong>index.html</strong> и нажмите Enter.</p>
+          <div class="guide-note tip"><span class="guide-note-icon" aria-hidden="true">💡</span><p>Убедитесь, что слева видна только папка my-card с новым файлом. Claude может читать файлы открытого проекта, поэтому личные документы лучше держать отдельно.</p></div>
+          <h2>Шаг 3. Найдите расширение от Anthropic</h2>
+          <p>Откройте <strong>Extensions</strong> по значку из четырёх квадратов слева. На Mac можно нажать <strong>Cmd+Shift+X</strong>, на Windows <strong>Ctrl+Shift+X</strong>. В поиске введите <strong>Claude Code</strong>. Проверьте издателя Anthropic и нажмите <strong>Install</strong>.</p>
+          <figure class="guide-figure"><img src="/blog/guide-extension.svg" alt="Вкладка Extensions с результатом поиска Claude Code и кнопкой Install" /><figcaption>Перед установкой посмотрите на имя издателя под названием расширения.</figcaption></figure>
+          <h2>Шаг 4. Откройте чат и войдите в аккаунт</h2>
+          <p>На сайте <a href="https://claude.ai">claude.ai</a> войдите в свой аккаунт. Если нужен Claude Pro, откройте <a href="https://claude.ai/upgrade">claude.ai/upgrade</a>. Перед оплатой проверьте итоговую стоимость и период списания для своего аккаунта.</p>
+          <p>Вернитесь к файлу index.html и нажмите оранжевую звёздочку Claude в правом верхнем углу редактора. Если входите по подписке, выберите <strong>Claude.ai subscription</strong> и подтвердите вход в браузере. Сверьте адрес почты с тем, на который оформлена подписка.</p>
+          <h2>Шаг 5. Сделайте страницу и проверьте её</h2>
+          <p>Скопируйте запрос в чат и нажмите Enter. В примере мы используем вымышленные данные, чтобы спокойно экспериментировать.</p>
+          <figure class="guide-figure"><img src="/blog/guide-claude-chat.svg" alt="Чат Claude Code рядом с файлами проекта в VS Code" /><figcaption>Пока чат открыт, вы можете следить за изменениями в index.html.</figcaption></figure>
+          <div class="guide-say"><span class="guide-say-label">Запрос для Claude</span><p>Сделай в index.html страницу-визитку фотографа Алии из Астаны. Добавь короткий текст о семейных съёмках и кнопку «Написать Алие» со ссылкой mailto:aliya@example.com. Стили размести в этом же файле. Покажи, как открыть страницу в браузере. Ничего не публикуй.</p></div>
+          <p>Сохраните файл. Найдите index.html в папке my-card и откройте его в браузере. Сузьте окно до ширины телефона. Помещается ли надпись на кнопке? Видно ли её без прокрутки?</p>
+          <div class="guide-say"><span class="guide-say-label">Запрос для Claude</span><p>Сделай фон тёмным, а кнопку крупнее. Выбери фиолетовый цвет с хорошо читаемой белой надписью. Проверь, чтобы на экране шириной 360 пикселей не появлялась горизонтальная прокрутка.</p></div>
+          <p>Обновите вкладку и ещё раз сузьте окно. Нажмите кнопку. Если на компьютере настроена почтовая программа, она откроет черновик для aliya@example.com. Отправлять письмо не нужно.</p>
+          <div class="guide-say"><span class="guide-say-label">Запрос для Claude</span><p>Перечисли файлы, которые мы изменили. Объясни, как сохранить только index.html в закрытом репозитории GitHub через браузер. Покажи шаги, ничего не загружай самостоятельно.</p></div>
+          <h2>Как понять, что всё получилось</h2>
+          <ul class="guide-checklist"><li>В VS Code открывается чат Claude Code.</li><li>В папке my-card есть файл index.html.</li><li>После обновления страницы видны ваши правки.</li><li>В узком окне кнопка читается целиком.</li></ul>
+          <h2 id="faq">Если что-то пошло не так</h2>
+          <h3>Где найти Claude, если звёздочки нет?</h3>
+          <p>Откройте index.html. Нажмите Cmd+Shift+P на Mac или Ctrl+Shift+P на Windows и найдите команду Claude Code: Open Walkthrough. Если команды нет, проверьте, включено ли расширение.</p>
+          <h3>Почему в браузере по-прежнему старая страница?</h3>
+          <p>Сохраните index.html в редакторе. Проверьте, что открыли файл из папки my-card, и обновите вкладку браузера.</p>
+          <h3>Могут ли другие люди увидеть страницу?</h3>
+          <p>Пока файл хранится только на вашем компьютере, у страницы нет публичного адреса. Для публикации сайта нужен отдельный шаг.</p>
+          <p>Если панель выглядит иначе, сверьтесь с инструкцией Anthropic по работе с <a href="https://code.claude.com/docs/en/vs-code">Claude Code ↗</a> в VS Code.</p>
         </article>
       </main>
 

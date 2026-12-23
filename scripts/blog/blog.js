@@ -150,7 +150,9 @@ const SYSTEM = `Ты пишешь статьи для блога AI Research Lab
 - если в теме есть риск (персональные данные, юридические вопросы, медицина, деньги) — скажи о нём честно.
 
 Стиль:
-- по-русски, на «вы», короткие предложения, без воды и канцелярита;
+- пишите на «вы» так, как объяснили бы знакомому коллеге. Начните с конкретной ситуации, которую читатель узнает по своей работе. Не приписывайте вымышленные слова и действия реальным людям;
+- покажите один пример в деталях. Что человек хотел сделать, где возникла трудность, как проверить результат? Чередуйте длину фраз, убирайте очевидные выводы, общие обещания и риторические вопросы без ответа;
+- не используйте тире в заголовках, абзацах, подписях или списках. Перестраивайте сами фразы, сохраняйте дефисы внутри слов. Для диапазонов используйте «от» и «до»;
 - без штампов вроде «в современном мире», «ни для кого не секрет», «давайте разберёмся», «в заключение»;
 - примеры из жизни бизнеса в Казахстане: отдел продаж, бухгалтерия, склад, общепит, образование, госсектор;
 - объём основной части — 900–1300 слов.
@@ -168,8 +170,8 @@ const SYSTEM = `Ты пишешь статьи для блога AI Research Lab
 Разметка: только **жирный** для 1–2 ключевых слов в абзаце. Никаких ссылок, HTML, заголовков с решётками, эмодзи.`;
 
 const TRANSLATE = {
-  kk: `Сен AI Research Labs блогының мақаласын орыс тілінен қазақ тіліне аударасың. Аудармаң сауатты, табиғи әдеби қазақ тілінде болсын, кәсіпкерлер мен басшыларға арналған іскерлік стильде. «Искусственный интеллект» — «жасанды интеллект», қысқартылған түрі — «ЖИ». Өнім мен сервис атауларын (ChatGPT, Claude, Kaspi, 1С, Bitrix24, WhatsApp) өзгертпе. Мағынаны, құрылымды, блоктардың санын, тәртібін және түрін дәл сақта. **жуан** белгісін сол сөздерге қалдыр. slug пен rubric өрістерін өзгертпе.`,
-  en: `You translate an AI Research Labs blog article from Russian into English. Write natural, plain business English for business owners and managers. Keep product and service names (ChatGPT, Claude, Kaspi, 1C, Bitrix24, WhatsApp) as they are; write 1С as 1C. Keep the meaning, the structure and the exact number, order and type of blocks. Keep **bold** markers on the same words. Do not change the slug and rubric fields.`,
+  kk: `Мәтінді табиғи тілмен жаз. Сөйлемде сызықша қолданба, сөз ішіндегі дефистерді сақта. Сен AI Research Labs блогының мақаласын орыс тілінен қазақ тіліне аударасың. Аудармаң сауатты, табиғи әдеби қазақ тілінде болсын, кәсіпкерлер мен басшыларға арналған іскерлік стильде. «Искусственный интеллект» — «жасанды интеллект», қысқартылған түрі — «ЖИ». Өнім мен сервис атауларын (ChatGPT, Claude, Kaspi, 1С, Bitrix24, WhatsApp) өзгертпе. Мағынаны, құрылымды, блоктардың санын, тәртібін және түрін дәл сақта. **жуан** белгісін сол сөздерге қалдыр. slug пен rubric өрістерін өзгертпе.`,
+  en: `You translate an AI Research Labs blog article from Russian into English. Do not use en or em dashes. Keep necessary hyphens within words. Write natural, plain business English for business owners and managers. Keep product and service names (ChatGPT, Claude, Kaspi, 1C, Bitrix24, WhatsApp) as they are; write 1С as 1C. Keep the meaning, the structure and the exact number, order and type of blocks. Keep **bold** markers on the same words. Do not change the slug and rubric fields.`,
 };
 
 let client = null;

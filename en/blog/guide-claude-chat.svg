@@ -4,7 +4,7 @@
   <rect x="40" y="24" width="820" height="312" rx="12" fill="#1e1e2e" stroke="#2a2a3e"/>
   <rect x="40" y="24" width="820" height="34" rx="12" fill="#181825"/>
   <circle cx="62" cy="41" r="5" fill="#ff5f57"/><circle cx="80" cy="41" r="5" fill="#febc2e"/><circle cx="98" cy="41" r="5" fill="#28c840"/>
-  <text x="450" y="45" text-anchor="middle" fill="#6a6a80" font-family="'Victor Mono',monospace" font-size="12">my-first-project — Claude Code</text>
+  <text x="450" y="45" text-anchor="middle" fill="#6a6a80" font-family="'Victor Mono',monospace" font-size="12">my-first-project · Claude Code</text>
 
   <!-- left: file tree -->
   <rect x="40" y="58" width="200" height="278" fill="#181825"/>

@@ -52,8 +52,8 @@
   <!-- KPI card -->
   <g font-family="'Inter Tight', sans-serif">
     <rect x="56" y="130" width="170" height="86" rx="12" fill="#16161f" stroke="#2e2e46"/>
-    <text x="76" y="162" font-size="13" fill="#9a9ab5" font-family="'Victor Mono', monospace">нәтиже —</text>
-    <text x="76" y="182" font-size="13" fill="#9a9ab5" font-family="'Victor Mono', monospace">«пилот үшін пилот»</text>
-    <text x="76" y="202" font-size="13" fill="#9a9ab5" font-family="'Victor Mono', monospace">жасамай-ақ</text>
+    <text x="76" y="162" font-size="13" fill="#9a9ab5" font-family="'Victor Mono', monospace">90 күнде</text>
+    <text x="76" y="182" font-size="13" fill="#9a9ab5" font-family="'Victor Mono', monospace">қанша уақыт</text>
+    <text x="76" y="202" font-size="13" fill="#9a9ab5" font-family="'Victor Mono', monospace">үнемдедіңіз?</text>
   </g>
 </svg>
