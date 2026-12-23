@@ -440,7 +440,7 @@
     '/event-master-coffee.jpg': 'master-coffee',
     '/event-astana-aitu-sunday-open-nov.jpg': 'aitu-sunday-open-november',
     '/event-tashkent-orzu-medical.jpg': 'orzu-medical-tashkent',
-    '/event-almaty-yassa-workshop.jpg': 'yassa-education-almaty',
+    '/events/img/yassa-almaty-group.jpg': 'yassa-education-almaty',
     '/event-yassa-ai-transformation.jpg': 'yassa-education-astana',
     '/event-astana-msu-seminar.jpg': 'msu-seminar',
     '/event-astana-aitu-sunday-open.jpg': 'aitu-sunday-open-faculty',
