@@ -354,11 +354,10 @@ module.exports = [
     },
   },
   {
-    slug: 'msu-seminar', sort: '2026-10-2', home: ['/event-astana-msu-seminar.jpg'], img: ['msu-1', 'msu-dmitry-mun-v2', 'msu-hall', 'msu-robotics'],
+    slug: 'msu-seminar', sort: '2026-10-2', home: ['/event-astana-msu-seminar.jpg'], img: ['msu-1', 'msu-dmitry-mun-v2', 'msu-robotics-v2'],
     full: {
       'msu-dmitry-mun-v2': 'msu-dmitry-mun-4k',
-      'msu-hall': 'msu-hall-4k',
-      'msu-robotics': 'msu-robotics-4k',
+      'msu-robotics-v2': 'msu-robotics-v2-4k',
     },
     ru: {
       date: 'Октябрь 2026', city: 'Астана', tag: 'Университеты',
@@ -369,7 +368,7 @@ module.exports = [
         'На собеседовании выпускника могут спросить совсем о другом. «Покажите свой проект. Кому он помог?» Студенту гораздо проще ответить, если он уже успел поработать с реальными данными и обсудить результат с заказчиком.',
         'Мы сотрудничаем с Казахстанским филиалом МГУ. В [статье об университетских лабораториях](/blog/ai-university-labs) рассказываем, как преподавателям организовать такую практику.',
       ],
-      caps: ['На семинаре в МГУ Жанибек Серкулов обсуждает со слушателями, как научить студентов работать с ИИ', 'Дмитрий Мун выступает на семинаре в МГУ', 'Вид из зала во время выступления Дмитрия Муна', 'Колёсный робот, очки виртуальной реальности и макет теплицы на семинаре в МГУ'],
+      caps: ['На семинаре в МГУ Жанибек Серкулов обсуждает со слушателями, как научить студентов работать с ИИ', 'Дмитрий Мун выступает на семинаре в МГУ', 'Колёсный робот, очки виртуальной реальности и макет теплицы на семинаре в МГУ'],
     },
     kk: {
       date: '2026 ж. қазан', city: 'Астана', tag: 'Университеттер',
@@ -380,7 +379,7 @@ module.exports = [
         'Жұмысқа орналасу үшін әңгімелесуге барғанда түлекке «Жобаңызды көрсетіңізші. Ол кімге көмектесті?» деген сұрақ қойылуы мүмкін. Нақты деректермен жұмыс істеп, нәтижесін тапсырыс берушімен талқылап көрген студентке жауап беру әлдеқайда оңай.',
         'Біз ММУ-дың Қазақстан филиалымен бірге жұмыс істейміз. [Университет зертханалары туралы мақалада](/blog/ai-university-labs) оқытушылар мұндай тәжірибені қалай ұйымдастыра алатынын жаздық.',
       ],
-      caps: ['ММУ-дағы семинарда Жанибек Серкулов тыңдаушылармен бірге студенттерді ЖИ қолдануға қалай үйретуге болатынын талқылап жатыр', 'Дмитрий Мун ММУ-дағы семинарда сөз сөйлеп жатыр', 'Семинарға қатысушылар Дмитрий Мунның баяндамасын тыңдап отыр', 'ММУ-дағы семинарда көрсетілген дөңгелекті робот, виртуалды шындық көзілдірігі және жылыжай макеті'],
+      caps: ['ММУ-дағы семинарда Жанибек Серкулов тыңдаушылармен бірге студенттерді ЖИ қолдануға қалай үйретуге болатынын талқылап жатыр', 'Дмитрий Мун ММУ-дағы семинарда сөз сөйлеп жатыр', 'ММУ-дағы семинарда көрсетілген дөңгелекті робот, виртуалды шындық көзілдірігі және жылыжай макеті'],
     },
     en: {
       date: 'October 2026', city: 'Astana', tag: 'Universities',
@@ -391,7 +390,7 @@ module.exports = [
         'In a job interview, a graduate might hear a different question. “Can you show me a project and tell me who it helped?” It’s much easier to answer if you’ve worked with real data and discussed the results with the client.',
         'AIRL works with the Kazakhstan Branch of MSU. Our [article on university AI labs](/blog/ai-university-labs) explains how instructors can give students that kind of experience.',
       ],
-      caps: ['Zhanibek Serkulov and the audience discuss how to teach students to use AI at the MSU seminar', 'Dmitry Mun speaks at the MSU seminar', 'A view from the audience during Dmitry Mun’s talk', 'A wheeled robot, a VR headset and a model greenhouse on display at the MSU seminar'],
+      caps: ['Zhanibek Serkulov and the audience discuss how to teach students to use AI at the MSU seminar', 'Dmitry Mun speaks at the MSU seminar', 'A wheeled robot, a VR headset and a model greenhouse on display at the MSU seminar'],
     },
   },
   {
