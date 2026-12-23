@@ -74,14 +74,18 @@ function jpegSize(rel) {
   }
   throw new Error(`${rel}: не JPEG`);
 }
-const imgs = (e) => e.img.map((n) => { const [w, h] = jpegSize(`events/img/${n}.jpg`); return { src: `/events/img/${n}.jpg`, w, h }; });
+function photo(name) {
+  const file = `events/img/${name}.jpg`;
+  const [w, h] = jpegSize(file);
+  return { src: '/' + file, w, h };
+}
 const url = (lang, slug = '') => `${SITE}${PREFIX[lang]}/events/${slug}`;
 const where = (x) => [x.date, x.city].filter(Boolean).join(' · ');
 const pub = (e) => e.published || '2026-12-22';
 
 const org = { '@type': 'EducationalOrganization', '@id': `${SITE}/#organization`, name: 'AI Research Labs', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/logo-airl.png` } };
 
-function page({ lang, slug, title, desc, image, type, ld, main }) {
+function page({ lang, slug, title, desc, image, type, ld, main, fullPhotos }) {
   const t = T[lang];
   const P = PREFIX[lang];
   return `<!doctype html>
@@ -113,7 +117,13 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }, null, 2).re
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/events/events.css?v=${CSS_VERSION}" />
+    <link rel="stylesheet" href="/events/events.css?v=${CSS_VERSION}" />${fullPhotos ? `
+    <style>
+      .ev-article .ev-gallery .ev-shot img { aspect-ratio: auto; object-fit: contain; }
+      .ev-article .ev-zoom:hover img { transform: none; }
+      .ev-box img { object-fit: scale-down; }
+      @media (max-width: 720px) { .ev-gallery { grid-template-columns: minmax(0, 1fr); } }
+    </style>` : ''}
     <script src="/airl-attr.js?v=1"></script>
   </head>
   <body>
@@ -156,7 +166,7 @@ const crumbs = (lang, last) => ({
 
 function card(e, lang, big) {
   const x = e[lang];
-  const im = imgs(e)[0];
+  const im = photo(e.img[0]);
   return `        <article class="ev-card${big ? ' ev-card--big' : ''}">
           <div class="ev-cover"><img src="${im.src}" alt="${esc(x.caps[0])}" width="${im.w}" height="${im.h}"${big ? '' : ' loading="lazy"'} /></div>
           <div class="ev-card-body">
@@ -169,12 +179,18 @@ ${big ? `            <p class="ev-card-lead">${esc(x.lead)}</p>\n` : ''}        
 function eventPage(e, i, lang) {
   const t = T[lang];
   const x = e[lang];
-  const pics = imgs(e);
+  const pics = e.img.map(photo);
   if (!pics.length || x.caps.length !== pics.length || x.caps.some(c => !c.trim()) || new Set(e.img).size !== pics.length) {
     throw new Error(`${lang}/${e.slug}: проверьте фотографии и подписи`);
   }
-  const fig = (im, k, cls) => `<figure class="${cls}">
-          <a class="ev-zoom" href="${im.src}" aria-label="${t.open}: ${esc(x.caps[k])}"><img src="${im.src}" alt="${esc(x.caps[k])}" width="${im.w}" height="${im.h}"${k ? ' loading="lazy"' : ' fetchpriority="high"'} /><span aria-hidden="true" class="ev-expand">⤢</span></a>
+  // full связывает имя превью с именем оригинала. Просмотрщик берёт оригинал из href.
+  for (const name of Object.keys(e.full || {})) {
+    if (!e.img.includes(name) || !e.full[name]) throw new Error(`${e.slug}: проверьте full для ${name}`);
+  }
+  const originals = e.img.map((name, k) => e.full?.[name] ? photo(e.full[name]) : pics[k]);
+  const figureSize = im => e.full && im.w < 920 ? ` style="max-width: ${im.w}px; margin-inline: auto; width: 100%"` : '';
+  const fig = (im, k, cls) => `<figure class="${cls}"${figureSize(im)}>
+          <a class="ev-zoom" href="${originals[k].src}" aria-label="${t.open}: ${esc(x.caps[k])}"><img src="${im.src}" alt="${esc(x.caps[k])}" width="${im.w}" height="${im.h}"${k ? ' loading="lazy"' : ' fetchpriority="high"'} /><span aria-hidden="true" class="ev-expand">⤢</span></a>
           <figcaption>${esc(x.caps[k])}</figcaption>
         </figure>`;
   const rest = pics.slice(1);
@@ -207,11 +223,12 @@ ${others.map((o) => card(o, lang)).join('\n')}
   const u = url(lang, e.slug);
   const words = [x.lead, ...x.p].map(plain).join(' ').split(/\s+/).length;
   return page({
-    lang, slug: e.slug, title: x.title, desc: x.lead, image: pics[0].src, type: 'article', main,
+    lang, slug: e.slug, title: x.title, desc: x.lead, image: originals[0].src, type: 'article', main, fullPhotos: e.full,
     ld: [{
       '@type': 'NewsArticle', '@id': `${u}#article`, mainEntityOfPage: u, url: u, headline: x.title, description: x.lead,
-      image: pics.map((p, k) => ({
+      image: originals.map((p, k) => ({
         '@type': 'ImageObject', url: SITE + p.src, contentUrl: SITE + p.src,
+        ...(p !== pics[k] ? { thumbnailUrl: SITE + pics[k].src } : {}),
         width: p.w, height: p.h, caption: x.caps[k], inLanguage: lang,
       })),
       articleBody: [x.lead, ...x.p].map(plain).join('\n\n'),
@@ -225,7 +242,7 @@ ${others.map((o) => card(o, lang)).join('\n')}
 function indexPage(lang) {
   const t = T[lang];
   return page({
-    lang, slug: '', title: t.title, desc: t.desc, image: imgs(EVENTS[0])[0].src, type: 'website',
+    lang, slug: '', title: t.title, desc: t.desc, image: photo(EVENTS[0].img[0]).src, type: 'website',
     main: `      <div class="ev-head"><h1>${t.title}</h1><p>${t.desc}</p></div>
       <div class="ev-grid ev-grid--index">
 ${EVENTS.map((e, i) => card(e, lang, i === 0)).join('\n')}

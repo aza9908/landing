@@ -156,7 +156,7 @@ module.exports = [
   },
   {
     slug: 'aitu-sunday-open-november', sort: '2026-11-15', home: ['/event-astana-aitu-sunday-open-nov.jpg'],
-    img: ['aitu-nov-1', 'aitu-nov-4', 'aitu-nov-5', 'aitu-nov-6', 'aitu-nov-7', 'aitu-nov-3', 'aitu-nov-2'],
+    img: ['aitu-nov-1', 'aitu-nov-4', 'aitu-nov-5', 'aitu-nov-6', 'aitu-nov-project', 'aitu-nov-3', 'aitu-nov-2'],
     ru: {
       date: '15 ноября 2026', city: 'Астана', tag: 'Открытый воркшоп',
       title: 'Что успели собрать за шесть часов на AITU Sunday Open',
@@ -171,7 +171,7 @@ module.exports = [
         "Жанибек Серкулов знакомит участников AITU Sunday Open с командой AIRL",
         "Участники работают над проектами, а тренеры AIRL переходят от стола к столу и отвечают на вопросы",
         "Тренер показывает каждый шаг на большом экране, чтобы все успевали повторить за ним",
-        "Участник Sunday Open показывает группе, как работает его проект",
+        "Участник Sunday Open представляет свой проект",
         "Жанибек Серкулов вручает участнику Sunday Open сертификат AI for Work",
         "Тренеры AIRL, которые помогали участникам Sunday Open собрать первые прототипы",
       ],
@@ -190,7 +190,7 @@ module.exports = [
         "Жанибек Серкулов AITU Sunday Open қатысушыларына AIRL командасын таныстырып жатыр",
         "Қатысушылар өз жобаларымен жұмыс істеп отыр. AIRL тренерлері үстелдерді аралап, сұрақтарға жауап береді",
         "Тренер әр қадамды үлкен экраннан көрсетеді. Қатысушылар оны өз ноутбуктерінде қайталайды",
-        "Sunday Open қатысушысы топқа өз жобасының қалай жұмыс істейтінін көрсетіп жатыр",
+        "Sunday Open қатысушысы өз жобасын таныстырып жатыр",
         "Жанибек Серкулов Sunday Open қатысушысына AI for Work сертификатын табыстап жатыр",
         "AIRL тренерлері Sunday Open қатысушыларына алғашқы прототиптерін жасауға көмектесті",
       ],
@@ -209,7 +209,7 @@ module.exports = [
         "Zhanibek Serkulov introduces AIRL to the group at AITU Sunday Open",
         "AIRL trainers go from table to table answering questions as participants work on their projects",
         "The trainer walks through an example on the big screen so everyone can follow along",
-        "A Sunday Open participant shows the group how his project works",
+        "A Sunday Open participant presents his project",
         "Zhanibek Serkulov presents a Sunday Open participant with an AI for Work certificate",
         "The AIRL trainers who helped Sunday Open participants build their first prototypes",
       ],
@@ -285,8 +285,8 @@ module.exports = [
     slug: 'yassa-education-almaty', sort: '2026-10-4', home: ['/event-almaty-yassa-workshop.jpg'], img: ['yassa-almaty-1'],
     ru: {
       date: 'Октябрь 2026', city: 'Алматы', tag: 'ИИ-трансформация',
-      title: 'Зачем на встрече Yassa Education в Алматы обсуждали отель FlyZoo',
-      lead: 'На общей фотографии за спинами участников виден слайд об отеле FlyZoo компании Alibaba. На двухдневном занятии в Алматы мы разбирали, какие идеи из гостиничного бизнеса могут пригодиться в других отраслях.',
+      title: 'Как ИИ помогает отвечать на запросы клиентов',
+      lead: 'На двухдневном практикуме с Yassa Education в Алматы мы разбирали, в каких случаях ИИ может ответить клиенту сам, а когда стоит подключить сотрудника. Одним из примеров стал отель FlyZoo компании Alibaba.',
       p: [
         'Даже если вы никогда не работали в гостинице, ситуация наверняка знакомая. Клиент просит изменить время бронирования. Чтобы ответить, сотруднику нужно найти запись, проверить свободные места и понять, можно ли перенести бронь на тех же условиях.',
         'Попробуйте проделать это со своей рабочей задачей. Где вы просто ищете информацию? В какой момент вам нужно договориться с клиентом? На встрече участники разбирали, для каких шагов уже хватает данных, а где решение стоит оставить за человеком.',
@@ -296,8 +296,8 @@ module.exports = [
     },
     kk: {
       date: '2026 ж. қазан', city: 'Алматы', tag: 'ЖИ-трансформация',
-      title: 'Алматыдағы Yassa Education кездесуінде FlyZoo қонақүйін неге талқыладық?',
-      lead: 'Топтық суретте қатысушылардың артындағы экраннан Alibaba компаниясының FlyZoo қонақүйі туралы слайд көрінеді. Алматыдағы екі күндік сабақта қонақүй бизнесіндегі қандай тәсілдерді басқа салаларда қолдануға болатынын талқыладық.',
+      title: 'ЖИ клиенттердің сұрақтарына жауап беруге қалай көмектеседі?',
+      lead: 'Алматыда Yassa Education ұйымымен бірге екі күндік практикум өткіздік. Alibaba компаниясының FlyZoo қонақүйін мысалға алып, қай істі ЖИ-ге тапсыруға болатынын және қай кезде клиентпен тікелей сөйлесу керегін талқыладық.',
       p: [
         'Қонақүйде жұмыс істеп көрмесеңіз де, мына жағдай сізге таныс шығар. Клиент алдын ала брондаған уақытын өзгерткісі келеді. Оған жауап беру үшін қызметкер алдымен тапсырысты тауып, бос орын бар-жоғын тексеруі керек. Содан соң бұрынғы шарттарды өзгертпей, уақытты ауыстыруға болатынын не болмайтынын анықтайды.',
         'Өз жұмысыңыздағы бір тапсырманы осылай талдап көріңіз. Қай тұста сізге ақпаратты тауып беру жеткілікті? Қай кезде клиентпен келісу керек? Кездесуде қатысушылар қай қадамға қолдағы мәлімет жеткілікті екенін, ал қай кезде шешімді адамның өзі қабылдағаны жөн екенін талқылады.',
@@ -307,8 +307,8 @@ module.exports = [
     },
     en: {
       date: 'October 2026', city: 'Almaty', tag: 'AI transformation',
-      title: 'Why we discussed FlyZoo Hotel with Yassa Education in Almaty',
-      lead: 'Look behind the group in the photo and you’ll see a slide about Alibaba’s FlyZoo Hotel. During two days in Almaty, we explored which ideas from the hotel business could work in other industries.',
+      title: 'How AI helps teams respond to customer requests',
+      lead: 'At a two-day workshop with Yassa Education in Almaty, we explored which tasks AI can handle and when a customer needs to speak to someone. One example came from Alibaba’s FlyZoo Hotel.',
       p: [
         'You may never have worked in a hotel, but this request probably sounds familiar. A customer wants to change the time of a booking. Before you can reply, you need to find the reservation, check availability and see if you can offer the same terms.',
         'Try breaking down one of your own tasks. When are you simply looking up information? When do you need to talk things through with the customer? Participants worked out which steps they had enough data to automate and which decisions needed a person.',
@@ -354,7 +354,12 @@ module.exports = [
     },
   },
   {
-    slug: 'msu-seminar', sort: '2026-10-2', home: ['/event-astana-msu-seminar.jpg'], img: ['msu-1', 'msu-dmitry-mun'],
+    slug: 'msu-seminar', sort: '2026-10-2', home: ['/event-astana-msu-seminar.jpg'], img: ['msu-1', 'msu-dmitry-mun-v2', 'msu-hall', 'msu-robotics'],
+    full: {
+      'msu-dmitry-mun-v2': 'msu-dmitry-mun-4k',
+      'msu-hall': 'msu-hall-4k',
+      'msu-robotics': 'msu-robotics-4k',
+    },
     ru: {
       date: 'Октябрь 2026', city: 'Астана', tag: 'Университеты',
       title: 'Как дать студентам опыт работы с ИИ ещё до выпуска',
@@ -364,7 +369,7 @@ module.exports = [
         'На собеседовании выпускника могут спросить совсем о другом. «Покажите свой проект. Кому он помог?» Студенту гораздо проще ответить, если он уже успел поработать с реальными данными и обсудить результат с заказчиком.',
         'Мы сотрудничаем с Казахстанским филиалом МГУ. В [статье об университетских лабораториях](/blog/ai-university-labs) рассказываем, как преподавателям организовать такую практику.',
       ],
-      caps: ['На семинаре в МГУ Жанибек Серкулов обсуждает со слушателями, как научить студентов работать с ИИ', 'Дмитрий Мун выступает на семинаре в МГУ'],
+      caps: ['На семинаре в МГУ Жанибек Серкулов обсуждает со слушателями, как научить студентов работать с ИИ', 'Дмитрий Мун выступает на семинаре в МГУ', 'Вид из зала во время выступления Дмитрия Муна', 'Колёсный робот, очки виртуальной реальности и макет теплицы на семинаре в МГУ'],
     },
     kk: {
       date: '2026 ж. қазан', city: 'Астана', tag: 'Университеттер',
@@ -375,7 +380,7 @@ module.exports = [
         'Жұмысқа орналасу үшін әңгімелесуге барғанда түлекке «Жобаңызды көрсетіңізші. Ол кімге көмектесті?» деген сұрақ қойылуы мүмкін. Нақты деректермен жұмыс істеп, нәтижесін тапсырыс берушімен талқылап көрген студентке жауап беру әлдеқайда оңай.',
         'Біз ММУ-дың Қазақстан филиалымен бірге жұмыс істейміз. [Университет зертханалары туралы мақалада](/blog/ai-university-labs) оқытушылар мұндай тәжірибені қалай ұйымдастыра алатынын жаздық.',
       ],
-      caps: ['ММУ-дағы семинарда Жанибек Серкулов тыңдаушылармен бірге студенттерді ЖИ қолдануға қалай үйретуге болатынын талқылап жатыр', 'Дмитрий Мун ММУ-дағы семинарда сөз сөйлеп жатыр'],
+      caps: ['ММУ-дағы семинарда Жанибек Серкулов тыңдаушылармен бірге студенттерді ЖИ қолдануға қалай үйретуге болатынын талқылап жатыр', 'Дмитрий Мун ММУ-дағы семинарда сөз сөйлеп жатыр', 'Семинарға қатысушылар Дмитрий Мунның баяндамасын тыңдап отыр', 'ММУ-дағы семинарда көрсетілген дөңгелекті робот, виртуалды шындық көзілдірігі және жылыжай макеті'],
     },
     en: {
       date: 'October 2026', city: 'Astana', tag: 'Universities',
@@ -386,7 +391,7 @@ module.exports = [
         'In a job interview, a graduate might hear a different question. “Can you show me a project and tell me who it helped?” It’s much easier to answer if you’ve worked with real data and discussed the results with the client.',
         'AIRL works with the Kazakhstan Branch of MSU. Our [article on university AI labs](/blog/ai-university-labs) explains how instructors can give students that kind of experience.',
       ],
-      caps: ['Zhanibek Serkulov and the audience discuss how to teach students to use AI at the MSU seminar', 'Dmitry Mun speaks at the MSU seminar'],
+      caps: ['Zhanibek Serkulov and the audience discuss how to teach students to use AI at the MSU seminar', 'Dmitry Mun speaks at the MSU seminar', 'A view from the audience during Dmitry Mun’s talk', 'A wheeled robot, a VR headset and a model greenhouse on display at the MSU seminar'],
     },
   },
   {
