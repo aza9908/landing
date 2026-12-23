@@ -446,10 +446,7 @@
     '/event-astana-aitu-sunday-open.jpg': 'aitu-sunday-open-faculty',
     '/event-almaty-kaizen-vibecoding.jpg': 'kaizen-center-almaty',
     '/event-pingwin-premium.jpg': 'pingwin-premium',
-    '/event-pingwin-premium-2.jpg': 'pingwin-premium',
     '/event-almaty-women-business.jpg': 'almaty-women-business',
-    '/event-almaty-ai-levels.jpg': 'almaty-entrepreneurs',
-    '/event-astana-agi.jpg': 'astana-business-club',
   };
   const EVENTS_ALL = { ru: 'Все новости и мероприятия', kk: 'Барлық жаңалықтар мен іс-шаралар', en: 'All news and events' }[LANG];
 
@@ -570,7 +567,7 @@
     hero.after(section);
   }
 
-  // Анонсы мероприятий (заголовок «Мероприятия» + список AI for work /
+  // Анонсы мероприятий (заголовок «Мероприятия» + список AI for Business /
   // AI for leaders) — сразу под «Наши партнёры». Переносим живой узел из
   // бандла, поэтому клики по строкам по-прежнему открывают страницы программ.
   // Прошедшие мероприятия остаются на своём месте ниже.
@@ -639,9 +636,9 @@
   const TRAINERS = [
     {
       photo: '/trainer-yerzhigit.jpg?v=2',
-      ru: { name: 'Ержигит Усунов', role: 'Senior Backend Engineer, ЕНПФ', facts: [['Экспертиза', 'Data Science и системный анализ'], ['Образование', 'MBA, риск-менеджмент']] },
-      kk: { name: 'Ержигит Усунов', role: 'Senior Backend Engineer, БЖЗҚ', facts: [['Сараптама', 'Data Science және жүйелік талдау'], ['Білімі', 'MBA, тәуекел-менеджмент']] },
-      en: { name: 'Yerzhigit Ussunov', role: 'Senior Backend Engineer, UAPF', facts: [['Expertise', 'Data science and systems analysis'], ['Education', 'MBA, Risk Management']] },
+      ru: { name: 'Ержигит Усунов', role: 'Senior Backend Engineer, ЕНПФ', facts: [['Экспертиза', 'Data Science и системный анализ'], ['Специализация', 'Backend-инженер и Systems DevOps']] },
+      kk: { name: 'Ержигит Усунов', role: 'Senior Backend Engineer, БЖЗҚ', facts: [['Сараптама', 'Data Science және жүйелік талдау'], ['Мамандығы', 'Backend-инженер және Systems DevOps']] },
+      en: { name: 'Yerzhigit Ussunov', role: 'Senior Backend Engineer, UAPF', facts: [['Expertise', 'Data science and systems analysis'], ['Specialization', 'Backend engineering and Systems DevOps']] },
     },
     {
       photo: '/trainer-bakhtiyar.jpg?v=2',
@@ -651,9 +648,9 @@
     },
     {
       photo: '/trainer-almas.jpg?v=2',
-      ru: { name: 'Алмас Исмаилов', role: 'Продакт-менеджер, Birmarket', facts: [['Опыт', '5+ лет в IT'], ['Карьера', 'Техлид, Freedom Holding']] },
-      kk: { name: 'Алмас Исмаилов', role: 'Birmarket өнім менеджері', facts: [['Тәжірибе', 'IT саласында 5+ жыл'], ['Мансап', 'Freedom Holding техлиді']] },
-      en: { name: 'Almas Ismailov', role: 'Product Manager, Birmarket', facts: [['Experience', '5+ years in IT'], ['Career', 'Tech Lead, Freedom Holding']] },
+      ru: { name: 'Алмас Исмаилов', role: 'Продакт-менеджер, Birmarket', facts: [['Опыт', '7+ лет в IT'], ['Карьера', 'Техлид, Freedom Holding']] },
+      kk: { name: 'Алмас Исмаилов', role: 'Birmarket өнім менеджері', facts: [['Тәжірибе', 'IT саласында 7+ жыл'], ['Мансап', 'Freedom Holding техлиді']] },
+      en: { name: 'Almas Ismailov', role: 'Product Manager, Birmarket', facts: [['Experience', '7+ years in IT'], ['Career', 'Tech Lead, Freedom Holding']] },
     },
   ];
   const TRAINERS_UI = {
