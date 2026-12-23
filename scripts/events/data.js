@@ -303,7 +303,8 @@ module.exports = [
     },
   },
   {
-    slug: 'yassa-education-almaty', sort: '2026-10-4', home: ['/event-almaty-yassa-workshop.jpg'], img: ['yassa-almaty-1'],
+    slug: 'yassa-education-almaty', sort: '2026-10-4', home: ['/events/img/yassa-almaty-group.jpg'], img: ['yassa-almaty-group', 'yassa-almaty-practice', 'yassa-almaty-discussion'],
+    full: { 'yassa-almaty-group': 'yassa-almaty-group-4k' },
     ru: {
       date: 'Октябрь 2026', city: 'Алматы', tag: 'ИИ-трансформация',
       title: 'Как ИИ помогает отвечать на запросы клиентов',
@@ -315,7 +316,7 @@ module.exports = [
         'В Алматы участники разбирали похожие ситуации из своей работы. Когда для ответа хватает данных в системе? В какой момент нужно договориться с коллегой или обсудить варианты с клиентом?',
         'С Yassa Education мы провели две такие встречи. [В Астане](/events/yassa-education-astana) говорили о том, как измерить пользу от ИИ. Свою задачу можно разобрать с тренерами на [AI for Leaders](/ai-for-leaders/).',
       ],
-      caps: ['Участники встречи Yassa Education и AIRL в Алматы на фоне слайда об отеле FlyZoo Hotel'],
+      caps: ['Участники практикума Yassa Education и AIRL в Алматы', 'Участники практикума в Алматы за работой', 'Обсуждаем проект Sled Hub'],
     },
     kk: {
       date: '2026 ж. қазан', city: 'Алматы', tag: 'ЖИ-трансформация',
@@ -328,7 +329,7 @@ module.exports = [
         'Алматыдағы кездесуде қатысушылар өз жұмысындағы осындай жағдайларды талқылады. Қай кезде жауап беруге жүйедегі мәлімет жеткілікті? Қашан әріптеспен келісіп алу немесе клиентпен бірнеше нұсқаны талқылау керек?',
         'Yassa Education ұйымымен бірге осындай екі кездесу өткіздік. [Астанада](/events/yassa-education-astana) ЖИ-дің пайдасын қалай өлшеуге болатынын сөз еттік. Өз жұмысыңыздан мысал алып, оны тренерлермен бірге [AI for Leaders](/ai-for-leaders/) сабағында талдай аласыз.',
       ],
-      caps: ['Алматыдағы Yassa Education мен AIRL кездесуіне қатысқандар FlyZoo Hotel туралы слайдтың алдында суретке түсті'],
+      caps: ['Алматыда өткен Yassa Education және AIRL практикумының қатысушылары', 'Алматыдағы практикумда қатысушылар тапсырма орындап жатыр', 'Sled Hub жобасын талқылап жатырмыз'],
     },
     en: {
       date: 'October 2026', city: 'Almaty', tag: 'AI transformation',
@@ -341,7 +342,7 @@ module.exports = [
         'In Almaty, participants worked through similar situations from their own jobs. When does the system have enough information to answer a question? When do you need to check with a colleague or talk through the options with a customer?',
         'We ran two workshops with Yassa Education. [In Astana](/events/yassa-education-astana), we explored how to measure the benefits of AI. You can bring a task from your own team to [AI for Leaders](/ai-for-leaders/) and work through it with our trainers.',
       ],
-      caps: ['The Yassa Education and AIRL group in Almaty with the FlyZoo Hotel case study on screen'],
+      caps: ['Participants at the Yassa Education and AIRL workshop in Almaty', 'Participants at work during the Almaty workshop', 'Discussing the Sled Hub project'],
     },
   },
   {
