@@ -18,7 +18,8 @@
   text.setAttribute('aria-live', 'polite');
   text.id = 'ev-caption';
   box.setAttribute('aria-describedby', text.id);
-  box.append(image, text, counter);
+  box.append(image, text);
+  if (photos.length > 1) box.append(counter);
   let at = 0;
   function show(index) {
     at = (index + photos.length) % photos.length;
