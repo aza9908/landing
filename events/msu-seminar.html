@@ -56,31 +56,21 @@
         },
         {
           "@type": "ImageObject",
-          "url": "https://airl.kz/events/img/msu-hall-4k.jpg",
-          "contentUrl": "https://airl.kz/events/img/msu-hall-4k.jpg",
-          "thumbnailUrl": "https://airl.kz/events/img/msu-hall.jpg",
-          "width": 3669,
-          "height": 3840,
-          "caption": "Вид из зала во время выступления Дмитрия Муна",
-          "inLanguage": "ru"
-        },
-        {
-          "@type": "ImageObject",
-          "url": "https://airl.kz/events/img/msu-robotics-4k.jpg",
-          "contentUrl": "https://airl.kz/events/img/msu-robotics-4k.jpg",
-          "thumbnailUrl": "https://airl.kz/events/img/msu-robotics.jpg",
+          "url": "https://airl.kz/events/img/msu-robotics-v2-4k.jpg",
+          "contentUrl": "https://airl.kz/events/img/msu-robotics-v2-4k.jpg",
+          "thumbnailUrl": "https://airl.kz/events/img/msu-robotics-v2.jpg",
           "width": 3840,
-          "height": 1330,
+          "height": 1329,
           "caption": "Колёсный робот, очки виртуальной реальности и макет теплицы на семинаре в МГУ",
           "inLanguage": "ru"
         }
       ],
-      "articleBody": "В Казахстанском филиале МГУ имени М. В. Ломоносова Жанибек Серкулов говорил о том, как студенту показать будущему работодателю, что он умеет делать с помощью ИИ.\n\nК октябрю 2026 года в 95 вузах Казахстана уже преподавали дисциплины по ИИ. В 30 вузах было 42 программы, а участники AI-Sana получили 703 тысячи сертификатов.\n\nНа собеседовании выпускника могут спросить совсем о другом. «Покажите свой проект. Кому он помог?» Студенту гораздо проще ответить, если он уже успел поработать с реальными данными и обсудить результат с заказчиком.\n\nМы сотрудничаем с Казахстанским филиалом МГУ. В статье об университетских лабораториях рассказываем, как преподавателям организовать такую практику.",
+      "articleBody": "В Казахстанском филиале МГУ имени М. В. Ломоносова Жанибек Серкулов говорил о том, как студенту показать будущему работодателю, что он умеет делать с помощью ИИ.\n\nК октябрю 2026 года в 95 вузах Казахстана уже преподавали дисциплины по ИИ. В 30 вузах было 42 программы, а участники AI-Sana получили 703 тысячи сертификатов.\n\nНа столе перед слушателями стоял макет теплицы. Возьмём его для примера. Можно ли по сегодняшним показаниям датчиков предсказать, какой будет влажность почвы завтра утром?\n\nДля такого проекта студенту понадобятся данные о температуре воздуха, влажности почвы и времени полива. На записях за первые несколько недель можно обучить модель, а на данных за следующую неделю проверить, насколько точны её прогнозы.\n\nДопустим, самые большие ошибки пришлись на дни, когда теплицу проветривали. Что изменится, если учесть, как долго были открыты окна? Студент может проверить свою догадку и показать оба прогноза на одном графике.\n\nС таким графиком уже можно идти на собеседование. По нему легко объяснить, где модель ошибалась, как студент искал причину и что в итоге помогло.\n\nМы сотрудничаем с Казахстанским филиалом МГУ. В статье об университетских лабораториях рассказываем, как преподавателям организовать такую практику.",
       "inLanguage": "ru",
       "datePublished": "2026-12-22",
       "dateModified": "2026-12-23",
       "articleSection": "Университеты",
-      "wordCount": 99,
+      "wordCount": 181,
       "author": {
         "@type": "EducationalOrganization",
         "@id": "https://airl.kz/#organization",
@@ -141,9 +131,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/events/events.css?v=3" />
     <style>
+      .ev-article { max-width: 820px; }
+      .ev-text { max-width: none; }
+      .ev-lead, .ev-text p { text-wrap: pretty; }
+      @media (min-width: 561px) {
+        .ev-lead, .ev-text p { text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+      }
+    </style>
+    <style>
       .ev-article .ev-gallery .ev-shot img { aspect-ratio: auto; object-fit: contain; }
       .ev-article .ev-zoom:hover img { transform: none; }
       .ev-box img { object-fit: scale-down; }
+      @media (min-width: 721px) { .ev-gallery--2 { grid-template-columns: var(--photo-columns); } }
       @media (max-width: 720px) { .ev-gallery { grid-template-columns: minmax(0, 1fr); } }
     </style>
     <script src="/airl-attr.js?v=1"></script>
@@ -172,22 +171,21 @@
         </figure>
         <div class="ev-text">
           <p>К октябрю 2026 года в <strong>95 вузах</strong> Казахстана уже преподавали дисциплины по ИИ. В 30 вузах было 42 программы, а участники AI-Sana получили 703 тысячи сертификатов.</p>
-          <p>На собеседовании выпускника могут спросить совсем о другом. «Покажите свой проект. Кому он помог?» Студенту гораздо проще ответить, если он уже успел поработать с реальными данными и обсудить результат с заказчиком.</p>
+          <p>На столе перед слушателями стоял макет теплицы. Возьмём его для примера. Можно ли по сегодняшним показаниям датчиков предсказать, какой будет влажность почвы завтра утром?</p>
+          <p>Для такого проекта студенту понадобятся данные о температуре воздуха, влажности почвы и времени полива. На записях за первые несколько недель можно обучить модель, а на данных за следующую неделю проверить, насколько точны её прогнозы.</p>
+          <p>Допустим, самые большие ошибки пришлись на дни, когда теплицу проветривали. Что изменится, если учесть, как долго были открыты окна? Студент может проверить свою догадку и показать оба прогноза на одном графике.</p>
+          <p>С таким графиком уже можно идти на собеседование. По нему легко объяснить, где модель ошибалась, как студент искал причину и что в итоге помогло.</p>
           <p>Мы сотрудничаем с Казахстанским филиалом МГУ. В <a href="/blog/ai-university-labs">статье об университетских лабораториях</a> рассказываем, как преподавателям организовать такую практику.</p>
         </div>
         <section aria-labelledby="album">
           <h2 class="ev-album" id="album">Как прошла встреча</h2>
-          <div class="ev-gallery ev-gallery--3">
+          <div class="ev-gallery ev-gallery--2" style="--photo-columns: minmax(0, 0.9552fr) minmax(0, 2.8886fr)">
         <figure class="ev-shot ev-shot--tall">
           <a class="ev-zoom" href="/events/img/msu-dmitry-mun-4k.jpg" aria-label="Открыть фото: Дмитрий Мун выступает на семинаре в МГУ"><img src="/events/img/msu-dmitry-mun-v2.jpg" alt="Дмитрий Мун выступает на семинаре в МГУ" width="1024" height="1072" loading="lazy" /><span aria-hidden="true" class="ev-expand">⤢</span></a>
           <figcaption>Дмитрий Мун выступает на семинаре в МГУ</figcaption>
         </figure>
-        <figure class="ev-shot ev-shot--tall">
-          <a class="ev-zoom" href="/events/img/msu-hall-4k.jpg" aria-label="Открыть фото: Вид из зала во время выступления Дмитрия Муна"><img src="/events/img/msu-hall.jpg" alt="Вид из зала во время выступления Дмитрия Муна" width="1024" height="1072" loading="lazy" /><span aria-hidden="true" class="ev-expand">⤢</span></a>
-          <figcaption>Вид из зала во время выступления Дмитрия Муна</figcaption>
-        </figure>
         <figure class="ev-shot">
-          <a class="ev-zoom" href="/events/img/msu-robotics-4k.jpg" aria-label="Открыть фото: Колёсный робот, очки виртуальной реальности и макет теплицы на семинаре в МГУ"><img src="/events/img/msu-robotics.jpg" alt="Колёсный робот, очки виртуальной реальности и макет теплицы на семинаре в МГУ" width="1184" height="410" loading="lazy" /><span aria-hidden="true" class="ev-expand">⤢</span></a>
+          <a class="ev-zoom" href="/events/img/msu-robotics-v2-4k.jpg" aria-label="Открыть фото: Колёсный робот, очки виртуальной реальности и макет теплицы на семинаре в МГУ"><img src="/events/img/msu-robotics-v2.jpg" alt="Колёсный робот, очки виртуальной реальности и макет теплицы на семинаре в МГУ" width="2048" height="709" loading="lazy" /><span aria-hidden="true" class="ev-expand">⤢</span></a>
           <figcaption>Колёсный робот, очки виртуальной реальности и макет теплицы на семинаре в МГУ</figcaption>
         </figure>
           </div>
@@ -201,10 +199,10 @@
         <p class="ev-more-title">Читайте также</p>
         <div class="ev-grid">
         <article class="ev-card">
-          <div class="ev-cover"><img src="/events/img/aitu-faculty-1.jpg" alt="Преподаватели AITU и тренеры AIRL собрались в компьютерном классе Huawei ICT Academy" width="1600" height="1200" loading="lazy" /></div>
+          <div class="ev-cover"><img src="/events/img/aitu-faculty-1.jpg" alt="Учителя и команда AIRL на октябрьской встрече Sunday Open в Астане" width="1600" height="1200" loading="lazy" /></div>
           <div class="ev-card-body">
-            <p class="ev-meta"><b>Университеты</b> Октябрь 2026 · Астана</p>
-            <h2><a href="/events/aitu-sunday-open-faculty">Что оценивать в студенческой работе, если ответ написал ИИ</a></h2>
+            <p class="ev-meta"><b>Для учителей</b> Октябрь 2026 · Астана</p>
+            <h2><a href="/events/aitu-sunday-open-faculty">Как работать с ответами ИИ на уроке</a></h2>
           </div>
         </article>
         <article class="ev-card">

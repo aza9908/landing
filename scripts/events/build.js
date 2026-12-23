@@ -117,11 +117,20 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }, null, 2).re
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/events/events.css?v=${CSS_VERSION}" />${fullPhotos ? `
+    <link rel="stylesheet" href="/events/events.css?v=${CSS_VERSION}" />${['msu-seminar', 'aitu-sunday-open-faculty'].includes(slug) ? `
+    <style>
+      .ev-article { max-width: 820px; }
+      .ev-text { max-width: none; }
+      .ev-lead, .ev-text p { text-wrap: pretty; }
+      @media (min-width: 561px) {
+        .ev-lead, .ev-text p { text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+      }
+    </style>` : ''}${fullPhotos ? `
     <style>
       .ev-article .ev-gallery .ev-shot img { aspect-ratio: auto; object-fit: contain; }
       .ev-article .ev-zoom:hover img { transform: none; }
       .ev-box img { object-fit: scale-down; }
+      @media (min-width: 721px) { .ev-gallery--2 { grid-template-columns: var(--photo-columns); } }
       @media (max-width: 720px) { .ev-gallery { grid-template-columns: minmax(0, 1fr); } }
     </style>` : ''}
     <script src="/airl-attr.js?v=1"></script>
@@ -194,6 +203,9 @@ function eventPage(e, i, lang) {
           <figcaption>${esc(x.caps[k])}</figcaption>
         </figure>`;
   const rest = pics.slice(1);
+  // Сохраняем полные кадры одной высоты, даже если рядом с портретом стоит панорама.
+  const columns = e.full && rest.length === 2
+    ? ` style="--photo-columns: ${rest.map(im => `minmax(0, ${(im.w / im.h).toFixed(4)}fr)`).join(' ')}"` : '';
   // Ширину альбома с одним небольшим снимком ограничиваем размером оригинала.
   const albumSize = rest.length === 1 && rest[0].w < 920
     ? ` style="max-width: ${rest[0].w}px; margin-inline: auto"` : '';
@@ -207,7 +219,7 @@ function eventPage(e, i, lang) {
         <div class="ev-text">
 ${x.p.map((p) => `          <p>${inline(p, lang)}</p>`).join('\n')}
         </div>
-${rest.length ? `        <section aria-labelledby="album"${albumSize}>\n          <h2 class="ev-album" id="album">${t.photos}</h2>\n          <div class="ev-gallery ev-gallery--${rest.length}">
+${rest.length ? `        <section aria-labelledby="album"${albumSize}>\n          <h2 class="ev-album" id="album">${t.photos}</h2>\n          <div class="ev-gallery ev-gallery--${rest.length}"${columns}>
         ${rest.map((im, k) => fig(im, k + 1, im.h > im.w ? 'ev-shot ev-shot--tall' : 'ev-shot')).join('\n        ')}
           </div>\n        </section>\n` : ''}        <aside class="ev-cta">
           <p>${t.cta}</p>
