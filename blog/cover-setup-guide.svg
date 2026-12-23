@@ -21,7 +21,7 @@
 
   <!-- title -->
   <text x="78" y="150" fill="#fff" font-size="52" font-weight="700" letter-spacing="-1">Claude Code в VS&#160;Code</text>
-  <text x="80" y="200" fill="#b6b6c6" font-size="22" font-weight="400">Пишете задачу словами — ИИ пишет код. Без терминала.</text>
+  <text x="80" y="200" fill="#b6b6c6" font-size="22" font-weight="400">Опишите страницу своими словами. Claude напишет код.</text>
 
   <!-- central node: Claude Code -->
   <g>
@@ -40,7 +40,7 @@
       <line x1="-4" y1="4" x2="-11" y2="11"/>
     </g>
     <text x="600" y="340" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">Claude Code</text>
-    <text x="600" y="360" text-anchor="middle" fill="#8a8a9e" font-family="'Victor Mono',monospace" font-size="12">пишет код за вас — словами</text>
+    <text x="600" y="360" text-anchor="middle" fill="#8a8a9e" font-family="'Victor Mono',monospace" font-size="12">пишет код по запросу</text>
   </g>
 
   <!-- connector -->

@@ -21,7 +21,7 @@
 
   <!-- title -->
   <text x="78" y="150" fill="#fff" font-size="52" font-weight="700" letter-spacing="-1">VS&#160;Code-тағы Claude Code</text>
-  <text x="80" y="200" fill="#b6b6c6" font-size="22" font-weight="400">Тапсырманы сөзбен жазасыз — ЖИ код жазады. Терминалсыз.</text>
+  <text x="80" y="200" fill="#b6b6c6" font-size="22" font-weight="400">Бетті өз сөзіңізбен сипаттаңыз. Кодты Claude жазады.</text>
 
   <!-- central node: Claude Code -->
   <g>
