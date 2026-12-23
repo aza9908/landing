@@ -354,39 +354,39 @@ module.exports = [
     },
   },
   {
-    slug: 'msu-seminar', sort: '2026-10-2', home: ['/event-astana-msu-seminar.jpg'], img: ['msu-1', 'msu-2'],
+    slug: 'msu-seminar', sort: '2026-10-2', home: ['/event-astana-msu-seminar.jpg'], img: ['msu-1', 'msu-dmitry-mun'],
     ru: {
       date: 'Октябрь 2026', city: 'Астана', tag: 'Университеты',
       title: 'Как дать студентам опыт работы с ИИ ещё до выпуска',
       lead: 'В Казахстанском филиале МГУ имени М. В. Ломоносова Жанибек Серкулов говорил о том, как студенту показать будущему работодателю, что он умеет делать с помощью ИИ.',
       p: [
-        'На фотографии с семинара виден слайд с цифрами. На момент презентации дисциплины по ИИ преподавали в **95 вузах** Казахстана. В 30 вузах было 42 программы, а участники AI-Sana получили 703 тысячи сертификатов.',
+        'К октябрю 2026 года в **95 вузах** Казахстана уже преподавали дисциплины по ИИ. В 30 вузах было 42 программы, а участники AI-Sana получили 703 тысячи сертификатов.',
         'На собеседовании выпускника могут спросить совсем о другом. «Покажите свой проект. Кому он помог?» Студенту гораздо проще ответить, если он уже успел поработать с реальными данными и обсудить результат с заказчиком.',
         'Мы сотрудничаем с Казахстанским филиалом МГУ. В [статье об университетских лабораториях](/blog/ai-university-labs) рассказываем, как преподавателям организовать такую практику.',
       ],
-      caps: ['На семинаре в МГУ Жанибек Серкулов обсуждает со слушателями, как научить студентов работать с ИИ', 'На слайде собраны данные МНВО РК и пресс-службы Правительства РК о том, сколько вузов Казахстана преподают ИИ'],
+      caps: ['На семинаре в МГУ Жанибек Серкулов обсуждает со слушателями, как научить студентов работать с ИИ', 'Дмитрий Мун выступает на семинаре в МГУ'],
     },
     kk: {
       date: '2026 ж. қазан', city: 'Астана', tag: 'Университеттер',
       title: 'Студенттер оқу бітірмей тұрып ЖИ-мен жұмыс істеуді қалай үйрене алады?',
       lead: 'Студент ЖИ көмегімен не істей алатынын болашақ жұмыс берушіге қалай көрсетеді? Жанибек Серкулов М. В. Ломоносов атындағы Мәскеу мемлекеттік университетінің Қазақстан филиалында осы сұрақты талқылады.',
       p: [
-        'Семинардан түсірілген фотода мынадай деректер жазылған слайд көрінеді. Сол кезде Қазақстанның **95 жоғары оқу орнында** ЖИ бойынша пәндер оқытылатын. 30 университетте 42 білім беру бағдарламасы болды. Ал AI-Sana қатысушылары 703 мың сертификат алды.',
+        '2026 жылдың қазанында Қазақстанның **95 жоғары оқу орнында** ЖИ бойынша пәндер оқытылды. 30 университетте 42 білім беру бағдарламасы болды. Ал AI-Sana қатысушылары 703 мың сертификат алды.',
         'Жұмысқа орналасу үшін әңгімелесуге барғанда түлекке «Жобаңызды көрсетіңізші. Ол кімге көмектесті?» деген сұрақ қойылуы мүмкін. Нақты деректермен жұмыс істеп, нәтижесін тапсырыс берушімен талқылап көрген студентке жауап беру әлдеқайда оңай.',
         'Біз ММУ-дың Қазақстан филиалымен бірге жұмыс істейміз. [Университет зертханалары туралы мақалада](/blog/ai-university-labs) оқытушылар мұндай тәжірибені қалай ұйымдастыра алатынын жаздық.',
       ],
-      caps: ['ММУ-дағы семинарда Жанибек Серкулов тыңдаушылармен бірге студенттерді ЖИ қолдануға қалай үйретуге болатынын талқылап жатыр', 'Слайдта Қазақстанның қанша жоғары оқу орнында ЖИ пәндері оқытылатыны көрсетілген. Деректерді ҚР ҒЖБМ мен ҚР Үкіметінің баспасөз қызметі жариялаған'],
+      caps: ['ММУ-дағы семинарда Жанибек Серкулов тыңдаушылармен бірге студенттерді ЖИ қолдануға қалай үйретуге болатынын талқылап жатыр', 'Дмитрий Мун ММУ-дағы семинарда сөз сөйлеп жатыр'],
     },
     en: {
       date: 'October 2026', city: 'Astana', tag: 'Universities',
       title: 'How students can get practical experience with AI before graduation',
       lead: 'At the Kazakhstan Branch of Lomonosov Moscow State University, Zhanibek Serkulov discussed how students can show a prospective employer what they can do with AI.',
       p: [
-        'One photo from the seminar shows a slide with figures from across Kazakhstan. At the time of the talk, **95 universities** taught courses in AI, and 30 universities offered 42 AI programs between them. Participants in AI-Sana had earned 703,000 certificates.',
+        'By October 2026, **95 universities** in Kazakhstan taught courses in AI, and 30 universities offered 42 AI programs between them. Participants in AI-Sana had earned 703,000 certificates.',
         'In a job interview, a graduate might hear a different question. “Can you show me a project and tell me who it helped?” It’s much easier to answer if you’ve worked with real data and discussed the results with the client.',
         'AIRL works with the Kazakhstan Branch of MSU. Our [article on university AI labs](/blog/ai-university-labs) explains how instructors can give students that kind of experience.',
       ],
-      caps: ['Zhanibek Serkulov and the audience discuss how to teach students to use AI at the MSU seminar', 'The slide shows how many universities teach AI in Kazakhstan, using figures from the Ministry of Science and Higher Education and the government press service'],
+      caps: ['Zhanibek Serkulov and the audience discuss how to teach students to use AI at the MSU seminar', 'Dmitry Mun speaks at the MSU seminar'],
     },
   },
   {
