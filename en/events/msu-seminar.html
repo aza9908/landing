@@ -46,11 +46,32 @@
         },
         {
           "@type": "ImageObject",
-          "url": "https://airl.kz/events/img/msu-dmitry-mun.jpg",
-          "contentUrl": "https://airl.kz/events/img/msu-dmitry-mun.jpg",
-          "width": 512,
-          "height": 536,
+          "url": "https://airl.kz/events/img/msu-dmitry-mun-4k.jpg",
+          "contentUrl": "https://airl.kz/events/img/msu-dmitry-mun-4k.jpg",
+          "thumbnailUrl": "https://airl.kz/events/img/msu-dmitry-mun-v2.jpg",
+          "width": 3669,
+          "height": 3840,
           "caption": "Dmitry Mun speaks at the MSU seminar",
+          "inLanguage": "en"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://airl.kz/events/img/msu-hall-4k.jpg",
+          "contentUrl": "https://airl.kz/events/img/msu-hall-4k.jpg",
+          "thumbnailUrl": "https://airl.kz/events/img/msu-hall.jpg",
+          "width": 3669,
+          "height": 3840,
+          "caption": "A view from the audience during Dmitry Mun’s talk",
+          "inLanguage": "en"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://airl.kz/events/img/msu-robotics-4k.jpg",
+          "contentUrl": "https://airl.kz/events/img/msu-robotics-4k.jpg",
+          "thumbnailUrl": "https://airl.kz/events/img/msu-robotics.jpg",
+          "width": 3840,
+          "height": 1330,
+          "caption": "A wheeled robot, a VR headset and a model greenhouse on display at the MSU seminar",
           "inLanguage": "en"
         }
       ],
@@ -119,6 +140,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/events/events.css?v=3" />
+    <style>
+      .ev-article .ev-gallery .ev-shot img { aspect-ratio: auto; object-fit: contain; }
+      .ev-article .ev-zoom:hover img { transform: none; }
+      .ev-box img { object-fit: scale-down; }
+      @media (max-width: 720px) { .ev-gallery { grid-template-columns: minmax(0, 1fr); } }
+    </style>
     <script src="/airl-attr.js?v=1"></script>
   </head>
   <body>
@@ -148,12 +175,20 @@
           <p>In a job interview, a graduate might hear a different question. “Can you show me a project and tell me who it helped?” It’s much easier to answer if you’ve worked with real data and discussed the results with the client.</p>
           <p>AIRL works with the Kazakhstan Branch of MSU. Our <a href="/en/blog/ai-university-labs">article on university AI labs</a> explains how instructors can give students that kind of experience.</p>
         </div>
-        <section aria-labelledby="album" style="max-width: 512px; margin-inline: auto">
+        <section aria-labelledby="album">
           <h2 class="ev-album" id="album">Inside the session</h2>
-          <div class="ev-gallery ev-gallery--1">
+          <div class="ev-gallery ev-gallery--3">
         <figure class="ev-shot ev-shot--tall">
-          <a class="ev-zoom" href="/events/img/msu-dmitry-mun.jpg" aria-label="Open photo: Dmitry Mun speaks at the MSU seminar"><img src="/events/img/msu-dmitry-mun.jpg" alt="Dmitry Mun speaks at the MSU seminar" width="512" height="536" loading="lazy" /><span aria-hidden="true" class="ev-expand">⤢</span></a>
+          <a class="ev-zoom" href="/events/img/msu-dmitry-mun-4k.jpg" aria-label="Open photo: Dmitry Mun speaks at the MSU seminar"><img src="/events/img/msu-dmitry-mun-v2.jpg" alt="Dmitry Mun speaks at the MSU seminar" width="1024" height="1072" loading="lazy" /><span aria-hidden="true" class="ev-expand">⤢</span></a>
           <figcaption>Dmitry Mun speaks at the MSU seminar</figcaption>
+        </figure>
+        <figure class="ev-shot ev-shot--tall">
+          <a class="ev-zoom" href="/events/img/msu-hall-4k.jpg" aria-label="Open photo: A view from the audience during Dmitry Mun’s talk"><img src="/events/img/msu-hall.jpg" alt="A view from the audience during Dmitry Mun’s talk" width="1024" height="1072" loading="lazy" /><span aria-hidden="true" class="ev-expand">⤢</span></a>
+          <figcaption>A view from the audience during Dmitry Mun’s talk</figcaption>
+        </figure>
+        <figure class="ev-shot">
+          <a class="ev-zoom" href="/events/img/msu-robotics-4k.jpg" aria-label="Open photo: A wheeled robot, a VR headset and a model greenhouse on display at the MSU seminar"><img src="/events/img/msu-robotics.jpg" alt="A wheeled robot, a VR headset and a model greenhouse on display at the MSU seminar" width="1184" height="410" loading="lazy" /><span aria-hidden="true" class="ev-expand">⤢</span></a>
+          <figcaption>A wheeled robot, a VR headset and a model greenhouse on display at the MSU seminar</figcaption>
         </figure>
           </div>
         </section>
