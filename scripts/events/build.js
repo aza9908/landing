@@ -18,14 +18,18 @@ const ROOT = path.join(__dirname, '..', '..');
 const SITE = 'https://airl.kz';
 const LANGS = ['ru', 'kk', 'en'];
 const PREFIX = { ru: '', kk: '/kk', en: '/en' };
-const CSS_VERSION = 1;
+const CSS_VERSION = 2;
+const revised = (e) => [pub(e), e.modified || '2026-12-23'].sort().pop();
+const label = (n, lang) => lang === 'en' ? n + (n === 1 ? ' photo' : ' photos') : n + ' фото';
+const badge = (n, lang) => '<span class="ev-count">' + label(n, lang) + '</span>';
+
 
 const T = {
   ru: {
     locale: 'ru_RU', home: 'Главная', events: 'Мероприятия', team: 'Команда', blog: 'Блог', contacts: 'Контакты',
     title: 'Новости и мероприятия AI Research Labs',
     desc: 'Воркшопы, корпоративное обучение ИИ и партнёрства AI Research Labs в Астане, Алматы, Павлодаре и Ташкенте: фото и короткие рассказы с каждого мероприятия.',
-    all: '← Все мероприятия', other: 'Читайте также', photos: 'Фотографии', nav: 'Навигация', open: 'Открыть фото', close: 'Закрыть', prev: 'Предыдущее фото', next: 'Следующее фото',
+    all: '← Все мероприятия', other: 'Читайте также', photos: 'Как прошла встреча', nav: 'Навигация', open: 'Открыть фото', close: 'Закрыть', prev: 'Предыдущее фото', next: 'Следующее фото',
     about: 'AI Research Labs (AIRL) — центр прикладного ИИ в Казахстане. Обучаем команды компаний, специалистов и студентов практической работе с искусственным интеллектом.',
     cta: 'Хотите такое обучение для своей команды?', btn: 'Оставить заявку', back: '← На главную',
   },
@@ -33,7 +37,7 @@ const T = {
     locale: 'kk_KZ', home: 'Басты бет', events: 'Іс-шаралар', team: 'Команда', blog: 'Блог', contacts: 'Байланыс',
     title: 'AI Research Labs жаңалықтары мен іс-шаралары',
     desc: 'AI Research Labs-тің Астана, Алматы, Павлодар және Ташкенттегі воркшоптары, ЖИ бойынша корпоративтік оқытуы және серіктестіктері: әр іс-шарадан фото мен қысқаша әңгіме.',
-    all: '← Барлық іс-шаралар', other: 'Тағы оқыңыз', photos: 'Фотосуреттер', nav: 'Навигация', open: 'Фотоны ашу', close: 'Жабу', prev: 'Алдыңғы фото', next: 'Келесі фото',
+    all: '← Барлық іс-шаралар', other: 'Тағы оқыңыз', photos: 'Кездесуден көріністер', nav: 'Навигация', open: 'Фотоны ашу', close: 'Жабу', prev: 'Алдыңғы фото', next: 'Келесі фото',
     about: 'AI Research Labs (AIRL) — Қазақстандағы қолданбалы жасанды интеллект орталығы. Компания командаларын, мамандар мен студенттерді жасанды интеллектпен іс жүзінде жұмыс істеуге үйретеміз.',
     cta: 'Командаңызға осындай оқыту керек пе?', btn: 'Өтінім қалдыру', back: '← Басты бетке',
   },
@@ -41,7 +45,7 @@ const T = {
     locale: 'en_US', home: 'Home', events: 'Events', team: 'Team', blog: 'Blog', contacts: 'Contact',
     title: 'AI Research Labs news and events',
     desc: 'AI Research Labs workshops, corporate AI training and partnerships in Astana, Almaty, Pavlodar and Tashkent: photos and a short story from every event.',
-    all: '← All events', other: 'Read next', photos: 'Photos', nav: 'Navigation', open: 'Open photo', close: 'Close', prev: 'Previous photo', next: 'Next photo',
+    all: '← All events', other: 'Read next', photos: 'Inside the session', nav: 'Navigation', open: 'Open photo', close: 'Close', prev: 'Previous photo', next: 'Next photo',
     about: 'AI Research Labs (AIRL) is an applied AI center in Kazakhstan. We train company teams, professionals and students to work with artificial intelligence hands-on.',
     cta: 'Want training like this for your team?', btn: 'Submit a request', back: '← Back to home',
   },
@@ -103,7 +107,7 @@ ${LANGS.map((l) => `    <link rel="alternate" hreflang="${l}" href="${url(l, slu
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(desc)}" />
     <meta property="og:image" content="${SITE}${image}" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image:alt" content="${esc(ld[0].image?.[0]?.caption || EVENTS[0][lang].caps[0])}" />\n    <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
 ${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }, null, 2).replace(/</g, '\\u003c')}
     </script>
@@ -155,8 +159,10 @@ const crumbs = (lang, last) => ({
 function card(e, lang, big) {
   const x = e[lang];
   const im = imgs(e)[0];
+  const count = e.img.length;
   return `        <article class="ev-card${big ? ' ev-card--big' : ''}">
-          <img src="${im.src}" alt="" width="${im.w}" height="${im.h}"${big ? '' : ' loading="lazy"'} />
+          <div class="ev-cover"><img src="${im.src}" alt="${esc(x.caps[0])}" width="${im.w}" height="${im.h}"${big ? '' : ' loading="lazy"'} />
+          ${badge(count, lang)}</div>
           <div class="ev-card-body">
             <p class="ev-meta"><b>${esc(x.tag)}</b> ${esc(where(x))}</p>
             <h2><a href="${PREFIX[lang]}/events/${e.slug}">${esc(x.title)}</a></h2>
@@ -168,8 +174,11 @@ function eventPage(e, i, lang) {
   const t = T[lang];
   const x = e[lang];
   const pics = imgs(e);
+  if (!pics.length || x.caps.length !== pics.length || x.caps.some(c => !c.trim()) || new Set(e.img).size !== pics.length) {
+    throw new Error(`${lang}/${e.slug}: проверьте фотографии и подписи`);
+  }
   const fig = (im, k, cls) => `<figure class="${cls}">
-          <button type="button" class="ev-zoom" data-full="${im.src}" aria-label="${t.open}: ${esc(x.caps[k])}"><img src="${im.src}" alt="${esc(x.caps[k])}" width="${im.w}" height="${im.h}"${k ? ' loading="lazy"' : ' fetchpriority="high"'} /></button>
+          <a class="ev-zoom" href="${im.src}" aria-label="${t.open}: ${esc(x.caps[k])}"><img src="${im.src}" alt="${esc(x.caps[k])}" width="${im.w}" height="${im.h}"${k ? ' loading="lazy"' : ' fetchpriority="high"'} />${!k ? badge(pics.length, lang) : ''}<span aria-hidden="true" class="ev-expand">⤢</span></a>
           <figcaption>${esc(x.caps[k])}</figcaption>
         </figure>`;
   const rest = pics.slice(1);
@@ -183,9 +192,9 @@ function eventPage(e, i, lang) {
         <div class="ev-text">
 ${x.p.map((p) => `          <p>${inline(p, lang)}</p>`).join('\n')}
         </div>
-${rest.length ? `        <section class="ev-gallery ev-gallery--${rest.length}" aria-label="${t.photos}">
+${rest.length ? `        <section aria-labelledby="album">\n          <h2 class="ev-album" id="album">${t.photos}</h2>\n          <div class="ev-gallery ev-gallery--${rest.length}">
         ${rest.map((im, k) => fig(im, k + 1, im.h > im.w ? 'ev-shot ev-shot--tall' : 'ev-shot')).join('\n        ')}
-        </section>\n` : ''}        <aside class="ev-cta">
+          </div>\n        </section>\n` : ''}        <aside class="ev-cta">
           <p>${t.cta}</p>
           <a href="${PREFIX[lang]}/#contacts">${t.btn}</a>
         </aside>
@@ -202,7 +211,12 @@ ${others.map((o) => card(o, lang)).join('\n')}
     lang, slug: e.slug, title: x.title, desc: x.lead, image: pics[0].src, type: 'article', main,
     ld: [{
       '@type': 'NewsArticle', '@id': `${u}#article`, mainEntityOfPage: u, url: u, headline: x.title, description: x.lead,
-      image: pics.map((p) => SITE + p.src), inLanguage: lang, datePublished: pub(e), dateModified: pub(e),
+      image: pics.map((p, k) => ({
+        '@type': 'ImageObject', url: SITE + p.src, contentUrl: SITE + p.src,
+        width: p.w, height: p.h, caption: x.caps[k], inLanguage: lang,
+      })),
+      articleBody: [x.lead, ...x.p].map(plain).join('\n\n'),
+      inLanguage: lang, datePublished: pub(e), dateModified: revised(e),
       articleSection: x.tag, wordCount: words, author: org, publisher: org, about: { '@id': `${SITE}/#organization` },
       ...(x.city ? { contentLocation: { '@type': 'Place', name: x.city } } : {}),
     }, crumbs(lang, [x.title, u])],
@@ -237,7 +251,7 @@ for (const lang of LANGS) {
   const dir = PREFIX[lang].slice(1);
   write(path.join(dir, 'events/index.html'), indexPage(lang));
   EVENTS.forEach((e, i) => write(path.join(dir, `events/${e.slug}.html`), eventPage(e, i, lang)));
-  auto(path.join(dir, 'index.html'), EVENTS.map((e) => `            <li><a href="${PREFIX[lang]}/events/${e.slug}">${esc(e[lang].title)}</a> — ${esc(where(e[lang]))}</li>`).join('\n'), ...HTML_MARKS);
+  auto(path.join(dir, 'index.html'), EVENTS.map((e) => `            <li><a href="${PREFIX[lang]}/events/${e.slug}">${esc(e[lang].title)}</a> — ${esc(where(e[lang]))}. ${esc(e[lang].lead)}</li>`).join('\n'), ...HTML_MARKS);
 }
 
 const pages = ['', ...EVENTS.map((e) => e.slug)];
@@ -249,12 +263,12 @@ if (!read('sitemap.xml').includes(HTML_MARKS[0])) {
 }
 auto('sitemap.xml', pages.flatMap((slug) => LANGS.map((lang) => `  <url>
     <loc>${url(lang, slug)}</loc>
-    <lastmod>${pub(EVENTS.find((e) => e.slug === slug) || EVENTS[0])}</lastmod>
+    <lastmod>${slug ? revised(EVENTS.find(e => e.slug === slug)) : EVENTS.map(revised).sort().pop()}</lastmod>
     <priority>0.7</priority>
 ${LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${url(l, slug)}" />`).join('\n')}
     <xhtml:link rel="alternate" hreflang="x-default" href="${url('ru', slug)}" />
   </url>`)).join('\n'), ...HTML_MARKS);
-auto('llms.txt', `- [Все мероприятия](${url('ru')})\n` + EVENTS.map((e) => `- [${e.ru.title}](${url('ru', e.slug)}): ${where(e.ru)}`).join('\n'), ...HTML_MARKS);
+auto('llms.txt', `- [Все мероприятия](${url('ru')})\n` + EVENTS.map((e) => `- [${e.ru.title}](${url('ru', e.slug)}): ${where(e.ru)}. ${e.ru.lead}`).join('\n'), ...HTML_MARKS);
 
 const updates = read('site-updates.js');
 for (const e of EVENTS) for (const h of e.home) {

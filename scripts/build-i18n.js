@@ -73,6 +73,7 @@ for (const lang of LANGS) {
   const missing = new Set();
   let out = js.replace(/`([^`]*)`/g, (m, lit) => '`' + translateLiteral(lit, dict, missing) + '`');
 
+  out = require('./events/cards')(out, lang);
   for (const p of PAGE_PATHS) out = out.split('`' + p + '`').join('`/' + lang + p + '`');
 
   if (missing.size) {
@@ -91,6 +92,8 @@ for (const lang of LANGS) {
   fs.writeFileSync(path.join(ROOT, dest), out);
   console.log(`[${lang}] ${dest}`);
 }
+
+if (process.argv.includes('--bundle-only')) process.exit(failed ? 1 : 0);
 
 /* --- hreflang и переключатель языка во всех страницах ------------------
 

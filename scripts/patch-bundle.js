@@ -5,6 +5,36 @@ const path = require('path');
 const bundlePath = path.join(__dirname, '../assets/index-C9VrdjED.js');
 let js = fs.readFileSync(bundlePath, 'utf8');
 
+// Обновить актуальную программу и фотогалерею, не применяя исторические патчи.
+// После обновления данных запустить также node scripts/build-i18n.js.
+if (process.argv.includes('--refresh')) {
+  js = js.replace('name:`AI for work`,city:`г. Астана`,date:``,tag:`Скоро`',
+    'name:`AI for Business`,city:`6 недель`,date:``,tag:`По запросу`');
+  js = require('./events/cards')(js, 'ru')
+    .replace('src:e.img,alt:``,class:`past-img`', 'src:e.img,alt:e.alt,loading:`lazy`,decoding:`async`,class:`past-img`')
+    .replace('null,8,wc),Z(`div`,Tc,', 'null,8,wc),Z(`span`,{class:`past-count`},j(e.count),1),Z(`div`,Tc,')
+    .replace('прошедшие мероприятия', 'Проекты и встречи AIRL')
+    .replace('Анонс и история мероприятий центра, на которых можно познакомиться ближе с тем, что мы делаем', 'Выберите программу для команды или посмотрите, что уже создали участники')
+    .replace('Открыт набор</span><h3 class="pcard-name" data-v-e197a197>AI for work', 'Старт по согласованию</span><h3 class="pcard-name" data-v-e197a197>AI for Business')
+    .replace('Практический интенсив по вайб-кодингу с Claude. Два дня — от идеи до опубликованного продукта, без единой строчки кода вручную.', 'Вместе с тренерами AIRL ваша команда соберёт ИИ-инструмент для своей работы. Например, помощника, который готовит еженедельный отчёт.')
+    .replace('>2</b><span data-v-e197a197>дня интенсива', '>6</b><span data-v-e197a197>недель')
+    .replace('>70%</b><span data-v-e197a197>практика', '>4</b><span data-v-e197a197>встречи в Zoom')
+    .replace('>2</b><span data-v-e197a197>готовых продукта', '>1</b><span data-v-e197a197>проект команды');
+  // Кнопка давно открывает отдельную страницу. Убираем неиспользуемый
+  // диалог со старым двухдневным планом и имитацией отправки заявки.
+  const modal = js.indexOf(',(Y(),Xi(Gn,{to:`body`},[Q(Ja,{name:`modal`}', js.indexOf('__name:`ProgramSection`'));
+  if (modal !== -1) {
+    const end = js.indexOf(']))}}),[[`__scopeId`,`data-v-e197a197`', modal);
+    const begin = js.indexOf('__name:`ProgramSection`,setup(e){') + '__name:`ProgramSection`,setup(e){'.length;
+    const render = js.indexOf('(e,d)=>(Y(),X(`section`,Ac,', begin);
+    if (render < begin || modal < render || end < modal) throw new Error('Изменился компонент программ');
+    js = js.slice(0, begin) + 'function c(){window.open(`/ai-for-work/`,`_blank`)}return ' + js.slice(render, modal) + js.slice(end);
+  }
+  if (!js.includes('class:`past-count`') || !js.includes('>AI for Business</h3>')) throw new Error('Проверьте разметку главной');
+  fs.writeFileSync(bundlePath, js);
+  process.exit(0);
+}
+
 const replacements = [
   // Rebrand: AI Research Lab -> AI Research Labs
   ['Z(`br`),ia(`Lab`)', 'Z(`br`),ia(`Labs`)'],
@@ -30,11 +60,6 @@ const replacements = [
   [
     'Z(`p`,{class:`footer-copy`},`Все права защищены (с) 2026`)',
     'Z(`p`,{class:`footer-copy`},`Все права защищены (с) 2026`),Z(`p`,{class:`footer-privacy`},[Z(`a`,{href:`/privacy`},`Политика конфиденциальности`)])',
-  ],
-  // Events: visible dates (city + date column was empty / clipped)
-  [
-    'let d=[{name:`AI for work`,city:`г. Астана`,date:``,tag:`Скоро`,img:`/2.jpg`},{name:`AI for leaders`,city:`г. Астана`,date:``,tag:`Скоро`,img:`/3.jpg`}]',
-    'let d=[{name:`AI for work`,city:`г. Астана`,date:``,tag:`Скоро`,img:`/2.jpg`},{name:`AI for leaders`,city:`г. Астана`,date:``,tag:`Скоро`,img:`/3.jpg`}]',
   ],
   // Hero subtitle
   [
@@ -78,11 +103,6 @@ const replacements = [
   [
     'Q(cl,{"scroll-y":t.value},null,8,[`scroll-y`]),Q(Es),Q(Ns,{"scroll-y":t.value},null,8,[`scroll-y`]),Q(Ks),Q(ec),Q(oc),Q(fc),Q(kc),Q(Yc),Q(il)',
     'Q(cl,{"scroll-y":t.value},null,8,[`scroll-y`]),Q(Es),Q(fc),Q(Ns,{"scroll-y":t.value},null,8,[`scroll-y`]),Q(Ks),Q(oc),Q(kc),Q(Yc),Q(il)',
-  ],
-  // Events — 2026 photos
-  [
-    'p=[{img:Oc,meta:`12 окт 2026 | Алматы`,title:`Воркшоп для Yandex Day`},{img:Oc,meta:`12 окт 2026 | Алматы`,title:`Воркшоп для Yandex Day`},{img:Oc,meta:`12 окт 2026 | Алматы`,title:`Воркшоп для Yandex Day`},{img:Oc,meta:`12 окт 2026 | Алматы`,title:`Воркшоп для Yandex Day`}]',
-    'p=[{img:`/event-almaty-ai-levels.jpg`,meta:`2026 | Алматы`,title:`Воркшоп для предпринимателей Алматы`},{img:`/event-astana-agi.jpg`,meta:`2026 | Астана`,title:`Воркшоп для членов бизнес клуба Астаны`},{img:`/event-almaty-women-business.jpg`,meta:`2026 | Алматы`,title:`Воркшоп для женского бизнес сообщества Алматы`}]',
   ],
   // Events landing links
   [
