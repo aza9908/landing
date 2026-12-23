@@ -154,6 +154,31 @@ body {
   max-width: 100% !important;
 }
 
+.airl-profile {
+  max-width: 78ch;
+  color: #343442;
+  font: 400 clamp(17px, 1.55vw, 22px)/1.45 'Inter Tight', sans-serif;
+  text-wrap: pretty;
+}
+.airl-profile p { margin: 0; }
+.airl-profile a {
+  color: #4736a8;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .16em;
+}
+.airl-profile a:hover { color: #27185f; }
+.airl-profile a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.airl-profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 14px;
+  font-size: clamp(16px, 1.25vw, 18px);
+}
+.airl-profile-links a { padding: 4px 0; }
+
 .cards-row[data-v-3e68c2c0],
 .about-section .cards-row {
   grid-template-columns: repeat(3, 1fr) !important;

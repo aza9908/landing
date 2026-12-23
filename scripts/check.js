@@ -327,11 +327,47 @@ function checkLinks() {
   if (!cssBad) ok(`${cssCount} urls in ${css.length} stylesheets`);
 }
 
+// Search engines must see one organization and one site across the three homepages.
+function checkHomeIdentity() {
+  section('Homepage identity and language links');
+  const origin = 'https://airl.kz/';
+  const homes = { ru: '', kk: 'kk/', en: 'en/' };
+  const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  for (const [lang, prefix] of Object.entries(homes)) {
+    const file = prefix + 'index.html';
+    const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    const url = origin + prefix;
+    const graphs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .flatMap(match => JSON.parse(match[1])['@graph'] || []);
+    const org = graphs.find(node => node['@id'] === origin + '#organization');
+    const site = graphs.find(node => node['@id'] === origin + '#website');
+    const pages = graphs.filter(node => node['@type'] === 'WebPage');
+    const page = pages[0];
+    if (!org || !site || site.name !== org.name || site.alternateName !== 'AIRL' ||
+        site.url !== origin || site.publisher?.['@id'] !== org['@id'] ||
+        org.sameAs?.includes(org.location?.hasMap)) {
+      fail(file + ': check AIRL identity, publisher and venue');
+    }
+    if (pages.length !== 1 || page.url !== url || page.inLanguage !== lang ||
+        page.mainEntity?.['@id'] !== org?.['@id'] || page.isPartOf?.['@id'] !== site?.['@id'] ||
+        !html.includes('<title>' + page.name + '</title>') ||
+        !html.includes('<link rel="canonical" href="' + url + '"') ||
+        !sitemap.includes('<loc>' + url + '</loc>')) {
+      fail(file + ': homepage metadata does not match the page URL, title or language');
+    }
+    for (const [code, target] of Object.entries(homes)) {
+      if (!html.includes('hreflang="' + code + '" href="' + origin + target + '"'))
+        fail(file + ': missing language link to ' + code);
+    }
+  }
+}
+
 // ------------------------------------------------------------------ main
 
 (async () => {
   const statusBefore = gitStatus();
   checkSyntax();
+  checkHomeIdentity();
   await checkServer();
   checkBlog();
   checkLinks();
