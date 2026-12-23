@@ -117,7 +117,15 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }, null, 2).re
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/events/events.css?v=${CSS_VERSION}" />${fullPhotos ? `
+    <link rel="stylesheet" href="/events/events.css?v=${CSS_VERSION}" />${['msu-seminar', 'aitu-sunday-open-faculty'].includes(slug) ? `
+    <style>
+      .ev-article { max-width: 820px; }
+      .ev-text { max-width: none; }
+      .ev-lead, .ev-text p { text-wrap: pretty; }
+      @media (min-width: 561px) {
+        .ev-lead, .ev-text p { text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+      }
+    </style>` : ''}${fullPhotos ? `
     <style>
       .ev-article .ev-gallery .ev-shot img { aspect-ratio: auto; object-fit: contain; }
       .ev-article .ev-zoom:hover img { transform: none; }
