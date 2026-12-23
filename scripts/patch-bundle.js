@@ -12,7 +12,6 @@ if (process.argv.includes('--refresh')) {
     'name:`AI for Business`,city:`6 недель`,date:``,tag:`По запросу`');
   js = require('./events/cards')(js, 'ru')
     .replace('src:e.img,alt:``,class:`past-img`', 'src:e.img,alt:e.alt,loading:`lazy`,decoding:`async`,class:`past-img`')
-    .replace('null,8,wc),Z(`div`,Tc,', 'null,8,wc),Z(`span`,{class:`past-count`},j(e.count),1),Z(`div`,Tc,')
     .replace('прошедшие мероприятия', 'Проекты и встречи AIRL')
     .replace('Анонс и история мероприятий центра, на которых можно познакомиться ближе с тем, что мы делаем', 'Выберите программу для команды или посмотрите, что уже создали участники')
     .replace('Открыт набор</span><h3 class="pcard-name" data-v-e197a197>AI for work', 'Старт по согласованию</span><h3 class="pcard-name" data-v-e197a197>AI for Business')
@@ -30,7 +29,7 @@ if (process.argv.includes('--refresh')) {
     if (render < begin || modal < render || end < modal) throw new Error('Изменился компонент программ');
     js = js.slice(0, begin) + 'function c(){window.open(`/ai-for-work/`,`_blank`)}return ' + js.slice(render, modal) + js.slice(end);
   }
-  if (!js.includes('class:`past-count`') || !js.includes('>AI for Business</h3>')) throw new Error('Проверьте разметку главной');
+  if (!js.includes('class:`past-img`') || !js.includes('>AI for Business</h3>')) throw new Error('Проверьте разметку главной');
   fs.writeFileSync(bundlePath, js);
   process.exit(0);
 }

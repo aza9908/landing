@@ -18,10 +18,8 @@ const ROOT = path.join(__dirname, '..', '..');
 const SITE = 'https://airl.kz';
 const LANGS = ['ru', 'kk', 'en'];
 const PREFIX = { ru: '', kk: '/kk', en: '/en' };
-const CSS_VERSION = 2;
+const CSS_VERSION = 3;
 const revised = (e) => [pub(e), e.modified || '2026-12-23'].sort().pop();
-const label = (n, lang) => lang === 'en' ? n + (n === 1 ? ' photo' : ' photos') : n + ' фото';
-const badge = (n, lang) => '<span class="ev-count">' + label(n, lang) + '</span>';
 
 
 const T = {
@@ -159,10 +157,8 @@ const crumbs = (lang, last) => ({
 function card(e, lang, big) {
   const x = e[lang];
   const im = imgs(e)[0];
-  const count = e.img.length;
   return `        <article class="ev-card${big ? ' ev-card--big' : ''}">
-          <div class="ev-cover"><img src="${im.src}" alt="${esc(x.caps[0])}" width="${im.w}" height="${im.h}"${big ? '' : ' loading="lazy"'} />
-          ${badge(count, lang)}</div>
+          <div class="ev-cover"><img src="${im.src}" alt="${esc(x.caps[0])}" width="${im.w}" height="${im.h}"${big ? '' : ' loading="lazy"'} /></div>
           <div class="ev-card-body">
             <p class="ev-meta"><b>${esc(x.tag)}</b> ${esc(where(x))}</p>
             <h2><a href="${PREFIX[lang]}/events/${e.slug}">${esc(x.title)}</a></h2>
@@ -178,7 +174,7 @@ function eventPage(e, i, lang) {
     throw new Error(`${lang}/${e.slug}: проверьте фотографии и подписи`);
   }
   const fig = (im, k, cls) => `<figure class="${cls}">
-          <a class="ev-zoom" href="${im.src}" aria-label="${t.open}: ${esc(x.caps[k])}"><img src="${im.src}" alt="${esc(x.caps[k])}" width="${im.w}" height="${im.h}"${k ? ' loading="lazy"' : ' fetchpriority="high"'} />${!k ? badge(pics.length, lang) : ''}<span aria-hidden="true" class="ev-expand">⤢</span></a>
+          <a class="ev-zoom" href="${im.src}" aria-label="${t.open}: ${esc(x.caps[k])}"><img src="${im.src}" alt="${esc(x.caps[k])}" width="${im.w}" height="${im.h}"${k ? ' loading="lazy"' : ' fetchpriority="high"'} /><span aria-hidden="true" class="ev-expand">⤢</span></a>
           <figcaption>${esc(x.caps[k])}</figcaption>
         </figure>`;
   const rest = pics.slice(1);

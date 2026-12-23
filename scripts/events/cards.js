@@ -3,12 +3,10 @@ const events = require('./data');
 module.exports = function cards(js, lang) {
   const items = events.map(e => {
     const x = e[lang];
-    const n = e.img.length;
     return {
       img: e.home[0], alt: x.caps[0],
       meta: [x.date, x.city].filter(Boolean).join(' · '),
       title: x.title,
-      count: lang === 'en' ? n + (n === 1 ? ' photo' : ' photos') : n + ' фото',
     };
   });
   const start = js.indexOf('let p=[', js.indexOf('name:`AI for Business`'));
