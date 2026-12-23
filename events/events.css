@@ -22,13 +22,21 @@ a:focus-visible, button:focus-visible { outline: 3px solid #6c5ce0; outline-offs
 .ev-meta b { color: #5a49d6; font-weight: 600; margin-right: 8px; }
 
 /* Статья */
-.ev-article { max-width: 920px; margin: 0 auto; }
+.ev-article { max-width: 820px; margin: 0 auto; }
 .ev-back { display: inline-block; margin-bottom: 24px; font-size: 16px; color: #55556a; text-decoration: none; }
 .ev-back:hover { color: #16161a; }
 .ev-article h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.14; letter-spacing: -.025em; font-weight: 700; margin: 10px 0 18px; overflow-wrap: break-word; text-wrap: balance; }
 .ev-lead { font-size: clamp(19px, 2.2vw, 22px); line-height: 1.5; font-weight: 500; margin-bottom: 28px; }
-.ev-text { max-width: 720px; margin: 0 auto; }
+.ev-lead, .ev-text p { text-wrap: pretty; }
 .ev-text p { margin-bottom: 20px; }
+@media (min-width: 561px) {
+  .ev-lead, .ev-text p {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+  }
+}
 .ev-zoom { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #ececf2; cursor: zoom-in; border-radius: 12px; overflow: hidden; }
 .ev-zoom img { width: 100%; }
 figcaption { margin-top: 10px; font-size: 16px; line-height: 1.45; color: #525263; text-wrap: pretty; }

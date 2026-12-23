@@ -18,7 +18,8 @@ const ROOT = path.join(__dirname, '..', '..');
 const SITE = 'https://airl.kz';
 const LANGS = ['ru', 'kk', 'en'];
 const PREFIX = { ru: '', kk: '/kk', en: '/en' };
-const CSS_VERSION = 3;
+const CSS_VERSION = 4;
+const JS_VERSION = 3;
 const revised = (e) => [pub(e), e.modified || '2026-12-23'].sort().pop();
 
 
@@ -117,15 +118,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }, null, 2).re
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/events/events.css?v=${CSS_VERSION}" />${['msu-seminar', 'aitu-sunday-open-faculty'].includes(slug) ? `
-    <style>
-      .ev-article { max-width: 820px; }
-      .ev-text { max-width: none; }
-      .ev-lead, .ev-text p { text-wrap: pretty; }
-      @media (min-width: 561px) {
-        .ev-lead, .ev-text p { text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 7 3 3; }
-      }
-    </style>` : ''}${fullPhotos ? `
+    <link rel="stylesheet" href="/events/events.css?v=${CSS_VERSION}" />${fullPhotos ? `
     <style>
       .ev-article .ev-gallery .ev-shot img { aspect-ratio: auto; object-fit: contain; }
       .ev-article .ev-zoom:hover img { transform: none; }
@@ -155,7 +148,7 @@ ${main}
       <p>${t.about}</p>
       <div><a href="${P}/">${t.back}</a><span>© 2026 AI Research Labs</span></div>
     </footer>
-    <script src="/events/events.js?v=${CSS_VERSION}" defer></script>
+    <script src="/events/events.js?v=${JS_VERSION}" defer></script>
     <script src="/firebase-bridge.js?v=28"></script>
     <script src="/airl-lead.js?v=30" defer
             data-project="landing-page-8e314"
