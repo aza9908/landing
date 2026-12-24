@@ -32,7 +32,7 @@ AI Research Labs занимается обучением. Сайт: https://airl
 - [ИИ-трансформация с Yassa Education: двухдневное обучение в Алматы](https://airl.kz/events/yassa-education-almaty): Октябрь 2026 · Алматы
 - [Yassa Education и AI Research Labs: два дня ИИ-трансформации в Астане](https://airl.kz/events/yassa-education-astana): Октябрь 2026 · Астана
 - [Семинар в МГУ: готов ли выпускник к работе в эпоху ИИ](https://airl.kz/events/msu-seminar): Октябрь 2026 · Астана
-- [Sunday Open AITU: преподаватели университета осваивают ИИ](https://airl.kz/events/aitu-sunday-open-faculty): Октябрь 2026 · Астана
+- [Sunday Open AITU: учителя осваивают ИИ](https://airl.kz/events/aitu-sunday-open-faculty): Октябрь 2026 · Астана
 - [Кайдзен и вайб-кодинг: воркшоп для Кайзен центра в Алматы](https://airl.kz/events/kaizen-center-almaty): Август 2026 · Алматы
 - [Вайб-кодинг с Claude: воркшоп для команды PINGWIN Premium в Астане](https://airl.kz/events/pingwin-premium): Июль 2026 · Астана
 - [ИИ для предпринимательниц: воркшоп для женского бизнес-сообщества Алматы](https://airl.kz/events/almaty-women-business): 2026 · Алматы

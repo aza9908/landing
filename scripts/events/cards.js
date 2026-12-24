@@ -1,5 +1,5 @@
 // Карточки прошедших мероприятий в галерее главной: [дата | город, подпись].
-// Ссылки на страницы — EVENT_PAGES в site-updates.js.
+// Карточки без ссылок: только фото и подпись.
 const CARDS = [
   {
     img: "/event-pingwin-premium.jpg",
@@ -27,9 +27,9 @@ const CARDS = [
   },
   {
     img: "/event-astana-aitu-sunday-open.jpg",
-    ru: ["Октябрь 2026 | Астана","Sunday Open AITU, воркшоп для ППС"],
-    kk: ["2026 ж. қазан | Астана","Sunday Open AITU, ПОҚ-қа арналған воркшоп"],
-    en: ["October 2026 | Astana","Sunday Open AITU, workshop for faculty"],
+    ru: ["Октябрь 2026 | Астана","Sunday Open AITU, воркшоп для учителей"],
+    kk: ["2026 ж. қазан | Астана","Sunday Open AITU, мұғалімдерге арналған воркшоп"],
+    en: ["October 2026 | Astana","Sunday Open AITU, workshop for teachers"],
   },
   {
     img: "/event-astana-msu-seminar.jpg",

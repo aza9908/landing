@@ -1672,16 +1672,3 @@ body.m-menu-lock { overflow: hidden; }
   .trainer-facts > div { padding: 12px 0; }
   .trainer-facts dd { font-size: 17px; }
 }
-
-
-/* ══════════════════════════════════════
-   v38 — карточки прошедших мероприятий ведут на страницы /events/…
-   ══════════════════════════════════════ */
-.past-card { position: relative; }
-.past-link { color: inherit; text-decoration: none; }
-.past-link::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
-.past-link:focus-visible { outline: none; }
-.past-link:focus-visible::after { outline: 3px solid #6c5ce0; outline-offset: -3px; }
-@media (hover: hover) { .past-card:hover .past-link { text-decoration: underline; text-underline-offset: 3px; } }
-.past-all { display: inline-block; align-self: center; margin: 36px auto 0; padding: 14px 28px; border-radius: 999px; background: #16161a; color: #fff; font: 600 16px/1.2 'Inter Tight', sans-serif; text-decoration: none; }
-.past-all:hover { background: #3b3d9e; }
