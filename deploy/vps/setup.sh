@@ -163,6 +163,14 @@ if docker inspect lms-web-1 >/dev/null 2>&1 && docker inspect lms-api-1 >/dev/nu
     }'
   echo "LMS found on this server: /lms, /lms-api/ and /lms-storage/ are served under airl.kz"
 fi
+# AIRL Mektep (https://airl.kz/mektep): школьный интерфейс LMS, отдельный контейнер.
+# Свои адреса он описывает сам в этом файле (workflow deploy-mektep.yml репозитория
+# aza9908/LMS-airl); здесь его только подключаем, чтобы /mektep не пропадал.
+MEKTEP=""
+if [ -f /etc/nginx/snippets/airl-mektep.conf ]; then
+  MEKTEP='    include /etc/nginx/snippets/airl-mektep.conf;'
+  echo "AIRL Mektep found on this server: /mektep is served under airl.kz"
+fi
 CERT=/etc/letsencrypt/live/airl.kz/fullchain.pem
 {
   echo "# Managed by landing/deploy/vps/setup.sh — edits are overwritten."
@@ -195,6 +203,7 @@ CERT=/etc/letsencrypt/live/airl.kz/fullchain.pem
     [ -f /etc/letsencrypt/options-ssl-nginx.conf ] && echo "    include /etc/letsencrypt/options-ssl-nginx.conf;"
     echo '    if ($host = www.airl.kz) { return 301 https://airl.kz$request_uri; }'
   fi
+  echo "$MEKTEP"
   echo "$LMS"
   echo "$PROXY"
   echo "}"
