@@ -7,8 +7,7 @@
 
     node scripts/events/build.js
 
-  Запускать сколько угодно раз. Ссылки с карточек галереи на главной —
-  EVENT_PAGES в site-updates.js: скрипт проверяет, что там есть все фото.
+  Запускать сколько угодно раз. Карточки галереи на главной — cards.js, они без ссылок.
 */
 const fs = require('fs');
 const path = require('path');
@@ -257,8 +256,4 @@ ${LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${url(
   </url>`)).join('\n'), ...HTML_MARKS);
 auto('llms.txt', `- [Все мероприятия](${url('ru')})\n` + EVENTS.map((e) => `- [${e.ru.title}](${url('ru', e.slug)}): ${where(e.ru)}`).join('\n'), ...HTML_MARKS);
 
-const updates = read('site-updates.js');
-for (const e of EVENTS) for (const h of e.home) {
-  if (!updates.includes(`'${h}': '${e.slug}'`)) throw new Error(`site-updates.js, EVENT_PAGES: нет '${h}': '${e.slug}'`);
-}
 console.log(`Мероприятий: ${EVENTS.length}, страниц: ${pages.length * 3}`);
