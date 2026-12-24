@@ -3,15 +3,9 @@
 const CARDS = [
   {
     img: "/event-pingwin-premium.jpg",
-    ru: ["Июль 2026 | Астана","Воркшоп для сотрудников PINGWIN Premium Астана"],
-    kk: ["2026 ж. шілде | Астана","PINGWIN Premium Астана қызметкерлеріне арналған воркшоп"],
-    en: ["July 2026 | Astana","Workshop for the PINGWIN Premium Astana team"],
-  },
-  {
-    img: "/event-pingwin-premium-2.jpg",
-    ru: ["Июль 2026 | Астана","Воркшоп для сотрудников PINGWIN Premium Астана"],
-    kk: ["2026 ж. шілде | Астана","PINGWIN Premium Астана қызметкерлеріне арналған воркшоп"],
-    en: ["July 2026 | Astana","Workshop for the PINGWIN Premium Astana team"],
+    ru: ["Июль 2026 | Астана","PINGWIN ENTERTAINMENT GROUP"],
+    kk: ["2026 ж. шілде | Астана","PINGWIN ENTERTAINMENT GROUP"],
+    en: ["July 2026 | Astana","PINGWIN ENTERTAINMENT GROUP"],
   },
   {
     img: "/event-almaty-women-business.jpg",
