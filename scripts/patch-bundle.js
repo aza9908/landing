@@ -12,8 +12,6 @@ if (process.argv.includes('--refresh')) {
     'name:`AI for Business`,city:`6 недель`,date:``,tag:`По запросу`');
   js = require('./events/cards')(js, 'ru')
     .replace('src:e.img,alt:``,class:`past-img`', 'src:e.img,alt:e.alt,loading:`lazy`,decoding:`async`,class:`past-img`')
-    .replace('прошедшие мероприятия', 'Проекты и встречи AIRL')
-    .replace('Анонс и история мероприятий центра, на которых можно познакомиться ближе с тем, что мы делаем', 'Выберите программу для команды или посмотрите, что уже создали участники')
     .replace('Открыт набор</span><h3 class="pcard-name" data-v-e197a197>AI for work', 'Старт по согласованию</span><h3 class="pcard-name" data-v-e197a197>AI for Business')
     .replace('Практический интенсив по вайб-кодингу с Claude. Два дня — от идеи до опубликованного продукта, без единой строчки кода вручную.', 'Вместе с тренерами AIRL ваша команда соберёт ИИ-инструмент для своей работы. Например, помощника, который готовит еженедельный отчёт.')
     .replace('>2</b><span data-v-e197a197>дня интенсива', '>6</b><span data-v-e197a197>недель')
