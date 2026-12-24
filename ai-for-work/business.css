@@ -37,8 +37,6 @@
   font-size: 18px;
   font-weight: 600;
 }
-.biz-story span::after { content: '→'; color: #d4c9ff; }
-.biz-story:focus-visible { outline: 3px solid #c4b5fd; outline-offset: 3px; }
 @media (max-width: 980px) {
   .lp-nav { display: none; }
   .lp-header { grid-template-columns: auto 1fr; }

@@ -22,21 +22,18 @@ AI Research Labs занимается обучением. Сайт: https://airl
 
 ## Новости и мероприятия
 
-<!-- events:auto:start -->
-- [Все мероприятия](https://airl.kz/events/)
-- [AI Research Labs подписал два меморандума в Павлодаре: с Торайгыров университетом и Высшим колледжем информационных технологий](https://airl.kz/events/pavlodar-memorandum): Декабрь 2026 · Павлодар
-- [AI for Work для топ-менеджеров медицинской компании Dirui Kazakhstan](https://airl.kz/events/dirui-kazakhstan): Декабрь 2026 · Алматы
-- [Команда «Мастер Кофе» собирает свои продукты вместе с ИИ](https://airl.kz/events/master-coffee): Ноябрь 2026 · Астана
-- [AITU Sunday Open: открытый воркшоп AI for Work в Астане](https://airl.kz/events/aitu-sunday-open-november): 15 ноября 2026 · Астана
-- [Два дня с ИИ в Ташкенте: обучение сотрудников Orzu Medical](https://airl.kz/events/orzu-medical-tashkent): Ноябрь 2026 · Ташкент, Узбекистан
-- [ИИ-трансформация с Yassa Education: двухдневное обучение в Алматы](https://airl.kz/events/yassa-education-almaty): Октябрь 2026 · Алматы
-- [Yassa Education и AI Research Labs: два дня ИИ-трансформации в Астане](https://airl.kz/events/yassa-education-astana): Октябрь 2026 · Астана
-- [Семинар в МГУ: готов ли выпускник к работе в эпоху ИИ](https://airl.kz/events/msu-seminar): Октябрь 2026 · Астана
-- [Sunday Open AITU: учителя осваивают ИИ](https://airl.kz/events/aitu-sunday-open-faculty): Октябрь 2026 · Астана
-- [Кайдзен и вайб-кодинг: воркшоп для Кайзен центра в Алматы](https://airl.kz/events/kaizen-center-almaty): Август 2026 · Алматы
-- [Вайб-кодинг с Claude: воркшоп для команды PINGWIN Premium в Астане](https://airl.kz/events/pingwin-premium): Июль 2026 · Астана
-- [ИИ для предпринимательниц: воркшоп для женского бизнес-сообщества Алматы](https://airl.kz/events/almaty-women-business): 2026 · Алматы
-<!-- events:auto:end -->
+- PINGWIN ENTERTAINMENT GROUP: Июль 2026 · Астана
+- Воркшоп для женского бизнес сообщества Алматы: 2026 · Алматы
+- AI воркшоп по вайбкодингу для Кайзен центра в Алматы: Август 2026 · Алматы
+- Sunday Open AITU, воркшоп для учителей: Октябрь 2026 · Астана
+- Семинар в МГУ: Октябрь 2026 · Астана
+- 2-дневное обучение по ИИ-трансформации в рамках меморандума с Yassa Education: Октябрь 2026 · Астана
+- 2-дневное обучение по ИИ-трансформации в рамках меморандума с Yassa Education: Октябрь 2026 · Алматы
+- 2-дневное обучение сотрудников в Orzu Medical: Ноябрь 2026 · Ташкент, Узбекистан
+- AITU Sunday Open воркшоп: 15 ноября, 2026 · Астана
+- Обучение Мастер Кофе: Ноябрь 2026 · Астана
+- Обучение AI for work для ТОП менеджеров медицинской компании Dirui Kazakhstan: Декабрь 2026 · Алматы
+- Меморандумы с Торайгыров университетом и Высшим колледжем информационных технологий: Декабрь 2026 · Павлодар
 
 ## Команда
 
