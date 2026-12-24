@@ -18,33 +18,31 @@ const ROOT = path.join(__dirname, '..', '..');
 const SITE = 'https://airl.kz';
 const LANGS = ['ru', 'kk', 'en'];
 const PREFIX = { ru: '', kk: '/kk', en: '/en' };
-const CSS_VERSION = 5;
-const JS_VERSION = 3;
-const revised = (e) => [pub(e), e.modified || '2026-12-23'].sort().pop();
-
+const CSS_VERSION = 6;
+const MODIFIED = '2026-12-24';
 
 const T = {
   ru: {
     locale: 'ru_RU', home: 'Главная', events: 'Мероприятия', team: 'Команда', blog: 'Блог', contacts: 'Контакты',
     title: 'Новости и мероприятия AI Research Labs',
-    desc: 'Здесь мы собрали фотографии и рассказы о встречах в Астане, Алматы, Павлодаре и Ташкенте. Загляните на занятия и посмотрите, что создали участники.',
-    all: '← Все мероприятия', other: 'Читайте также', photos: 'Как прошла встреча', nav: 'Навигация', open: 'Открыть фото', close: 'Закрыть', prev: 'Предыдущее фото', next: 'Следующее фото',
-    about: 'В AI Research Labs мы учим команды компаний, специалистов и студентов в Казахстане пользоваться ИИ в работе и учёбе.',
+    desc: 'Воркшопы, корпоративное обучение ИИ и партнёрства AI Research Labs в Астане, Алматы, Павлодаре и Ташкенте: фото и короткие рассказы с каждого мероприятия.',
+    all: '← Все мероприятия', other: 'Читайте также', photos: 'Фотографии', nav: 'Навигация', open: 'Открыть фото', close: 'Закрыть', prev: 'Предыдущее фото', next: 'Следующее фото',
+    about: 'AI Research Labs (AIRL) — центр прикладного ИИ в Казахстане. Обучаем команды компаний, специалистов и студентов практической работе с искусственным интеллектом.',
     cta: 'Хотите такое обучение для своей команды?', btn: 'Оставить заявку', back: '← На главную',
   },
   kk: {
     locale: 'kk_KZ', home: 'Басты бет', events: 'Іс-шаралар', team: 'Команда', blog: 'Блог', contacts: 'Байланыс',
     title: 'AI Research Labs жаңалықтары мен іс-шаралары',
     desc: 'AI Research Labs-тің Астана, Алматы, Павлодар және Ташкенттегі воркшоптары, ЖИ бойынша корпоративтік оқытуы және серіктестіктері: әр іс-шарадан фото мен қысқаша әңгіме.',
-    all: '← Барлық іс-шаралар', other: 'Тағы оқыңыз', photos: 'Кездесуден көріністер', nav: 'Навигация', open: 'Фотоны ашу', close: 'Жабу', prev: 'Алдыңғы фото', next: 'Келесі фото',
-    about: 'AI Research Labs орталығында компания қызметкерлеріне, мамандар мен студенттерге жасанды интеллектіні жұмыста және оқуда қолдануды үйретеміз.',
+    all: '← Барлық іс-шаралар', other: 'Тағы оқыңыз', photos: 'Фотосуреттер', nav: 'Навигация', open: 'Фотоны ашу', close: 'Жабу', prev: 'Алдыңғы фото', next: 'Келесі фото',
+    about: 'AI Research Labs (AIRL) — Қазақстандағы қолданбалы жасанды интеллект орталығы. Компания командаларын, мамандар мен студенттерді жасанды интеллектпен іс жүзінде жұмыс істеуге үйретеміз.',
     cta: 'Командаңызға осындай оқыту керек пе?', btn: 'Өтінім қалдыру', back: '← Басты бетке',
   },
   en: {
     locale: 'en_US', home: 'Home', events: 'Events', team: 'Team', blog: 'Blog', contacts: 'Contact',
     title: 'AI Research Labs news and events',
     desc: 'AI Research Labs workshops, corporate AI training and partnerships in Astana, Almaty, Pavlodar and Tashkent: photos and a short story from every event.',
-    all: '← All events', other: 'Read next', photos: 'Inside the session', nav: 'Navigation', open: 'Open photo', close: 'Close', prev: 'Previous photo', next: 'Next photo',
+    all: '← All events', other: 'Read next', photos: 'Photos', nav: 'Navigation', open: 'Open photo', close: 'Close', prev: 'Previous photo', next: 'Next photo',
     about: 'AI Research Labs (AIRL) is an applied AI center in Kazakhstan. We train company teams, professionals and students to work with artificial intelligence hands-on.',
     cta: 'Want training like this for your team?', btn: 'Submit a request', back: '← Back to home',
   },
@@ -75,11 +73,7 @@ function jpegSize(rel) {
   }
   throw new Error(`${rel}: не JPEG`);
 }
-function photo(name) {
-  const file = name.startsWith('/') ? name.slice(1) : `events/img/${name}.jpg`;
-  const [w, h] = jpegSize(file);
-  return { src: '/' + file, w, h };
-}
+const imgs = (e) => e.img.map((n) => { const [w, h] = jpegSize(`events/img/${n}.jpg`); return { src: `/events/img/${n}.jpg`, w, h }; });
 const url = (lang, slug = '') => `${SITE}${PREFIX[lang]}/events/${slug}`;
 const where = (x) => [x.date, x.city].filter(Boolean).join(' · ');
 const pub = (e) => e.published || '2026-12-22';
@@ -110,7 +104,7 @@ ${LANGS.map((l) => `    <link rel="alternate" hreflang="${l}" href="${url(l, slu
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(desc)}" />
     <meta property="og:image" content="${SITE}${image}" />
-    <meta property="og:image:alt" content="${esc(ld[0].image?.[0]?.caption || EVENTS[0][lang].caps[0])}" />\n    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
 ${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }, null, 2).replace(/</g, '\\u003c')}
     </script>
@@ -141,7 +135,7 @@ ${main}
       <p>${t.about}</p>
       <div><a href="${P}/">${t.back}</a><span>© 2026 AI Research Labs</span></div>
     </footer>
-    <script src="/events/events.js?v=${JS_VERSION}" defer></script>
+    <script src="/events/events.js?v=${CSS_VERSION}" defer></script>
     <script src="/firebase-bridge.js?v=28"></script>
     <script src="/airl-lead.js?v=30" defer
             data-project="landing-page-8e314"
@@ -161,9 +155,9 @@ const crumbs = (lang, last) => ({
 
 function card(e, lang, big) {
   const x = e[lang];
-  const im = photo(e.home[0]);
+  const im = imgs(e)[0];
   return `        <article class="ev-card${big ? ' ev-card--big' : ''}">
-          <div class="ev-cover"><img src="${im.src}" alt="${esc(x.caps[0])}" width="${im.w}" height="${im.h}"${big ? '' : ' loading="lazy"'} /></div>
+          <img src="${im.src}" alt="" width="${im.w}" height="${im.h}"${big ? '' : ' loading="lazy"'} />
           <div class="ev-card-body">
             <p class="ev-meta"><b>${esc(x.tag)}</b> ${esc(where(x))}</p>
             <h2><a href="${PREFIX[lang]}/events/${e.slug}">${esc(x.title)}</a></h2>
@@ -174,30 +168,12 @@ ${big ? `            <p class="ev-card-lead">${esc(x.lead)}</p>\n` : ''}        
 function eventPage(e, i, lang) {
   const t = T[lang];
   const x = e[lang];
-  const pics = e.img.map(photo);
-  if (!pics.length || x.caps.length !== pics.length || x.caps.some(c => !c.trim()) || new Set(e.img).size !== pics.length) {
-    throw new Error(`${lang}/${e.slug}: проверьте фотографии и подписи`);
-  }
-  // full связывает имя превью с именем оригинала. Просмотрщик берёт оригинал из href.
-  for (const name of Object.keys(e.full || {})) {
-    if (!e.img.includes(name) || !e.full[name]) throw new Error(`${e.slug}: проверьте full для ${name}`);
-  }
-  const originals = e.img.map((name, k) => e.full?.[name] ? photo(e.full[name]) : pics[k]);
+  const pics = imgs(e);
   const fig = (im, k, cls) => `<figure class="${cls}">
-          <a class="ev-zoom" href="${originals[k].src}" aria-label="${t.open}: ${esc(x.caps[k])}"><img src="${im.src}" alt="${esc(x.caps[k])}" width="${im.w}" height="${im.h}"${k ? ' loading="lazy"' : ' fetchpriority="high"'} /><span aria-hidden="true" class="ev-expand">⤢</span></a>
+          <button type="button" class="ev-zoom" data-full="${im.src}" aria-label="${t.open}: ${esc(x.caps[k])}"><img src="${im.src}" alt="${esc(x.caps[k])}" width="${im.w}" height="${im.h}"${k ? ' loading="lazy"' : ' fetchpriority="high"'} /></button>
           <figcaption>${esc(x.caps[k])}</figcaption>
         </figure>`;
   const rest = pics.slice(1);
-  // Пропорции колонок дают одинаковую высоту парным снимкам без обрезки.
-  const rows = [];
-  for (let j = 0; j < rest.length; j += 2) {
-    const row = rest.slice(j, j + 2);
-    const columns = row.map(im => `minmax(0, ${(im.w / im.h).toFixed(4)}fr)`).join(' ');
-    const single = row.length === 1 && row[0].h > row[0].w ? ' ev-row--portrait' : '';
-    rows.push(`            <div class="ev-row${single}" style="--photo-columns: ${columns}">
-              ${row.map((im, k) => fig(im, j + k + 1, 'ev-shot')).join('\n              ')}
-            </div>`);
-  }
   const others = [1, 2, 3].map((d) => EVENTS[(i + d) % EVENTS.length]);
   const main = `      <article class="ev-article">
         <a class="ev-back" href="${PREFIX[lang]}/events/">${t.all}</a>
@@ -208,9 +184,9 @@ function eventPage(e, i, lang) {
         <div class="ev-text">
 ${x.p.map((p) => `          <p>${inline(p, lang)}</p>`).join('\n')}
         </div>
-${rest.length ? `        <section aria-labelledby="album">\n          <h2 class="ev-album" id="album">${t.photos}</h2>\n          <div class="ev-gallery">
-${rows.join('\n')}
-          </div>\n        </section>\n` : ''}        <aside class="ev-cta">
+${rest.length ? `        <section class="ev-gallery ev-gallery--${rest.length}" aria-label="${t.photos}">
+        ${rest.map((im, k) => fig(im, k + 1, im.h > im.w ? 'ev-shot ev-shot--tall' : 'ev-shot')).join('\n        ')}
+        </section>\n` : ''}        <aside class="ev-cta">
           <p>${t.cta}</p>
           <a href="${PREFIX[lang]}/#contacts">${t.btn}</a>
         </aside>
@@ -224,16 +200,10 @@ ${others.map((o) => card(o, lang)).join('\n')}
   const u = url(lang, e.slug);
   const words = [x.lead, ...x.p].map(plain).join(' ').split(/\s+/).length;
   return page({
-    lang, slug: e.slug, title: x.title, desc: x.lead, image: originals[0].src, type: 'article', main,
+    lang, slug: e.slug, title: x.title, desc: x.lead, image: pics[0].src, type: 'article', main,
     ld: [{
       '@type': 'NewsArticle', '@id': `${u}#article`, mainEntityOfPage: u, url: u, headline: x.title, description: x.lead,
-      image: originals.map((p, k) => ({
-        '@type': 'ImageObject', url: SITE + p.src, contentUrl: SITE + p.src,
-        ...(p !== pics[k] ? { thumbnailUrl: SITE + pics[k].src } : {}),
-        width: p.w, height: p.h, caption: x.caps[k], inLanguage: lang,
-      })),
-      articleBody: [x.lead, ...x.p].map(plain).join('\n\n'),
-      inLanguage: lang, datePublished: pub(e), dateModified: revised(e),
+      image: pics.map((p) => SITE + p.src), inLanguage: lang, datePublished: pub(e), dateModified: MODIFIED,
       articleSection: x.tag, wordCount: words, author: org, publisher: org, about: { '@id': `${SITE}/#organization` },
       ...(x.city ? { contentLocation: { '@type': 'Place', name: x.city } } : {}),
     }, crumbs(lang, [x.title, u])],
@@ -243,7 +213,7 @@ ${others.map((o) => card(o, lang)).join('\n')}
 function indexPage(lang) {
   const t = T[lang];
   return page({
-    lang, slug: '', title: t.title, desc: t.desc, image: photo(EVENTS[0].img[0]).src, type: 'website',
+    lang, slug: '', title: t.title, desc: t.desc, image: imgs(EVENTS[0])[0].src, type: 'website',
     main: `      <div class="ev-head"><h1>${t.title}</h1><p>${t.desc}</p></div>
       <div class="ev-grid ev-grid--index">
 ${EVENTS.map((e, i) => card(e, lang, i === 0)).join('\n')}
@@ -268,7 +238,7 @@ for (const lang of LANGS) {
   const dir = PREFIX[lang].slice(1);
   write(path.join(dir, 'events/index.html'), indexPage(lang));
   EVENTS.forEach((e, i) => write(path.join(dir, `events/${e.slug}.html`), eventPage(e, i, lang)));
-  auto(path.join(dir, 'index.html'), EVENTS.map((e) => `            <li><a href="${PREFIX[lang]}/events/${e.slug}">${esc(e[lang].title)}</a> · ${esc(where(e[lang]))}. ${esc(e[lang].lead)}</li>`).join('\n'), ...HTML_MARKS);
+  auto(path.join(dir, 'index.html'), EVENTS.map((e) => `            <li><a href="${PREFIX[lang]}/events/${e.slug}">${esc(e[lang].title)}</a> — ${esc(where(e[lang]))}</li>`).join('\n'), ...HTML_MARKS);
 }
 
 const pages = ['', ...EVENTS.map((e) => e.slug)];
@@ -280,12 +250,12 @@ if (!read('sitemap.xml').includes(HTML_MARKS[0])) {
 }
 auto('sitemap.xml', pages.flatMap((slug) => LANGS.map((lang) => `  <url>
     <loc>${url(lang, slug)}</loc>
-    <lastmod>${slug ? revised(EVENTS.find(e => e.slug === slug)) : EVENTS.map(revised).sort().pop()}</lastmod>
+    <lastmod>${MODIFIED}</lastmod>
     <priority>0.7</priority>
 ${LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${url(l, slug)}" />`).join('\n')}
     <xhtml:link rel="alternate" hreflang="x-default" href="${url('ru', slug)}" />
   </url>`)).join('\n'), ...HTML_MARKS);
-auto('llms.txt', `- [Все мероприятия](${url('ru')})\n` + EVENTS.map((e) => `- [${e.ru.title}](${url('ru', e.slug)}): ${where(e.ru)}. ${e.ru.lead}`).join('\n'), ...HTML_MARKS);
+auto('llms.txt', `- [Все мероприятия](${url('ru')})\n` + EVENTS.map((e) => `- [${e.ru.title}](${url('ru', e.slug)}): ${where(e.ru)}`).join('\n'), ...HTML_MARKS);
 
 const updates = read('site-updates.js');
 for (const e of EVENTS) for (const h of e.home) {

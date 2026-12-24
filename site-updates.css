@@ -1685,13 +1685,3 @@ body.m-menu-lock { overflow: hidden; }
 @media (hover: hover) { .past-card:hover .past-link { text-decoration: underline; text-underline-offset: 3px; } }
 .past-all { display: inline-block; align-self: center; margin: 36px auto 0; padding: 14px 28px; border-radius: 999px; background: #16161a; color: #fff; font: 600 16px/1.2 'Inter Tight', sans-serif; text-decoration: none; }
 .past-all:hover { background: #3b3d9e; }
-
-/* Галерея: на планшете — две колонки, затем одна. */
-.events-past .past-card[data-v-e48cf165] { gap: 14px; min-width: 0; }
-.events-past .past-label[data-v-e48cf165] { font: 600 clamp(28px, 4vw, 44px)/1.12 'Inter Tight', sans-serif; letter-spacing: -.025em; }
-.events-past .past-title[data-v-e48cf165] { font-size: clamp(19px, 1.65vw, 23px); line-height: 1.24; font-weight: 600; text-wrap: pretty; }
-.events-past .past-meta[data-v-e48cf165] { color: #505065; line-height: 1.5; }
-.events-past .past-img[data-v-e48cf165] { border-radius: 16px; background: #dedee8; }
-@media (min-width: 641px) and (max-width: 1024px) {
-  .events-past .past-grid[data-v-e48cf165] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; max-width: none !important; }
-}
